@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface NavItem {
   label: string;
@@ -24,7 +25,9 @@ const navItems: NavItem[] = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
 
+  // Active-section scroll spy
   useEffect(() => {
     let ticking = false;
 
@@ -47,6 +50,7 @@ export function Navbar() {
           }
 
           setActiveSection(current);
+          setScrolled(window.scrollY > 20);
           ticking = false;
         });
         ticking = true;
@@ -59,7 +63,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Handle escape key to close mobile menu
+  // Escape key closes mobile menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -73,68 +77,38 @@ export function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur-none border-b border-border">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        {/* Brand / Logo */}
-        <Link
-          href="#hero"
-          onClick={closeMenu}
-          className="text-sm sm:text-base font-semibold tracking-tight uppercase hover:text-accent transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-          aria-label={`${portfolioData.name} - Home`}
-        >
-          <span className="font-mono text-accent mr-1" aria-hidden="true">/</span>
-          {portfolioData.name}
-        </Link>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-all duration-300 ${
+          scrolled
+            ? "bg-background/85 backdrop-blur-sm"
+            : "bg-background/95 backdrop-blur-none"
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+          {/* Brand / Logo */}
+          <Link
+            href="#hero"
+            onClick={closeMenu}
+            className="text-sm sm:text-base font-semibold tracking-tight uppercase hover:text-accent transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            aria-label={`${portfolioData.name} - Home`}
+          >
+            <span className="font-mono text-accent mr-1" aria-hidden="true">/</span>
+            {portfolioData.name}
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm" aria-label="Main Navigation">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`transition-colors py-1 text-xs tracking-wider uppercase focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
-                  isActive
-                    ? "text-foreground font-medium border-b border-accent"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden inline-flex items-center justify-center p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div id="mobile-nav" className="md:hidden bg-background border-b border-border px-5 py-6 transition-all">
-          <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  onClick={closeMenu}
-                  className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                  className={`transition-colors py-1 text-xs tracking-wider uppercase focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
                     isActive
-                      ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
-                      : "text-muted-foreground hover:text-foreground pl-2"
+                      ? "text-foreground font-medium border-b border-accent"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
@@ -142,9 +116,55 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            {/* Theme toggle — desktop */}
+            <ThemeToggle />
           </nav>
+
+          {/* Mobile: Theme toggle + Menu button */}
+          <div className="md:hidden flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="inline-flex items-center justify-center p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile Drawer */}
+        {isOpen && (
+          <div id="mobile-nav" className="md:hidden bg-background border-b border-border px-5 py-6">
+            <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                      isActive
+                        ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
+                        : "text-muted-foreground hover:text-foreground pl-2"
+                    }`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        )}
+      </header>
+      {/* Spacer to preserve natural flow under the fixed navbar */}
+      <div className="h-16 shrink-0" aria-hidden="true" />
+    </>
   );
 }
