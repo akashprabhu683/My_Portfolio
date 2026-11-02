@@ -8,7 +8,7 @@ interface DataEntry {
 }
 
 const DATA_ENTRIES: DataEntry[] = [
-  { tag: "name", content: "Akash Prabhu" },
+  { tag: "name", content: "Akash Prabhu P" },
   { tag: "age", content: "19" },
   { tag: "title", content: "Frontend-Focused Full Stack Developer" },
   { tag: "education", content: "B.E. CSE" },

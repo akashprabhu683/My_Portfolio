@@ -113,6 +113,65 @@ export const metadata: Metadata = {
 
 const themeInitScript = `(function(){try{var s=localStorage.getItem('portfolio-theme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);return;}if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})()`;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: `${portfolioData.name} — Portfolio`,
+      description: portfolioData.heroIntro,
+      mainEntity: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: portfolioData.name,
+      url: siteUrl,
+      jobTitle: portfolioData.professionalTitle,
+      description: portfolioData.heroIntro,
+      image: `${siteUrl}/images/akash-prabhu.png`,
+      sameAs: [portfolioData.contact.github, portfolioData.contact.linkedin],
+      affiliation: {
+        "@type": "EducationalOrganization",
+        name: "Jaya Engineering College",
+      },
+      knowsAbout: [
+        "Web Development",
+        "Frontend Development",
+        "Full Stack Development",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS",
+        "HTML5",
+        "CSS3",
+        "Node.js",
+        "Python",
+        "FastAPI",
+        "Firebase",
+        "PostgreSQL",
+        "Git",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: `${portfolioData.name} — Portfolio`,
+      description: `${portfolioData.name} is a ${portfolioData.professionalTitle} and Computer Science and Engineering student at Jaya Engineering College, Anna University.`,
+      inLanguage: "en",
+      publisher: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -126,6 +185,12 @@ export default function RootLayout({
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: themeInitScript,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

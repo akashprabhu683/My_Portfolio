@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${portfolioData.name} — ${portfolioData.professionalTitle}`,
     short_name: portfolioData.name,
-    description: `${portfolioData.name} is a Frontend Developer & UI Engineer building clean, responsive web experiences.`,
+    description: `${portfolioData.name} is a ${portfolioData.professionalTitle} building responsive web experiences and expanding into backend development.`,
     start_url: "/",
     display: "standalone",
     background_color: "#09090b",

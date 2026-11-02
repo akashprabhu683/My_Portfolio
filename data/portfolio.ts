@@ -103,7 +103,7 @@ export const portfolioData: PortfolioData = {
   about: {
     photo: "/images/akash-prabhu.jpg",
     paragraphs: [
-      "I am a Computer Science and Engineering student at Jaya Engineering College under Anna University (Regulation 2021), with a core interest in web development and software engineering.",
+      "I am a Computer Science and Engineering student at Jaya Engineering College, affiliated with Anna University (2024–2028). My primary focus is frontend development using React, Next.js, and TypeScript, while building practical experience with backend services, REST APIs, Firebase, and databases through collaborative software projects.",
       "My primary focus is on frontend development, building clean, responsive interfaces with HTML, CSS, JavaScript, React, TypeScript, Tailwind CSS, and Next.js. I have gained practical experience collaborating on team projects and hackathons, where I value clean structure, version control with Git and GitHub, and turning ideas into usable software.",
       "To complement my frontend background, I am actively expanding into backend development, REST APIs, and database integration through hands-on project work. I also incorporate AI-assisted development tools into my daily workflow to boost productivity—focusing on carefully understanding, reviewing, modifying, and debugging code.",
       "Looking forward, I enjoy exploring emerging AI-related technologies and continue strengthening both sides of the stack by building real-world applications.",
@@ -214,7 +214,7 @@ export const portfolioData: PortfolioData = {
       category: "E-commerce / Full Stack Application",
       role: "Backend & Firebase Integration",
       description:
-        "A collaborative click-and-collect ecommerce system consisting of a customer storefront, an admin panel, and Android WebView applications backed by Firebase. Customers browse live inventory, place click-and-collect orders online, and pay at the store in person. Store staff manage incoming orders, track preparation status, and confirm collection through the admin panel.",
+        "A collaborative click-and-collect ecommerce system featuring a customer storefront, an administrative order-management panel, and Android WebView applications. It supports live inventory, customer ordering, order-status tracking, and pickup verification using Firebase services. Customers place orders online and complete payment in person; online payment processing is not supported.",
       contribution: [
         "Contributed to the technical development of the project as part of the development team.",
         "Worked on backend-related functionality, Firebase integration and deployment-related tasks.",
@@ -252,7 +252,7 @@ export const portfolioData: PortfolioData = {
       role: "Backend & Database Development",
       status: "In Development",
       description:
-        "A single-college attendance management module designed to streamline attendance operations and academic workflows. Features role-based workflows for faculty, HODs, and Class Coordinators, period-wise attendance, timetable integration, and administrative reporting.",
+        "An attendance management module under development for Jaya Engineering College. Designed to support faculty attendance entry, timetable-based period tracking, role-based access for faculty and department administrators, and attendance reporting. The project focuses on a single-college implementation rather than a multi-institution SaaS platform.",
       featured: false,
     },
     {

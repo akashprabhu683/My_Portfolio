@@ -1,6 +1,6 @@
-# Akash Prabhu — Personal Portfolio
+# Akash Prabhu P — Personal Portfolio
 
-> A clean, responsive, and modern personal portfolio showcasing my projects, hackathon achievements, and technical scope as a Frontend Developer & UI Engineer.
+> A clean, responsive, and modern personal portfolio showcasing my projects, hackathon achievements, and technical scope as a Frontend-Focused Full Stack Developer.
 
 Check out the live site: [akashprabhu-portfolio.vercel.app](https://akashprabhu-portfolio.vercel.app)
 
@@ -37,7 +37,7 @@ To run this project locally, follow these steps:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/akashprabhu683/akash-portfolio.git
+   git clone https://github.com/akashprabhu683/My_Portfolio.git
    cd akash-portfolio
    ```
 
