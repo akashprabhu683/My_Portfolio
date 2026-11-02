@@ -1,11 +1,20 @@
 import Image from "next/image";
 import { portfolioData, Project } from "@/data/portfolio";
-import { ExternalLink, Code2 } from "lucide-react";
+import { ExternalLink, Code2, LayoutDashboard, Store } from "lucide-react";
 
 export function FeaturedProject() {
   const project = portfolioData.projects.find((p) => p.featured) as Project;
 
   if (!project) return null;
+
+  // Determine the primary display URL for the browser bar
+  const displayUrl = project.storefrontUrl
+    ? project.storefrontUrl.replace("https://", "")
+    : project.liveUrl
+    ? project.liveUrl.replace("https://", "")
+    : project.githubUrl
+    ? project.githubUrl.replace("https://", "")
+    : "";
 
   return (
     <div className="w-full">
@@ -41,7 +50,36 @@ export function FeaturedProject() {
 
           {/* Action Links */}
           <div className="flex flex-wrap items-center gap-3">
-            {project.liveUrl && (
+            {/* Storefront link (EMS-specific) */}
+            {project.storefrontUrl && (
+              <a
+                href={project.storefrontUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} customer storefront (opens in a new tab)`}
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors w-full sm:w-auto text-center"
+              >
+                <Store className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Storefront</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {/* Admin Panel link (EMS-specific) */}
+            {project.adminUrl && (
+              <a
+                href={project.adminUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} admin panel (opens in a new tab)`}
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 bg-accent/10 border border-accent/30 text-accent font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors w-full sm:w-auto text-center"
+              >
+                <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Admin Panel</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {/* Standard live URL (non-EMS projects) */}
+            {project.liveUrl && !project.storefrontUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
@@ -53,6 +91,7 @@ export function FeaturedProject() {
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
+            {/* GitHub link */}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -62,13 +101,13 @@ export function FeaturedProject() {
                 className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 border border-border bg-background text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors w-full sm:w-auto text-center"
               >
                 <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Source Code</span>
+                <span>GitHub Repository</span>
               </a>
             )}
           </div>
         </div>
 
-        {/* Real Screenshot Visual Frame */}
+        {/* Screenshot / Visual Frame */}
         <div className="border-b border-border bg-background/50 p-3 sm:p-6 md:p-8">
           <div className="w-full bg-muted border border-border overflow-hidden">
             {/* Top Browser Bar */}
@@ -78,7 +117,7 @@ export function FeaturedProject() {
                 <span className="w-2 h-2 rounded-full bg-border" aria-hidden="true" />
                 <span className="w-2 h-2 rounded-full bg-border" aria-hidden="true" />
                 <span className="ml-1.5 sm:ml-2 truncate max-w-[170px] sm:max-w-none text-foreground/70">
-                  privacy-leak-detector.vercel.app
+                  {displayUrl}
                 </span>
               </div>
               <span className="uppercase text-accent text-[10px] tracking-widest font-semibold hidden xs:inline">
@@ -86,16 +125,29 @@ export function FeaturedProject() {
               </span>
             </div>
 
-            {/* Real Project Image Asset */}
-            {project.image && (
+            {/* Project Image Asset */}
+            {project.image ? (
               <div className="relative w-full aspect-[16/9] bg-muted/60">
                 <Image
                   src={project.image}
-                  alt="Real interface screenshot of Privacy Leak Detector showing sensitivity scanner"
+                  alt={`Interface screenshot of ${project.title}`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1152px"
                   className="object-cover object-top"
                 />
+              </div>
+            ) : (
+              /* No screenshot available — architectural placeholder */
+              <div className="relative w-full aspect-[16/9] bg-muted/30 flex flex-col items-center justify-center p-8 text-center gap-4">
+                <Code2 className="w-10 h-10 text-accent/60" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold">
+                    {project.title}
+                  </p>
+                  <p className="font-mono text-[11px] text-muted-foreground">
+                    {project.category}
+                  </p>
+                </div>
               </div>
             )}
           </div>
@@ -113,7 +165,7 @@ export function FeaturedProject() {
             </p>
           </div>
 
-          {/* Right: Specific Engineering Contributions */}
+          {/* Right: Engineering Contributions */}
           <div className="lg:col-span-7 p-5 sm:p-8 md:p-10 space-y-5">
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
               My Engineering Contribution &amp; Role

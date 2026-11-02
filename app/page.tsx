@@ -53,7 +53,7 @@ export default function Home() {
         {/* 4. Featured Project Section */}
         <section
           id="featured-project"
-          aria-label="Featured Project: Privacy Leak Detector"
+          aria-label="Featured Project"
           className="py-16 sm:py-24 border-b border-border scroll-mt-16"
         >
           <FeaturedProject />

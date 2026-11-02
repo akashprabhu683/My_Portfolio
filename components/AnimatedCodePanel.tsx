@@ -10,7 +10,7 @@ interface DataEntry {
 const DATA_ENTRIES: DataEntry[] = [
   { tag: "name", content: "Akash Prabhu" },
   { tag: "age", content: "19" },
-  { tag: "title", content: "Frontend Developer & UI Engineer" },
+  { tag: "title", content: "Frontend-Focused Full Stack Developer" },
   { tag: "education", content: "B.E. CSE" },
   { tag: "stack", content: "HTML, CSS, JavaScript, React, TypeScript, Next.js, Node.js" },
   { tag: "award", content: "1st Place, DEFY'26 Hackathon" },
@@ -228,7 +228,7 @@ export function AnimatedCodePanel() {
           </div>
           {/* Accessible, screen-reader friendly summary of developer profile */}
           <span className="sr-only">
-            Akash Prabhu, 19, Frontend Developer & UI Engineer, B.E. CSE, skilled in HTML, CSS, JavaScript, React, TypeScript, Next.js, and Node.js. 1st Place at DEFY&apos;26 Hackathon.
+            Akash Prabhu, 19, Frontend-Focused Full Stack Developer, B.E. CSE, skilled in HTML, CSS, JavaScript, React, TypeScript, Next.js, and Node.js. 1st Place at DEFY&apos;26 Hackathon.
           </span>
         </div>
 

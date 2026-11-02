@@ -18,7 +18,7 @@ export function Resume() {
             </h2>
           </div>
           <p className="text-sm text-muted-foreground">
-            Verified professional background, digital agency leadership, and engineering education.
+            Verified collaborative web development contributions, practical projects, and engineering education.
           </p>
         </div>
 
@@ -66,9 +66,11 @@ export function Resume() {
                   <h3 className="text-base sm:text-lg font-bold text-foreground">
                     {item.role}
                   </h3>
-                  <span className="font-mono text-xs text-accent">
-                    {item.period}
-                  </span>
+                  {item.period ? (
+                    <span className="font-mono text-xs text-accent">
+                      {item.period}
+                    </span>
+                  ) : null}
                 </div>
 
                 <div className="text-xs font-mono text-muted-foreground">
@@ -109,6 +111,11 @@ export function Resume() {
                 <p className="text-[11px] text-muted-foreground/80 font-mono">
                   {edu.location}
                 </p>
+                {edu.details && (
+                  <p className="text-xs font-mono text-accent pt-1">
+                    {edu.details}
+                  </p>
+                )}
               </div>
             ))}
 
@@ -118,7 +125,7 @@ export function Resume() {
                 Core Competencies
               </span>
               <p className="text-[11px] leading-relaxed text-muted-foreground">
-                React, TypeScript, Next.js, Node.js, REST APIs, PostgreSQL, UI/UX Engineering, System Architecture.
+                React, TypeScript, Next.js, Tailwind CSS, Python, Node.js, Git &amp; GitHub, API Integration, Functional Testing.
               </p>
             </div>
           </div>

@@ -21,7 +21,7 @@ export function Hero() {
               {portfolioData.name}
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-light tracking-tight">
-              Building thoughtful web interfaces &amp; scalable software.
+              Building responsive web experiences and expanding into backend development through practical software projects.
             </p>
           </div>
 
