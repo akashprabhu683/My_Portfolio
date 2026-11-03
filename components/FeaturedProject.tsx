@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { portfolioData, Project } from "@/data/portfolio";
+import { trackProjectDemoClick, trackProjectGithubClick } from "@/lib/analytics";
 import {
   ExternalLink,
   Code2,
@@ -133,6 +134,7 @@ export function FeaturedProject() {
                   href={project.storefrontUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProjectDemoClick(project.title, "storefront_demo", "storefront")}
                   aria-label={`Open ${project.title} live customer storefront (opens in new tab)`}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                 >
@@ -147,6 +149,7 @@ export function FeaturedProject() {
                   href={project.adminUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProjectDemoClick(project.title, "admin_portal", "admin")}
                   aria-label={`Open ${project.title} admin management panel (opens in new tab)`}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-accent/10 border border-accent/30 text-accent font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                 >
@@ -161,6 +164,7 @@ export function FeaturedProject() {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProjectGithubClick(project.title, "ems_repository")}
                   aria-label={`View ${project.title} repository on GitHub (opens in new tab)`}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-border bg-background text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                 >
@@ -252,6 +256,7 @@ export function FeaturedProject() {
                   href={currentView.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProjectDemoClick(project.title, `${activeTab}_view`, activeTab)}
                   aria-label={`Open ${currentView.displayUrl} in a new tab`}
                   className="font-mono text-[11px] uppercase tracking-wider text-accent hover:underline flex items-center gap-1 font-semibold"
                 >

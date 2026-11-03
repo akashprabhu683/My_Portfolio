@@ -1,4 +1,7 @@
+"use client";
+
 import { portfolioData } from "@/data/portfolio";
+import { trackResumeDownload, trackCVView } from "@/lib/analytics";
 import {
   Download,
   FileText,
@@ -40,6 +43,7 @@ export function Resume() {
           <a
             href={resumeUrl}
             download="Akash_Prabhu_Resume.pdf"
+            onClick={() => trackResumeDownload("Akash_Prabhu_Resume.pdf")}
             aria-label={`Download ${portfolioData.name}'s official Resume in PDF format`}
             className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200 shadow-sm"
           >
@@ -51,6 +55,7 @@ export function Resume() {
             href={cvUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCVView("Akash_Prabhu_CV.pdf")}
             aria-label={`View ${portfolioData.name}'s comprehensive Curriculum Vitae PDF in a new tab`}
             className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-border bg-surface text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
           >

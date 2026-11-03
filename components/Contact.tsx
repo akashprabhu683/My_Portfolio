@@ -1,4 +1,7 @@
+"use client";
+
 import { portfolioData } from "@/data/portfolio";
+import { trackContactClick, trackSocialClick } from "@/lib/analytics";
 import { Mail, ArrowUpRight, MapPin, Send, Terminal } from "lucide-react";
 
 export function Contact() {
@@ -89,6 +92,7 @@ export function Contact() {
             <div className="pt-4">
               <a
                 href={`mailto:${contact.email}`}
+                onClick={() => trackContactClick("email")}
                 aria-label={`Send direct email to ${portfolioData.name} at ${contact.email}`}
                 className="group inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-4 bg-foreground text-background font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200 shadow-md w-full sm:w-auto text-center"
               >
@@ -137,6 +141,14 @@ export function Contact() {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      const platform = item.name.toLowerCase().includes("github")
+                        ? "github"
+                        : item.name.toLowerCase().includes("linkedin")
+                        ? "linkedin"
+                        : "x";
+                      trackSocialClick(platform, `${platform}_profile`);
+                    }}
                     aria-label={item.ariaLabel}
                     className="group flex items-center justify-between p-3 border border-border bg-surface hover:border-accent/40 hover:bg-muted/20 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                   >

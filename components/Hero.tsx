@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { ArrowDownRight, ArrowUpRight, FileDown } from "lucide-react";
 import { AnimatedCodePanel } from "@/components/AnimatedCodePanel";
+import { trackSocialClick, trackResumeDownload } from "@/lib/analytics";
 
 export function Hero() {
   return (
@@ -87,6 +90,7 @@ export function Hero() {
             <a
               href={portfolioData.resumeUrl}
               download
+              onClick={() => trackResumeDownload("Akash_Prabhu_Resume.pdf")}
               aria-label={`Download ${portfolioData.name}'s Resume (PDF)`}
               className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-accent/10 border border-accent/30 text-accent text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
             >
@@ -111,6 +115,7 @@ export function Hero() {
               href={portfolioData.contact.github}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSocialClick("github", "github_profile")}
               aria-label="Akash Prabhu on GitHub (opens in a new tab)"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
             >
@@ -121,6 +126,7 @@ export function Hero() {
               href={portfolioData.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSocialClick("linkedin", "linkedin_profile")}
               aria-label="Akash Prabhu on LinkedIn (opens in a new tab)"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
             >

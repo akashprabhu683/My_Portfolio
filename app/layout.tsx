@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { portfolioData, siteUrl } from "@/data/portfolio";
+import { Analytics } from "@/components/Analytics";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -199,6 +200,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { portfolioData, Project } from "@/data/portfolio";
+import { trackProjectDemoClick, trackProjectGithubClick } from "@/lib/analytics";
 import {
   ExternalLink,
   Code2,
@@ -223,6 +224,10 @@ export function OtherProjects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => {
+                        const targetId = `${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_live`;
+                        trackProjectDemoClick(project.title, targetId, "live");
+                      }}
                       aria-label={`Open ${project.title} live deployment (opens in new tab)`}
                       className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                     >
@@ -236,6 +241,10 @@ export function OtherProjects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => {
+                        const targetId = `${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_repo`;
+                        trackProjectGithubClick(project.title, targetId);
+                      }}
                       aria-label={`View ${project.title} source code on GitHub (opens in new tab)`}
                       className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-border bg-background text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
                     >

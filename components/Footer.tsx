@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
+import { trackSocialClick, trackContactClick } from "@/lib/analytics";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
@@ -82,6 +83,7 @@ export function Footer() {
                     href={portfolioData.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSocialClick("github", "github_profile")}
                     aria-label="Akash Prabhu on GitHub (opens in a new tab)"
                     className="inline-flex items-center gap-1.5 text-foreground/75 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors group"
                   >
@@ -94,6 +96,7 @@ export function Footer() {
                     href={portfolioData.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSocialClick("linkedin", "linkedin_profile")}
                     aria-label="Akash Prabhu on LinkedIn (opens in a new tab)"
                     className="inline-flex items-center gap-1.5 text-foreground/75 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors group"
                   >
@@ -104,6 +107,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${portfolioData.contact.email}`}
+                    onClick={() => trackContactClick("email")}
                     aria-label={`Send direct email to ${portfolioData.name}`}
                     className="inline-flex items-center gap-1.5 text-foreground/75 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors group"
                   >
@@ -141,6 +145,11 @@ export function Footer() {
           <div className="flex items-center gap-2 text-[11px]">
             <span>Designed &amp; Developed in Chennai, India</span>
           </div>
+        </div>
+
+        {/* ── Privacy Disclosure ────────────────────────────────────── */}
+        <div className="text-[11px] font-mono text-muted-foreground/80 text-center sm:text-left">
+          <span>Privacy Notice: This website uses Google Analytics 4 to collect usage and device-related information for website measurement and performance evaluation. Advertising personalisation and remarketing features are not enabled.</span>
         </div>
       </div>
     </footer>
