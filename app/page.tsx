@@ -97,7 +97,7 @@ export default function Home() {
           <Process />
         </section>
 
-        {/* 8. Resume & Experience Section */}
+        {/* 9. Resume & Experience Section */}
         <section
           id="resume"
           aria-label="Resume, Experience and Education"
@@ -106,7 +106,7 @@ export default function Home() {
           <Resume />
         </section>
 
-        {/* 9. Contact Section */}
+        {/* 10. Contact Section */}
         <section
           id="contact"
           aria-label="Contact Information"

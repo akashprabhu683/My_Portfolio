@@ -63,7 +63,7 @@ export function CurtainReveal() {
     let splitTimer: ReturnType<typeof setTimeout>;
     let morphTimer: ReturnType<typeof setTimeout>;
     let doneTimer: ReturnType<typeof setTimeout>;
-    const duration = 1150;
+    const duration = 550;
     const start = performance.now();
 
     const tick = (now: number) => {
@@ -93,9 +93,9 @@ export function CurtainReveal() {
               setMorphStyle({ dx, dy, scale });
             }
             setPhase("morphing");
-            doneTimer = setTimeout(finishReveal, 700);
-          }, 780);
-        }, 160);
+            doneTimer = setTimeout(finishReveal, 420);
+          }, 480);
+        }, 50);
       }
     };
 
@@ -128,7 +128,7 @@ export function CurtainReveal() {
           transform: isSplittingOrLater ? "translateX(-105%)" : "translateX(0%)",
           transition: prefersReducedMotion
             ? "none"
-            : "transform 780ms cubic-bezier(0.7, 0, 0.84, 0)",
+            : "transform 480ms cubic-bezier(0.7, 0, 0.84, 0)",
         }}
       >
         <div
@@ -153,7 +153,7 @@ export function CurtainReveal() {
           transform: isSplittingOrLater ? "translateX(105%)" : "translateX(0%)",
           transition: prefersReducedMotion
             ? "none"
-            : "transform 780ms cubic-bezier(0.7, 0, 0.84, 0)",
+            : "transform 480ms cubic-bezier(0.7, 0, 0.84, 0)",
         }}
       >
         <div
@@ -195,7 +195,7 @@ export function CurtainReveal() {
               : "translate3d(0, 0, 0) scale(1)",
             transition: prefersReducedMotion
               ? "none"
-              : "transform 680ms cubic-bezier(0.22, 1, 0.36, 1)",
+              : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
           <span className={!isSplittingOrLater ? "text-white" : "text-foreground"}>
