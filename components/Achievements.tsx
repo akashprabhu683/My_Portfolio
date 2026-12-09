@@ -211,7 +211,7 @@ export function Achievements() {
                     openCertificate(item);
                   }
                 }}
-                aria-label={`Inspect ${item.title} certificate — ${item.detail}`
+                aria-label={`Inspect ${item.title} certificate — ${item.detail}`}
                 className={`relative my-2 w-full h-44 sm:h-48 border bg-muted/20 overflow-hidden text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-300 ${
                   isFeatured
                     ? "border-amber-500/30 group-hover:border-amber-500/60"
