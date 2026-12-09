@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -26,49 +26,62 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const headerRef = useRef<HTMLElement | null>(null);
 
-  // Active-section scroll spy
+  // Track the active section and reveal the navbar according to scroll direction.
   useEffect(() => {
     let ticking = false;
 
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollPosition = window.scrollY + 140;
-          let current = "";
+      if (ticking) return;
 
-          for (let i = navItems.length - 1; i >= 0; i--) {
-            const section = document.getElementById(navItems[i].id);
-            if (section && scrollPosition >= section.offsetTop) {
-              current = navItems[i].id;
-              break;
-            }
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentScrollY = Math.max(0, window.scrollY);
+        const scrollPosition = currentScrollY + 140;
+        let current = "";
+
+        for (let i = navItems.length - 1; i >= 0; i--) {
+          const section = document.getElementById(navItems[i].id);
+          if (section && scrollPosition >= section.offsetTop) {
+            current = navItems[i].id;
+            break;
           }
+        }
 
-          if (window.scrollY < 200) {
-            current = "";
-          }
+        if (currentScrollY < 200) current = "";
 
-          setActiveSection(current);
-          setScrolled(window.scrollY > 20);
-          ticking = false;
-        });
-        ticking = true;
-      }
+        setActiveSection(current);
+        setScrolled(currentScrollY > 20);
+
+        const scrollDelta = currentScrollY - lastScrollY.current;
+        const focusIsInHeader = headerRef.current?.contains(document.activeElement) ?? false;
+
+        if (currentScrollY <= 80 || isOpen || focusIsInHeader) {
+          setIsHidden(false);
+        } else if (scrollDelta > 8) {
+          setIsHidden(true);
+        } else if (scrollDelta < -8) {
+          setIsHidden(false);
+        }
+
+        lastScrollY.current = currentScrollY;
+        ticking = false;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isOpen]);
 
-  // Escape key closes mobile menu
+  // Escape key closes mobile menu.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
+      if (e.key === "Escape" && isOpen) setIsOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -79,7 +92,11 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-all duration-300 ${
+        ref={headerRef}
+        onFocusCapture={() => setIsHidden(false)}
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-[transform,background-color,backdrop-filter] duration-300 ease-in-out ${
+          isHidden && !isOpen ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled
             ? "bg-background/85 backdrop-blur-sm"
             : "bg-background/95 backdrop-blur-none"
@@ -116,8 +133,6 @@ export function Navbar() {
                 </a>
               );
             })}
-
-            {/* Theme toggle — desktop */}
             <ThemeToggle />
           </nav>
 
@@ -163,7 +178,7 @@ export function Navbar() {
           </div>
         )}
       </header>
-      {/* Spacer to preserve natural flow under the fixed navbar */}
+      {/* Spacer to preserve natural flow under the fixed navbar. */}
       <div className="h-16 shrink-0" aria-hidden="true" />
     </>
   );
