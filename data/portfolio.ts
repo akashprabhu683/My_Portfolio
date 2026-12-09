@@ -324,6 +324,11 @@ export const portfolioData: PortfolioData = {
       technologies: ["Next.js", "TypeScript", "Database", "RBAC"],
       description:
         "Collaborative ERP attendance management system for Jaya Engineering College. Contributed substantially to core system architecture and business logic, including entity relationships, RBAC, period-wise attendance, substitutions, holidays, student TC, class changes, and academic administration workflows.",
+      contribution: [
+        "Designed and refined core entities, relationships, role-based access controls, and permission boundaries.",
+        "Implemented academic workflows for period-wise attendance, faculty substitutions, holidays and working days.",
+        "Worked on student transfer-certificate and class-change workflows, including related administrative controls.",
+      ],
       liveUrl: "https://jayaerp.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
       featured: false,
@@ -337,6 +342,11 @@ export const portfolioData: PortfolioData = {
       technologies: ["Next.js", "TypeScript", "Database", "Authentication"],
       description:
         "Smart clinic appointment and management platform supporting frontend interfaces, backend workflows, database integration, authentication, role-based access, and appointment-management capabilities.",
+      contribution: [
+        "Built and refined patient, doctor and administrator profile workflows with role-aware access.",
+        "Worked on appointment-management flows, clinic/service configuration and patient profile history.",
+        "Fixed API response-handling issues and added backend test coverage for profile-related behavior.",
+      ],
       liveUrl: "https://medislot-lake.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/medislot",
       featured: false,
@@ -350,6 +360,10 @@ export const portfolioData: PortfolioData = {
       technologies: ["Next.js", "Firebase", "Firestore", "Tailwind CSS"],
       description:
         "Retail e-commerce storefront supporting live inventory, customer ordering, and order-status tracking. Uses in-person and click-and-collect arrangements without online payment processing.",
+      contribution: [
+        "Contributed to backend functionality and Firebase integration across the storefront and management experience.",
+        "Supported Firestore data modelling for inventory and order-management workflows.",
+      ],
       liveUrl: "https://ecommerce-storefront-client.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/EMS",
       featured: false,
@@ -365,6 +379,11 @@ export const portfolioData: PortfolioData = {
       technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       description:
         "Language-learning platform designed around structured lessons, multi-language support, and interactive learning workflows. Currently under development and not yet published as a production deployment.",
+      contribution: [
+        "Developing the learning experience, curriculum navigation and interactive lesson workflows.",
+        "Building multilingual learning content and progress-oriented learner experiences.",
+        "Working across frontend and platform features while the product remains in active development.",
+      ],
       githubUrl: "https://github.com/akashprabhu683/linguanest",
       featured: false,
     },
@@ -377,6 +396,10 @@ export const portfolioData: PortfolioData = {
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
         "Collaborative software product where I worked as a frontend contributor, delivering approximately 35% of the frontend implementation and UI workflows between January and May 2026.",
+      contribution: [
+        "Contributed approximately 35% of the frontend implementation as a team member, not as the product founder.",
+        "Worked on interface components and user-facing workflows from January to May 2026.",
+      ],
       liveUrl: "https://talkease20.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/TalkeaseRepo",
       featured: false,

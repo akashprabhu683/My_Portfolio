@@ -94,6 +94,20 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
             </p>
           )}
 
+          {project.contribution && project.contribution.length > 0 && (
+            <details className="group/details border-t border-border pt-3 mt-3">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-accent font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span>My contributions</span>
+                <span className="text-muted-foreground transition-transform group-open/details:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <ul className="mt-3 space-y-2 pl-4 list-disc marker:text-accent text-xs sm:text-sm text-foreground/80 leading-relaxed">
+                {project.contribution.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+
           {/* Technologies */}
           {project.technologies && project.technologies.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
