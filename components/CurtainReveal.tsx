@@ -20,7 +20,7 @@ function getReducedMotionServerSnapshot() {
 
 export function CurtainReveal() {
   const [phase, setPhase] = useState<
-    "counting" | "splitting" | "morphing" | "repeat-fading" | "done"
+    "counting" | "splitting" | "morphing" | "repeat-fading" | "glitching" | "done"
   >("counting");
   const [progress, setProgress] = useState(0);
   const [morphStyle, setMorphStyle] = useState<{
@@ -45,6 +45,19 @@ export function CurtainReveal() {
       setPhase("done");
       window.dispatchEvent(new Event("ap-curtain-done"));
     };
+
+    // Invalid routes use a short digital signal-corruption transition instead
+    // of the portfolio's regular curtain loader.
+    if (document.querySelector("[data-not-found-page]")) {
+      if (prefersReducedMotion) {
+        finishReveal();
+        return;
+      }
+
+      setPhase("glitching");
+      const glitchTimer = setTimeout(finishReveal, 1180);
+      return () => clearTimeout(glitchTimer);
+    }
 
     // Reduced-motion users should not receive the animated loader on either
     // first visits or reloads. Reveal immediately without moving the hero name.
@@ -133,6 +146,23 @@ export function CurtainReveal() {
   }, [prefersReducedMotion]);
 
   if (phase === "done") return null;
+
+  if (phase === "glitching") {
+    return (
+      <div className="not-found-glitch-screen" aria-hidden="true">
+        <div className="not-found-glitch-grid" />
+        <div className="not-found-glitch-scanlines" />
+        <div className="not-found-glitch-band not-found-glitch-band-one" />
+        <div className="not-found-glitch-band not-found-glitch-band-two" />
+        <div className="not-found-glitch-content">
+          <span className="not-found-glitch-label">SYSTEM INTERRUPT / ROUTE ERROR</span>
+          <strong className="not-found-glitch-code" data-text="404">404</strong>
+          <span className="not-found-glitch-status">RECONSTRUCTING PAGE...</span>
+        </div>
+        <div className="not-found-glitch-pixels" />
+      </div>
+    );
+  }
 
   const isSplittingOrLater =
     phase === "splitting" || phase === "morphing" || phase === "repeat-fading";
