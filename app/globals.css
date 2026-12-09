@@ -354,3 +354,26 @@ body {
     animation: none !important;
   }
 }
+
+
+/* Frosted-glass footer surface */
+.footer-glass {
+  background-color: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+  backdrop-filter: blur(22px) saturate(1.18);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.footer-glass::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 48%
+    );
+}
