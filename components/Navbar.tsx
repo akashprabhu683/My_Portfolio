@@ -33,6 +33,7 @@ export function Navbar() {
   const scrollDistance = useRef(0);
   const headerRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
+  const keyboardNavigation = useRef(false);
 
   // Keep menu state available to the scroll listener without rebinding it.
   useEffect(() => {
@@ -49,7 +50,8 @@ export function Navbar() {
       const currentY = Math.max(0, window.scrollY);
       const delta = currentY - lastScrollY.current;
       const focusIsInHeader =
-        headerRef.current?.contains(document.activeElement) ?? false;
+        keyboardNavigation.current &&
+        (headerRef.current?.contains(document.activeElement) ?? false);
 
       let currentSection = "";
       for (const item of navItems) {
@@ -103,15 +105,37 @@ export function Navbar() {
     };
   }, []);
 
+  // Keep keyboard-focused navigation visible without pinning it after mouse clicks.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") keyboardNavigation.current = true;
       if (event.key === "Escape" && isOpenRef.current) {
         isOpenRef.current = false;
         setIsOpen(false);
       }
     };
+    const handlePointerDown = () => {
+      keyboardNavigation.current = false;
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, []);
+
+  // Close the mobile panel when resizing into the desktop navigation layout.
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      isOpenRef.current = false;
+      setIsOpen(false);
+      setIsHidden(false);
+    };
+    desktopQuery.addEventListener("change", handleBreakpointChange);
+    return () => desktopQuery.removeEventListener("change", handleBreakpointChange);
   }, []);
 
   const closeMenu = () => {
