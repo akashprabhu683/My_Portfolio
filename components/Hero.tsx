@@ -77,7 +77,6 @@ export function Hero() {
                     src="/images/akash-prabhu.png"
                     alt={`${portfolioData.name} – ${portfolioData.professionalTitle}`}
                     fill
-                    priority
                     quality={95}
                     sizes="(min-width: 640px) 300px, 260px"
                     className="object-contain object-top select-none pointer-events-none"
