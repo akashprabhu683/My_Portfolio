@@ -9,6 +9,7 @@ import { Achievements } from "@/components/Achievements";
 import { Process } from "@/components/Process";
 import { Resume } from "@/components/Resume";
 import { Contact } from "@/components/Contact";
+import { ClientTrust } from "@/components/ClientTrust";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -106,7 +107,16 @@ export default function Home() {
           <Resume />
         </section>
 
-        {/* 10. Contact Section */}
+        {/* 10. Client Trust & Payment Terms */}
+        <section
+          id="client-trust"
+          aria-label="Project process and payment terms"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
+        >
+          <ClientTrust />
+        </section>
+
+        {/* 11. Contact Section */}
         <section
           id="contact"
           aria-label="Contact Information"
