@@ -46,6 +46,13 @@ export function CurtainReveal() {
       window.dispatchEvent(new Event("ap-curtain-done"));
     };
 
+    // Reduced-motion users should not receive the animated loader on either
+    // first visits or reloads. Reveal immediately without moving the hero name.
+    if (prefersReducedMotion) {
+      finishReveal();
+      return;
+    }
+
     if (sessionStorage.getItem("ap_curtain_seen") === "1") {
       // Returning visits keep the hero name in its normal position. Run the
       // loader again, then split the curtain and fade only its overlay text.
@@ -73,14 +80,6 @@ export function CurtainReveal() {
         cancelAnimationFrame(rafId);
         clearTimeout(doneTimer);
       };
-    }
-
-    if (prefersReducedMotion) {
-      const instantTimer = setTimeout(() => {
-        setProgress(100);
-        finishReveal();
-      }, 40);
-      return () => clearTimeout(instantTimer);
     }
 
     let rafId = 0;
