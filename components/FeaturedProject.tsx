@@ -225,14 +225,14 @@ export function FeaturedProject() {
             className="border border-border bg-background overflow-hidden shadow-lg transition-colors"
           >
             {/* Window Chrome / Browser Bar */}
-            <div className="flex items-center justify-between font-mono text-xs border-b border-border px-4 py-3 bg-muted/40">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs border-b border-border px-4 py-3 bg-muted/40">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" aria-hidden="true" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" aria-hidden="true" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" aria-hidden="true" />
                 
                 {/* Dynamic Address Bar */}
-                <div className="ml-2 sm:ml-4 px-3 py-1 bg-background border border-border flex items-center gap-2 text-[11px] sm:text-xs text-foreground/80 font-mono max-w-[210px] xs:max-w-[280px] sm:max-w-md truncate">
+                <div className="ml-2 sm:ml-4 min-w-0 px-3 py-1 bg-background border border-border flex items-center gap-2 text-[11px] sm:text-xs text-foreground/80 font-mono max-w-[min(42vw,210px)] sm:max-w-md truncate">
                   <span className="text-accent font-semibold select-none">https://</span>
                   <span className="truncate">{currentView.displayUrl}</span>
                 </div>
