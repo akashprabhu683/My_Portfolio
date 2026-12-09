@@ -383,16 +383,13 @@ body {
 .curtain-loader {
   color: var(--foreground);
 }
-.curtain-loader .bg-\\[\\#09090b\\] {
-  background-color: var(--background);
-}
 .curtain-loader .text-white,
-.curtain-loader .text-white\\/90 {
+.curtain-loader [class~="text-white/90"] {
   color: var(--foreground);
 }
 .curtain-loader .bg-white {
   background-color: var(--accent);
 }
-.curtain-loader .bg-white\\/15 {
+.curtain-loader [class~="bg-white/15"] {
   background-color: color-mix(in srgb, var(--foreground) 15%, transparent);
 }
