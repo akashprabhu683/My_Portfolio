@@ -263,7 +263,6 @@ export function FeaturedProject() {
                 alt={`${currentView.title} interface screenshot for EMS`}
                 fill
                 quality={95}
-                priority={activeTab === "storefront"}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1152px"
                 className="object-cover object-top"
               />
