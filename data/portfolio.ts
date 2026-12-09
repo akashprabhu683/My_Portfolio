@@ -377,6 +377,7 @@ export const portfolioData: PortfolioData = {
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
         "Collaborative software product where I worked as a frontend contributor, delivering approximately 35% of the frontend implementation and UI workflows between January and May 2026.",
+      githubUrl: "https://github.com/akashprabhu683/TalkeaseRepo",
       featured: false,
     },
   ],
