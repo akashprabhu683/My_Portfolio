@@ -356,32 +356,29 @@ body {
 }
 
 
-/* Stronger frosted-glass footer surface */
+/* Layered ambient glass footer — visual glow extends upward without moving or overlapping page content. */
 .footer-glass {
-  /* A lighter glass surface lets the page's ambient background show through without covering the contact section. */
-  background-color: color-mix(in srgb, var(--background) 24%, transparent);
-  -webkit-backdrop-filter: blur(80px) saturate(1.8);
-  backdrop-filter: blur(80px) saturate(1.8);
+  position: relative;
+  background-color: color-mix(in srgb, var(--background) 18%, transparent);
+  -webkit-backdrop-filter: blur(36px) saturate(1.8);
+  backdrop-filter: blur(36px) saturate(1.8);
   box-shadow:
-    0 -1px 0 color-mix(in srgb, var(--foreground) 14%, transparent),
-    0 -24px 72px rgba(0, 0, 0, 0.16);
+    0 -1px 0 color-mix(in srgb, var(--foreground) 16%, transparent),
+    0 -24px 72px rgba(0, 0, 0, 0.18);
 }
 
 .footer-glass::before {
   position: absolute;
-  inset: 0;
+  inset: -88px 0 0;
   z-index: 0;
   pointer-events: none;
   content: "";
+  opacity: 0.9;
+  filter: blur(42px);
   background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--accent) 9%, transparent),
-      color-mix(in srgb, var(--background) 10%, transparent) 52%,
-      color-mix(in srgb, var(--accent) 4%, transparent)
-    );
-  -webkit-backdrop-filter: blur(56px) saturate(1.65);
-  backdrop-filter: blur(56px) saturate(1.65);
+    radial-gradient(ellipse at 14% 42%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 58%),
+    radial-gradient(ellipse at 78% 20%, color-mix(in srgb, var(--accent) 17%, transparent) 0%, transparent 54%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%);
 }
 
 
