@@ -171,7 +171,7 @@ export function CurtainReveal() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[9999] overflow-hidden select-none ${
+      className={`curtain-loader fixed inset-0 z-[9999] overflow-hidden select-none ${
         isSplittingOrLater ? "pointer-events-none" : ""
       }`}
     >
