@@ -115,17 +115,7 @@ export function Achievements() {
           return (
             <article
               key={item.title}
-              onClick={() => openCertificate(item)}
-              role="button"
-              tabIndex={0}
-              aria-label={`Inspect ${item.title} certificate — ${item.detail}`}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  openCertificate(item);
-                }
-              }}
-              className={`group relative flex flex-col justify-between border cursor-pointer select-none overflow-hidden p-6 sm:p-7 transition-all duration-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+              className={`group relative flex flex-col justify-between border select-none overflow-hidden p-6 sm:p-7 transition-all duration-300 hover:shadow-lg ${
                 isFeatured
                   ? "border-amber-500/50 bg-gradient-to-br from-amber-500/[0.06] via-surface to-background hover:border-amber-500 shadow-sm"
                   : "border-border bg-surface hover:border-accent/50 hover:bg-muted/10"
@@ -211,8 +201,11 @@ export function Achievements() {
               </div>
 
               {/* Embedded Document Preview Foil */}
-              <div
-                className={`relative my-2 w-full h-44 sm:h-48 border bg-muted/20 overflow-hidden transition-all duration-300 ${
+              <button
+                type="button"
+                onClick={() => openCertificate(item)}
+                aria-label={`Inspect ${item.title} certificate — ${item.detail}`}
+                className={`relative my-2 w-full h-44 sm:h-48 border bg-muted/20 overflow-hidden text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-300 ${
                   isFeatured
                     ? "border-amber-500/30 group-hover:border-amber-500/60"
                     : "border-border group-hover:border-accent/40"
@@ -272,7 +265,7 @@ export function Achievements() {
                     <span>Inspect Credential</span>
                   </span>
                 </div>
-              </div>
+              </button>
 
               {/* Card Footer Actions */}
               <div className="flex items-center justify-between gap-3 pt-4 border-t border-border font-mono text-xs mt-3">
@@ -281,7 +274,7 @@ export function Achievements() {
                   <span>Verified Authenticity</span>
                 </span>
 
-                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center gap-2">
                   {item.pdfUrl && (
                     <a
                       href={item.pdfUrl}
