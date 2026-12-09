@@ -20,7 +20,7 @@ function getReducedMotionServerSnapshot() {
 
 export function CurtainReveal() {
   const [phase, setPhase] = useState<
-    "counting" | "splitting" | "morphing" | "done"
+    "counting" | "splitting" | "morphing" | "repeat-fading" | "done"
   >("counting");
   const [progress, setProgress] = useState(0);
   const [morphStyle, setMorphStyle] = useState<{
@@ -47,8 +47,32 @@ export function CurtainReveal() {
     };
 
     if (sessionStorage.getItem("ap_curtain_seen") === "1") {
-      const t = setTimeout(finishReveal, 0);
-      return () => clearTimeout(t);
+      // Returning visits keep the hero name in its normal position. Run the
+      // loader again, then split the curtain and fade only its overlay text.
+      let rafId = 0;
+      let doneTimer: ReturnType<typeof setTimeout>;
+      const duration = 550;
+      const start = performance.now();
+
+      const tick = (now: number) => {
+        const ratio = Math.min((now - start) / duration, 1);
+        const eased = 1 - (1 - ratio) * (1 - ratio);
+        setProgress(Math.round(eased * 100));
+
+        if (ratio < 1) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          setProgress(100);
+          setPhase("repeat-fading");
+          doneTimer = setTimeout(finishReveal, 420);
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+      return () => {
+        cancelAnimationFrame(rafId);
+        clearTimeout(doneTimer);
+      };
     }
 
     if (prefersReducedMotion) {
@@ -111,7 +135,8 @@ export function CurtainReveal() {
 
   if (phase === "done") return null;
 
-  const isSplittingOrLater = phase === "splitting" || phase === "morphing";
+  const isSplittingOrLater =
+    phase === "splitting" || phase === "morphing" || phase === "repeat-fading";
   const isMorphing = phase === "morphing";
 
   return (
@@ -176,7 +201,7 @@ export function CurtainReveal() {
         <div
           className="flex items-center gap-2.5 font-mono text-xs sm:text-sm md:text-base uppercase tracking-[0.35em] font-semibold text-white/90 mb-3 sm:mb-4"
           style={{
-            opacity: isMorphing ? 0 : 1,
+            opacity: isMorphing || phase === "repeat-fading" ? 0 : 1,
             transition: prefersReducedMotion ? "none" : "opacity 320ms ease-out",
           }}
         >
@@ -189,6 +214,8 @@ export function CurtainReveal() {
           className="inline-block font-black tracking-tighter uppercase whitespace-nowrap leading-none mb-6 sm:mb-8 will-change-transform"
           style={{
             fontSize: "clamp(1.75rem, 8.2vw, 7.5rem)",
+            opacity: phase === "repeat-fading" ? 0 : 1,
+            transition: prefersReducedMotion ? "none" : "opacity 320ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
             transformOrigin: "top left",
             transform: isMorphing
               ? `translate3d(${morphStyle.dx}px, ${morphStyle.dy}px, 0) scale(${morphStyle.scale})`
@@ -206,7 +233,7 @@ export function CurtainReveal() {
         <div
           className="flex flex-col items-center"
           style={{
-            opacity: isMorphing ? 0 : 1,
+            opacity: isMorphing || phase === "repeat-fading" ? 0 : 1,
             transition: prefersReducedMotion ? "none" : "opacity 320ms ease-out",
           }}
         >
