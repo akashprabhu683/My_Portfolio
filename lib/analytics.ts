@@ -109,3 +109,14 @@ export function trackCVView(documentName = "Akash_Prabhu_CV.pdf"): void {
     file_extension: "pdf",
   });
 }
+
+/**
+ * Tracks service-package enquiry intent without collecting visitor information.
+ */
+export function trackServiceEnquiry(serviceName: string, startingPrice: string): void {
+  trackEvent("select_service", {
+    content_type: "service_package",
+    item_id: serviceName,
+    starting_price: startingPrice,
+  });
+}
