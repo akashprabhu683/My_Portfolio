@@ -54,7 +54,7 @@ export function trackSocialClick(
  * Tracks contact/inquiry initiation without recording personal identifiers.
  * Only records the communication method (e.g., 'email'); zero PII is sent.
  */
-export function trackContactClick(method: "email" | "phone"): void {
+export function trackContactClick(method: "email" | "phone" | "whatsapp"): void {
   trackEvent("click_contact", {
     contact_method: method,
   });
@@ -118,5 +118,22 @@ export function trackServiceEnquiry(serviceName: string, startingPrice: string):
     content_type: "service_package",
     item_id: serviceName,
     starting_price: startingPrice,
+  });
+}
+
+
+/**
+ * Tracks a visitor's attempt to send a structured project enquiry.
+ * Deliberately excludes names, email addresses, phone numbers and free-text descriptions.
+ */
+export function trackEnquiryStart(
+  method: "email" | "whatsapp",
+  projectType: string,
+  budgetRange: string
+): void {
+  trackEvent("generate_lead", {
+    method,
+    project_type: projectType,
+    budget_range: budgetRange,
   });
 }
