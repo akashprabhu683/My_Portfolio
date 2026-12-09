@@ -356,14 +356,15 @@ body {
 }
 
 
-/* Frosted-glass footer surface */
+/* Stronger frosted-glass footer surface */
 .footer-glass {
-  background-color: color-mix(in srgb, var(--background) 58%, transparent);
-  -webkit-backdrop-filter: blur(34px) saturate(1.4);
-  backdrop-filter: blur(34px) saturate(1.4);
+  /* Keep the surface translucent so the content behind it remains visible to the blur. */
+  background-color: color-mix(in srgb, var(--background) 32%, transparent);
+  -webkit-backdrop-filter: blur(68px) saturate(1.7);
+  backdrop-filter: blur(68px) saturate(1.7);
   box-shadow:
-    0 -1px 0 color-mix(in srgb, var(--foreground) 10%, transparent),
-    0 -18px 54px rgba(0, 0, 0, 0.12);
+    0 -1px 0 color-mix(in srgb, var(--foreground) 14%, transparent),
+    0 -24px 72px rgba(0, 0, 0, 0.16);
 }
 
 .footer-glass::before {
@@ -375,12 +376,12 @@ body {
   background:
     linear-gradient(
       135deg,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      color-mix(in srgb, var(--background) 18%, transparent) 52%,
-      color-mix(in srgb, var(--accent) 5%, transparent)
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      color-mix(in srgb, var(--background) 10%, transparent) 52%,
+      color-mix(in srgb, var(--accent) 4%, transparent)
     );
-  -webkit-backdrop-filter: blur(34px) saturate(1.4);
-  backdrop-filter: blur(34px) saturate(1.4);
+  -webkit-backdrop-filter: blur(56px) saturate(1.65);
+  backdrop-filter: blur(56px) saturate(1.65);
 }
 
 
