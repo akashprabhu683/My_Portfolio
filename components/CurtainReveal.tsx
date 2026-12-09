@@ -54,9 +54,14 @@ export function CurtainReveal() {
         return;
       }
 
-      setPhase("glitching");
+      // Defer the visual phase transition to the next task so the effect
+      // does not synchronously schedule a React state update.
+      const glitchStartTimer = setTimeout(() => setPhase("glitching"), 0);
       const glitchTimer = setTimeout(finishReveal, 1180);
-      return () => clearTimeout(glitchTimer);
+      return () => {
+        clearTimeout(glitchStartTimer);
+        clearTimeout(glitchTimer);
+      };
     }
 
     // Reduced-motion users should not receive the animated loader on either
