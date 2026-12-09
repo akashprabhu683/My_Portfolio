@@ -98,7 +98,7 @@ export const SECTION_NUMBERS = {
   achievements: "06",
   process: "07",
   resume: "08",
-  contact: "09",
+  contact: "10",
 } as const;
 
 export interface PortfolioData {
