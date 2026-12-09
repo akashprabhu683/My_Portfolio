@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background text-foreground px-5 py-16">
+    <main data-not-found-page className="min-h-screen flex items-center justify-center bg-background text-foreground px-5 py-16">
       <div className="w-full max-w-2xl border border-border p-8 sm:p-12">
         <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent mb-6">
           Error 404 <span aria-hidden="true">/</span> Page not found
