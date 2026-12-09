@@ -433,6 +433,18 @@ export const portfolioData: PortfolioData = {
       featured: false,
     },
     {
+      title: "SmartBridge · Google Cloud",
+      detail: "Google Cloud Generative AI Foundations Workshop",
+      issuer: "SmartBridge Educational Services Pvt Ltd",
+      year: "2026",
+      fileSize: "1.3 MB",
+      certificateId: "WS-GCGF-2026-10000",
+      category: "Cloud & AI Workshop",
+      featured: false,
+      pdfUrl: "/certificates/smartbridge-genai-workshop.pdf",
+      certificateImage: "/certificates/smartbridge-genai-workshop.png",
+    },
+    {
       title: "MongoDB",
       detail: "MongoDB Basics for Students",
       issuer: "MongoDB",
