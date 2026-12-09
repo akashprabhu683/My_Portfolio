@@ -26,9 +26,9 @@
   --muted-foreground: #52525b;
   --border: #e4e4e7;
   --border-subtle: #f0f0f2;
-  --accent: #0891b2;
+  --accent: #0e7490;
   --accent-foreground: #ffffff;
-  --accent-muted: rgba(8, 145, 178, 0.10);
+  --accent-muted: rgba(14, 116, 144, 0.10);
 
   color-scheme: light;
 }
