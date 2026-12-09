@@ -28,6 +28,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   // Track the active section and reveal the navbar according to scroll direction.
   useEffect(() => {
@@ -56,8 +57,7 @@ export function Navbar() {
         setScrolled(currentScrollY > 20);
 
         const scrollDelta = currentScrollY - lastScrollY.current;
-        const header = document.querySelector("header");
-        const focusIsInHeader = header?.contains(document.activeElement) ?? false;
+        const focusIsInHeader = headerRef.current?.contains(document.activeElement) ?? false;
 
         if (currentScrollY <= 80 || isOpen || focusIsInHeader) {
           setIsHidden(false);
@@ -92,6 +92,7 @@ export function Navbar() {
   return (
     <>
       <header
+        ref={headerRef}
         onFocusCapture={() => setIsHidden(false)}
         className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-[transform,background-color,backdrop-filter] duration-300 ease-in-out ${
           isHidden && !isOpen ? "-translate-y-full" : "translate-y-0"
