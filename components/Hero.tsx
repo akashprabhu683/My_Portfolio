@@ -1,40 +1,55 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { ArrowDownRight, ArrowUpRight, FileDown } from "lucide-react";
 import { AnimatedCodePanel } from "@/components/AnimatedCodePanel";
 import { trackSocialClick, trackResumeDownload } from "@/lib/analytics";
 
 export function Hero() {
+  const [heroNameVisible, setHeroNameVisible] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (
+      sessionStorage.getItem("ap_curtain_seen") === "1" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const t = setTimeout(() => setHeroNameVisible(true), 0);
+      return () => clearTimeout(t);
+    }
+
+    const onDone = () => setHeroNameVisible(true);
+    window.addEventListener("ap-curtain-done", onDone);
+    return () => window.removeEventListener("ap-curtain-done", onDone);
+  }, []);
+
   return (
-    <div className="relative flex flex-col justify-center min-h-[calc(100vh-4rem)] py-8 sm:py-12 lg:py-14 overflow-hidden">
+    <div className="relative flex flex-col justify-center min-h-[calc(100vh-4rem)] pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
       
       {/* ── Main Two-Column Hero Grid ────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
         
-        {/* ── Left Column: Headline + Tagline + Typewriter + CTAs ── */}
-        <div className="md:col-span-7 flex flex-col justify-center order-2 md:order-1">
-          {/* Eyebrow badge */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold mb-3 sm:mb-4">
-            <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
-            <span>{portfolioData.professionalTitle}</span>
+        {/* ── Left Column: Enlarged Name Top + Role/Typewriter/CTAs Bottom ── */}
+        <div className="md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
+          {/* Top Block: Enlarged Single-Line Name + Smaller Tagline */}
+          <div>
+            <h1
+              className={`font-black uppercase tracking-tighter text-foreground leading-none whitespace-nowrap mb-3 select-none ${
+                heroNameVisible ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ fontSize: "clamp(1.85rem, 4.35vw, 4.55rem)" }}
+            >
+              <span id="hero-name-target" className="inline-block whitespace-nowrap">
+                AKASH PRABHU P
+              </span>
+            </h1>
+
+            <p className="text-xs sm:text-sm text-muted-foreground font-normal tracking-tight max-w-md">
+              Building modern, responsive websites for small businesses and professionals.
+            </p>
           </div>
-
-          {/* Headline Name — fluid typography, guaranteed no orphan "P" */}
-          <h1
-            className="font-black uppercase tracking-tighter text-foreground leading-[0.95] mb-2 sm:mb-3 select-none"
-            style={{ fontSize: "clamp(2.4rem, 4.4vw, 4.75rem)" }}
-          >
-            <span className="inline-block">AKASH</span>{" "}
-            <span className="inline-block whitespace-nowrap">PRABHU&nbsp;P</span>
-          </h1>
-
-          {/* Small Tagline below name */}
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-normal tracking-tight mb-5 sm:mb-6">
-            Building responsive web experiences & expanding into backend development.
-          </p>
 
           {/* Mobile Portrait Display (< md / 768px) */}
           <div className="md:hidden flex flex-col items-center my-4">
@@ -69,70 +84,90 @@ export function Hero() {
                   />
                 </div>
               </div>
+              <div
+                className="absolute inset-0 pointer-events-none portrait-edge-blend"
+                aria-hidden="true"
+              />
             </div>
           </div>
 
-          {/* Typewriter terminal container placed between Name/Tag and CTAs */}
-          <div className="w-full max-w-xl mb-6 sm:mb-8">
-            <AnimatedCodePanel />
-          </div>
+          {/* Bottom Block: Role + Typewriter + CTAs + Profiles */}
+          <div className="space-y-5 sm:space-y-6">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
+                  <span>{portfolioData.professionalTitle}</span>
+                </span>
+                <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
+                <span className="text-muted-foreground font-mono text-[11px] sm:text-xs">
+                  Chennai, Tamil Nadu · Available for Freelance
+                </span>
+              </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
-            <Link
-              href="#featured-project"
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-foreground text-background text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
-            >
-              <span>View My Work</span>
-              <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+              <div className="w-full max-w-xl">
+                <AnimatedCodePanel />
+              </div>
+            </div>
 
-            <a
-              href={portfolioData.resumeUrl}
-              download
-              onClick={() => trackResumeDownload("Akash_Prabhu_Resume.pdf")}
-              aria-label={`Download ${portfolioData.name}'s Resume (PDF)`}
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-accent/10 border border-accent/30 text-accent text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
-            >
-              <FileDown className="w-4 h-4" aria-hidden="true" />
-              <span>Resume</span>
-            </a>
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-foreground text-background text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
 
-            <Link
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 border border-border text-foreground text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
-            >
-              <span>Get In Touch</span>
-            </Link>
-          </div>
+              <a
+                href="#featured-project"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 border border-border text-foreground text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
+              >
+                <span>View My Work</span>
+                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+              </a>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-5 text-sm">
-            <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
-              Profiles:
-            </span>
-            <a
-              href={portfolioData.contact.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackSocialClick("github", "github_profile")}
-              aria-label="Akash Prabhu on GitHub (opens in a new tab)"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href={portfolioData.contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackSocialClick("linkedin", "linkedin_profile")}
-              aria-label="Akash Prabhu on LinkedIn (opens in a new tab)"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+              <a
+                href={portfolioData.resumeUrl}
+                download
+                onClick={() => trackResumeDownload("Akash_Prabhu_Resume.pdf")}
+                aria-label={`Download ${portfolioData.name}'s Resume (PDF)`}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs uppercase tracking-wider font-medium text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
+              >
+                <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Resume</span>
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-5 text-sm">
+              <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
+                Profiles:
+              </span>
+              <a
+                href={portfolioData.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSocialClick("github", "github_profile")}
+                aria-label="Akash Prabhu on GitHub (opens in a new tab)"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={portfolioData.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSocialClick("linkedin", "linkedin_profile")}
+                aria-label="Akash Prabhu on LinkedIn (opens in a new tab)"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors font-medium"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -171,6 +206,10 @@ export function Hero() {
                 />
               </div>
             </div>
+            <div
+              className="absolute inset-0 pointer-events-none portrait-edge-blend"
+              aria-hidden="true"
+            />
           </div>
 
         </div>

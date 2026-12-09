@@ -1,10 +1,12 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
+import { Services } from "@/components/Services";
 import { Skills } from "@/components/Skills";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { OtherProjects } from "@/components/OtherProjects";
 import { Achievements } from "@/components/Achievements";
+import { Process } from "@/components/Process";
 import { Resume } from "@/components/Resume";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -36,61 +38,79 @@ export default function Home() {
         <section
           id="about"
           aria-label="About Akash Prabhu"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <About />
         </section>
 
-        {/* 3. Skills Section */}
+        {/* 3. Services Section */}
+        <section
+          id="services"
+          aria-label="Services and Pricing"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
+        >
+          <Services />
+        </section>
+
+        {/* 4. Skills Section */}
         <section
           id="skills"
           aria-label="Skills & Technical Scope"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <Skills />
         </section>
 
-        {/* 4. Featured Project Section */}
+        {/* 5. Featured Project Section */}
         <section
           id="featured-project"
           aria-label="Featured Project"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <FeaturedProject />
         </section>
 
-        {/* 5. Other Projects Section */}
+        {/* 6. Other Projects Section */}
         <section
           id="other-projects"
           aria-label="Other Projects"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <OtherProjects />
         </section>
 
-        {/* 6. Achievements Section */}
+        {/* 7. Achievements Section */}
         <section
           id="achievements"
           aria-label="Certifications & Achievements"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <Achievements />
         </section>
 
-        {/* 7. Resume & Experience Section */}
+        {/* 8. Development Process Section */}
+        <section
+          id="process"
+          aria-label="Development Process"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
+        >
+          <Process />
+        </section>
+
+        {/* 8. Resume & Experience Section */}
         <section
           id="resume"
           aria-label="Resume, Experience and Education"
-          className="py-16 sm:py-24 border-b border-border scroll-mt-16"
+          className="py-12 sm:py-16 border-b border-border scroll-mt-16"
         >
           <Resume />
         </section>
 
-        {/* 8. Contact Section */}
+        {/* 9. Contact Section */}
         <section
           id="contact"
           aria-label="Contact Information"
-          className="py-16 sm:py-24 scroll-mt-16"
+          className="py-12 sm:py-16 scroll-mt-16"
         >
           <Contact />
         </section>

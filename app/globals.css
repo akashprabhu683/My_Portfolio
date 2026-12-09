@@ -33,6 +33,13 @@
   color-scheme: light;
 }
 
+[data-theme="light"] .portrait-edge-blend {
+  box-shadow:
+    inset 0 32px 28px -8px var(--background),
+    inset 32px 0 28px -8px var(--background),
+    inset -32px 0 28px -8px var(--background);
+}
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

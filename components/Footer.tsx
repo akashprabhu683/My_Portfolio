@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { trackSocialClick, trackContactClick } from "@/lib/analytics";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
@@ -10,6 +9,7 @@ export function Footer() {
 
   const navLinks = [
     { label: "About", href: "#about" },
+    { label: "Services", href: "#services" },
     { label: "Skills", href: "#skills" },
     { label: "Featured", href: "#featured-project" },
     { label: "Projects", href: "#other-projects" },
@@ -60,12 +60,12 @@ export function Footer() {
             <ul className="space-y-2 font-mono text-xs">
               {navLinks.map((item) => (
                 <li key={item.label}>
-                  <Link
+                  <a
                     href={item.href}
                     className="text-foreground/75 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors inline-block"
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

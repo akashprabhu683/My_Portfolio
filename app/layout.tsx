@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { portfolioData, siteUrl } from "@/data/portfolio";
 import { Analytics } from "@/components/Analytics";
+import { CurtainReveal } from "@/components/CurtainReveal";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -199,6 +200,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className="antialiased bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
+        <CurtainReveal />
         {children}
         <Analytics />
       </body>
