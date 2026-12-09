@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
-import { trackContactClick, trackSocialClick } from "@/lib/analytics";
+import { trackContactClick, trackEnquiryStart, trackSocialClick } from "@/lib/analytics";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   Mail,
@@ -99,7 +99,8 @@ export function Contact() {
 
   const handleSendWhatsApp = () => {
     if (!validateForm() || !whatsappUrl) return;
-    trackContactClick("phone");
+    trackContactClick("whatsapp");
+    trackEnquiryStart("whatsapp", projectType, budget);
     const encoded = encodeURIComponent(buildEnquiryMessage());
     window.open(`${whatsappUrl}?text=${encoded}`, "_blank", "noopener,noreferrer");
   };
@@ -107,6 +108,7 @@ export function Contact() {
   const handleSendEmail = () => {
     if (!validateForm()) return;
     trackContactClick("email");
+    trackEnquiryStart("email", projectType, budget);
     const subject = encodeURIComponent(
       `Website Project Enquiry — ${projectType} (${name.trim()})`
     );
@@ -167,7 +169,7 @@ export function Contact() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackContactClick("phone")}
+                  onClick={() => trackContactClick("whatsapp")}
                   aria-label={`Message ${portfolioData.name} on WhatsApp (opens in a new tab)`}
                   className="flex items-center justify-between p-3 border border-border bg-background hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
                 >
