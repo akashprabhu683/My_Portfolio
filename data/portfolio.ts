@@ -269,6 +269,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Concept website for a local tutoring institute featuring structured course information, responsive layouts, and clear parent/student enquiry paths.",
       liveUrl: "https://gurukula-tuition.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/gurukula-tuition",
       featured: false,
       image: "/projects/gurukula-tuition.png",
     },
@@ -296,6 +297,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Concept landing page for a carpentry and woodworking business, focused on service presentation, visual hierarchy, and mobile responsiveness.",
       liveUrl: "https://dynamic-carpentery-landing-page-2.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/Carpentery-Landing-Page-2",
       featured: false,
       image: "/projects/timbercraft-hero.png",
     },
@@ -309,6 +311,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Concept website for a preschool presenting programs, admissions overview, and responsive dark-themed UI.",
       liveUrl: "https://preschool-dark-v1.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/preschool-dark-v1",
       featured: false,
       image: "/projects/luna-stars-preschool.png",
     },
@@ -322,6 +325,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Collaborative ERP attendance management system for Jaya Engineering College. Contributed substantially to core system architecture and business logic, including entity relationships, RBAC, period-wise attendance, substitutions, holidays, student TC, class changes, and academic administration workflows.",
       liveUrl: "https://jayaerp.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
       featured: false,
       image: "/projects/jaya-group-erp.png",
     },
@@ -334,6 +338,7 @@ export const portfolioData: PortfolioData = {
       description:
         "Smart clinic appointment and management platform supporting frontend interfaces, backend workflows, database integration, authentication, role-based access, and appointment-management capabilities.",
       liveUrl: "https://medislot-lake.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/medislot",
       featured: false,
       image: "/projects/medislot.png",
     },
@@ -360,6 +365,7 @@ export const portfolioData: PortfolioData = {
       technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
       description:
         "Language-learning platform designed around structured lessons, multi-language support, and interactive learning workflows. Currently under development and not yet published as a production deployment.",
+      githubUrl: "https://github.com/akashprabhu683/linguanest",
       featured: false,
     },
     {
@@ -371,6 +377,7 @@ export const portfolioData: PortfolioData = {
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
         "Collaborative software product where I worked as a frontend contributor, delivering approximately 35% of the frontend implementation and UI workflows between January and May 2026.",
+      githubUrl: "https://github.com/akashprabhu683/TalkeaseRepo",
       featured: false,
     },
   ],
