@@ -201,10 +201,17 @@ export function Achievements() {
               </div>
 
               {/* Embedded Document Preview Foil */}
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => openCertificate(item)}
-                aria-label={`Inspect ${item.title} certificate — ${item.detail}`}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openCertificate(item);
+                  }
+                }}
+                aria-label={`Inspect ${item.title} certificate — ${item.detail}`
                 className={`relative my-2 w-full h-44 sm:h-48 border bg-muted/20 overflow-hidden text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-300 ${
                   isFeatured
                     ? "border-amber-500/30 group-hover:border-amber-500/60"
@@ -265,7 +272,7 @@ export function Achievements() {
                     <span>Inspect Credential</span>
                   </span>
                 </div>
-              </button>
+              </div>
 
               {/* Card Footer Actions */}
               <div className="flex items-center justify-between gap-3 pt-4 border-t border-border font-mono text-xs mt-3">
