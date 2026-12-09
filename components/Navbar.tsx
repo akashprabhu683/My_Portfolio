@@ -29,6 +29,8 @@ export function Navbar() {
   const [isHidden, setIsHidden] = useState(false);
   const isOpenRef = useRef(false);
   const lastScrollY = useRef(0);
+  const scrollDirection = useRef<1 | -1 | 0>(0);
+  const scrollDistance = useRef(0);
   const headerRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
 
@@ -65,10 +67,21 @@ export function Navbar() {
 
       if (currentY <= 80 || isOpenRef.current || focusIsInHeader) {
         setIsHidden(false);
-      } else if (delta > 5) {
-        setIsHidden(true);
-      } else if (delta < -5) {
-        setIsHidden(false);
+        scrollDirection.current = 0;
+        scrollDistance.current = 0;
+      } else if (delta !== 0) {
+        const nextDirection: 1 | -1 = delta > 0 ? 1 : -1;
+        if (scrollDirection.current !== nextDirection) {
+          scrollDirection.current = nextDirection;
+          scrollDistance.current = 0;
+        }
+        scrollDistance.current += Math.abs(delta);
+
+        // Accumulate small trackpad/touch deltas so slow scrolling still responds.
+        if (scrollDistance.current >= 12) {
+          setIsHidden(nextDirection === 1);
+          scrollDistance.current = 0;
+        }
       }
 
       lastScrollY.current = currentY;
