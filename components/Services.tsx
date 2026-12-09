@@ -53,8 +53,8 @@ export function Services() {
                     )}
 
                     <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 pb-4 border-b border-border">
-                        <div>
+                      <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-start justify-between gap-3 pb-4 border-b border-border">
+                        <div className="min-w-0">
                           <h4 className="text-lg sm:text-xl font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
                             {service.title}
                           </h4>
