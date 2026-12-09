@@ -23,11 +23,13 @@ export function Footer() {
   };
 
   return (
-    <footer
-      id="footer"
-      aria-label="Site Footer"
-      className="footer-glass relative isolate mt-0 w-full border-t border-border pt-20 pb-12 transition-colors duration-200"
-    >
+    <div className="footer-stage relative isolate w-full">
+      <div className="footer-backdrop" aria-hidden="true" />
+      <footer
+        id="footer"
+        aria-label="Site Footer"
+        className="footer-glass relative z-10 w-full border-t border-border pt-20 pb-12 transition-colors duration-200"
+      >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         {/* ── Main Footer Grid ───────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -150,6 +152,7 @@ export function Footer() {
           <span>Privacy Notice: This website uses Google Analytics 4 to collect usage and device-related information for website measurement and performance evaluation. Advertising personalisation and remarketing features are not enabled.</span>
         </div>
       </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
