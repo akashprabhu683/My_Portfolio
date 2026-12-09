@@ -27,67 +27,91 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const isOpenRef = useRef(false);
   const lastScrollY = useRef(0);
   const headerRef = useRef<HTMLElement | null>(null);
+  const frameRef = useRef<number | null>(null);
 
-  // Track the active section and reveal the navbar according to scroll direction.
+  // Keep menu state available to the scroll listener without rebinding it.
   useEffect(() => {
-    let ticking = false;
+    isOpenRef.current = isOpen;
+    if (isOpen) setIsHidden(false);
+  }, [isOpen]);
+
+  // Use one animation frame per scroll burst and always read the latest position.
+  useEffect(() => {
+    lastScrollY.current = Math.max(0, window.scrollY);
+
+    const updateFromScroll = () => {
+      frameRef.current = null;
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollY.current;
+      const focusIsInHeader =
+        headerRef.current?.contains(document.activeElement) ?? false;
+
+      let currentSection = "";
+      for (const item of navItems) {
+        const section = document.getElementById(item.id);
+        if (!section) continue;
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top <= 180 && bounds.bottom > 120) {
+          currentSection = item.id;
+        }
+      }
+
+      if (currentY < 200) currentSection = "";
+      setActiveSection(currentSection);
+      setScrolled(currentY > 20);
+
+      if (currentY <= 80 || isOpenRef.current || focusIsInHeader) {
+        setIsHidden(false);
+      } else if (delta > 5) {
+        setIsHidden(true);
+      } else if (delta < -5) {
+        setIsHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
 
     const handleScroll = () => {
-      if (ticking) return;
-
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        const currentScrollY = Math.max(0, window.scrollY);
-        const scrollPosition = currentScrollY + 140;
-        let current = "";
-
-        for (let i = navItems.length - 1; i >= 0; i--) {
-          const section = document.getElementById(navItems[i].id);
-          if (section && scrollPosition >= section.offsetTop) {
-            current = navItems[i].id;
-            break;
-          }
-        }
-
-        if (currentScrollY < 200) current = "";
-
-        setActiveSection(current);
-        setScrolled(currentScrollY > 20);
-
-        const scrollDelta = currentScrollY - lastScrollY.current;
-        const focusIsInHeader = headerRef.current?.contains(document.activeElement) ?? false;
-
-        if (currentScrollY <= 80 || isOpen || focusIsInHeader) {
-          setIsHidden(false);
-        } else if (scrollDelta > 8) {
-          setIsHidden(true);
-        } else if (scrollDelta < -8) {
-          setIsHidden(false);
-        }
-
-        lastScrollY.current = currentScrollY;
-        ticking = false;
-      });
+      if (frameRef.current !== null) return;
+      frameRef.current = window.requestAnimationFrame(updateFromScroll);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isOpen]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, []);
 
-  // Escape key closes mobile menu.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) setIsOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && isOpenRef.current) {
+        isOpenRef.current = false;
+        setIsOpen(false);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, []);
 
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    isOpenRef.current = false;
+    setIsOpen(false);
+  };
+
+  const toggleMenu = () => {
+    const nextOpen = !isOpenRef.current;
+    isOpenRef.current = nextOpen;
+    setIsOpen(nextOpen);
+    if (nextOpen) setIsHidden(false);
+  };
 
   return (
     <>
@@ -103,7 +127,6 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          {/* Brand / Logo */}
           <a
             href="#hero"
             onClick={closeMenu}
@@ -114,7 +137,6 @@ export function Navbar() {
             {portfolioData.name}
           </a>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -127,7 +149,7 @@ export function Navbar() {
                       ? "text-foreground font-medium border-b border-accent"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                 >
                   {item.label}
                 </a>
@@ -136,12 +158,11 @@ export function Navbar() {
             <ThemeToggle />
           </nav>
 
-          {/* Mobile: Theme toggle + Menu button */}
           <div className="md:hidden flex items-center gap-1">
             <ThemeToggle />
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={toggleMenu}
               className="inline-flex items-center justify-center p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
               aria-expanded={isOpen}
               aria-controls="mobile-nav"
@@ -152,7 +173,6 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
         {isOpen && (
           <div id="mobile-nav" className="md:hidden bg-background border-b border-border px-5 py-6">
             <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
@@ -168,7 +188,7 @@ export function Navbar() {
                         ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
                         : "text-muted-foreground hover:text-foreground pl-2"
                     }`}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={isActive ? "location" : undefined}
                   >
                     {item.label}
                   </a>
@@ -178,7 +198,6 @@ export function Navbar() {
           </div>
         )}
       </header>
-      {/* Spacer to preserve natural flow under the fixed navbar. */}
       <div className="h-16 shrink-0" aria-hidden="true" />
     </>
   );
