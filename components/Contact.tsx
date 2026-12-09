@@ -1,13 +1,55 @@
 "use client";
 
-import { portfolioData } from "@/data/portfolio";
+import { useState } from "react";
+import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackContactClick, trackSocialClick } from "@/lib/analytics";
-import { Mail, ArrowUpRight, MapPin, Send, Terminal } from "lucide-react";
+import { SectionHeader } from "@/components/SectionHeader";
+import {
+  Mail,
+  Phone,
+  MessageCircle,
+  ArrowUpRight,
+  MapPin,
+  Send,
+  AlertCircle,
+} from "lucide-react";
+
+const PROJECT_TYPES = [
+  "Landing Page (₹3,999+)",
+  "Starter Website (₹4,999+)",
+  "Business Website — up to 4 pages (₹7,999+)",
+  "Business Plus — up to 6 pages (₹11,999+)",
+  "Personal Portfolio (₹3,999+)",
+  "Website Redesign (₹4,999+)",
+  "Web Application / Custom Scope",
+];
+
+const BUDGET_RANGES = [
+  "₹3,999 – ₹4,999",
+  "₹5,000 – ₹7,999",
+  "₹8,000 – ₹11,999",
+  "₹12,000+",
+  "Not sure yet / Need estimate",
+];
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  description?: string;
+}
 
 export function Contact() {
   const { contact } = portfolioData;
+  const phoneDigits = (contact.phone || "").replace(/\D/g, "");
+  const whatsappUrl = phoneDigits ? `https://wa.me/${phoneDigits}` : "";
 
-  // Social profiles network mapping
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [projectType, setProjectType] = useState(PROJECT_TYPES[2]);
+  const [budget, setBudget] = useState(BUDGET_RANGES[1]);
+  const [description, setDescription] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+
   const socialLinks = [
     {
       name: "GitHub",
@@ -21,157 +63,410 @@ export function Contact() {
       handle: "in/akash-daniel-prabhu",
       ariaLabel: "Akash Prabhu on LinkedIn (opens in a new tab)",
     },
-    // Safely check if a twitter/x field exists on contact
-    ...((contact as { twitter?: string; x?: string }).twitter || (contact as { twitter?: string; x?: string }).x
-      ? [
-          {
-            name: "X (Twitter)",
-            url: (contact as { twitter?: string; x?: string }).twitter || (contact as { twitter?: string; x?: string }).x || "",
-            handle: "@AkashPrabhu66",
-            ariaLabel: "Akash Prabhu on X (opens in a new tab)",
-          },
-        ]
-      : []),
   ];
+
+  const validateForm = (): boolean => {
+    const nextErrors: FormErrors = {};
+    if (!name.trim()) {
+      nextErrors.name = "Please enter your name.";
+    }
+    const emailTrimmed = email.trim();
+    if (!emailTrimmed) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!description.trim() || description.trim().length < 10) {
+      nextErrors.description =
+        "Please provide a brief project description (at least 10 characters).";
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const buildEnquiryMessage = () => {
+    return [
+      `Hi Akash, I would like to discuss a website project.`,
+      ``,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Project Type: ${projectType}`,
+      `Estimated Budget: ${budget}`,
+      `Project Details:`,
+      `${description.trim()}`,
+    ].join("\n");
+  };
+
+  const handleSendWhatsApp = () => {
+    if (!validateForm() || !whatsappUrl) return;
+    trackContactClick("phone");
+    const encoded = encodeURIComponent(buildEnquiryMessage());
+    window.open(`${whatsappUrl}?text=${encoded}`, "_blank", "noopener,noreferrer");
+  };
+
+  const handleSendEmail = () => {
+    if (!validateForm()) return;
+    trackContactClick("email");
+    const subject = encodeURIComponent(
+      `Website Project Enquiry — ${projectType} (${name.trim()})`
+    );
+    const body = encodeURIComponent(buildEnquiryMessage());
+    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+  };
 
   return (
     <div className="w-full">
-      {/* ── Section Header ────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-12 sm:mb-16 border-b border-border pb-6">
-        <div className="flex items-center gap-3">
-          <span
-            className="font-mono text-xs text-accent uppercase tracking-widest font-semibold"
-            aria-hidden="true"
-          >
-            07 —
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
-            Contact &amp; Inquiries
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-          Direct Communications · Collaborations · Opportunities
-        </p>
-      </div>
+      <SectionHeader
+        number={SECTION_NUMBERS.contact}
+        title="Contact & Project Enquiry"
+        subtitle="Small Businesses · Professionals · Founders"
+      />
 
-      {/* ── Main Editorial Contact Billboard ──────────────────────── */}
-      <div className="relative border border-border bg-surface p-6 sm:p-10 lg:p-16 overflow-hidden transition-colors">
-        {/* Subtle Ambient Cyan Background Glow */}
-        <div
-          className="absolute -top-24 -right-24 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
+      <div className="border border-border bg-surface p-5 sm:p-8 lg:p-10 transition-colors">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column (5 cols): Intro & Verified Contact Methods */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent bg-accent/10 border border-accent/25">
+                <span
+                  className="w-2 h-2 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
+                <span>Available for Freelance Projects</span>
+              </div>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          
-          {/* Left Column (7 cols): Bold Editorial Headline + Callout */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent bg-accent/10 border border-accent/25">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-              <span>Available for Technical Roles &amp; Projects</span>
+              <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-foreground leading-tight">
+                Start a Project
+              </h3>
+
+              <p className="text-sm text-foreground/85 leading-relaxed">
+                Small businesses, independent professionals, and founders are
+                welcome to reach out to discuss website projects, redesigns, or
+                web applications.
+              </p>
+
+              {contact.location && (
+                <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground pt-1">
+                  <MapPin
+                    className="w-3.5 h-3.5 text-accent shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Based in {contact.location}</span>
+                </div>
+              )}
             </div>
 
-            <h3 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-foreground leading-[1.05]">
-              Let&apos;s Build <br className="hidden sm:inline" />
-              Something Meaningful.
-            </h3>
+            {/* Direct Verified Contact Methods */}
+            <div className="space-y-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block font-semibold">
+                Direct Contact
+              </span>
 
-            <p className="text-sm sm:text-base md:text-lg text-foreground/85 leading-relaxed font-normal max-w-xl">
-              Whether you have an upcoming project, an engineering internship or full-time opportunity, or want to explore collaborative ideas in frontend and full-stack software, my inbox is open.
-            </p>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackContactClick("phone")}
+                  aria-label={`Message ${portfolioData.name} on WhatsApp (opens in a new tab)`}
+                  className="flex items-center justify-between p-3 border border-border bg-background hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <MessageCircle
+                      className="w-4 h-4 text-accent shrink-0"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-foreground block">
+                        WhatsApp
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground truncate block">
+                        {contact.phone}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-muted-foreground shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
 
-            {/* Location Pill */}
-            {contact.location && (
-              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground pt-1">
-                <MapPin className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                <span>Based in {contact.location}</span>
-              </div>
-            )}
-
-            {/* Direct Email Action Button */}
-            <div className="pt-4">
               <a
                 href={`mailto:${contact.email}`}
                 onClick={() => trackContactClick("email")}
-                aria-label={`Send direct email to ${portfolioData.name} at ${contact.email}`}
-                className="group inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-4 bg-foreground text-background font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200 shadow-md w-full sm:w-auto text-center"
+                aria-label={`Email ${portfolioData.name} at ${contact.email}`}
+                className="flex items-center justify-between p-3 border border-border bg-background hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
               >
-                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="break-all sm:break-normal">{contact.email}</span>
-                <Send className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transform-none" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column (5 cols): Verified Channels & Terminal Card */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Terminal Card Info */}
-            <div className="border border-border bg-background/60 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                  <span>Channel Protocol</span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail
+                    className="w-4 h-4 text-accent shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-foreground block">
+                      Email
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground break-all block">
+                      {contact.email}
+                    </span>
+                  </div>
                 </div>
-                <span className="text-accent font-semibold">Direct Dispatch</span>
-              </div>
+                <ArrowUpRight
+                  className="w-4 h-4 text-muted-foreground shrink-0"
+                  aria-hidden="true"
+                />
+              </a>
 
-              <div className="space-y-3 font-mono text-xs text-foreground/80">
-                <p className="leading-relaxed">
-                  <span className="text-accent font-semibold">$</span> Preferred channel: <strong className="text-foreground">Email inquiry</strong>
-                </p>
-                <p className="leading-relaxed">
-                  <span className="text-accent font-semibold">$</span> Response window: <span className="text-muted-foreground">Within 24–48 hours</span>
-                </p>
-                <p className="leading-relaxed text-[11px] text-muted-foreground">
-                  Spam-free communication guarantee. Direct contact only with verified software inquiries.
-                </p>
-              </div>
-            </div>
-
-            {/* Social Channels List */}
-            <div className="border border-border bg-background/60 p-5 sm:p-6 space-y-3">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-2 font-semibold">
-                Verified Social &amp; Code Profiles
-              </span>
-
-              <div className="space-y-2">
-                {socialLinks.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      const platform = item.name.toLowerCase().includes("github")
-                        ? "github"
-                        : item.name.toLowerCase().includes("linkedin")
-                        ? "linkedin"
-                        : "x";
-                      trackSocialClick(platform, `${platform}_profile`);
-                    }}
-                    aria-label={item.ariaLabel}
-                    className="group flex items-center justify-between p-3 border border-border bg-surface hover:border-accent/40 hover:bg-muted/20 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
-                  >
-                    <div>
-                      <span className="font-sans text-xs sm:text-sm font-bold text-foreground block group-hover:text-accent transition-colors">
-                        {item.name}
-                      </span>
-                      <span className="font-mono text-[11px] text-muted-foreground block">
-                        {item.handle}
-                      </span>
-                    </div>
-
-                    <ArrowUpRight
-                      className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 motion-reduce:transform-none"
+              {contact.phone && (
+                <a
+                  href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                  onClick={() => trackContactClick("phone")}
+                  aria-label={`Call ${portfolioData.name} at ${contact.phone}`}
+                  className="flex items-center justify-between p-3 border border-border bg-background hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Phone
+                      className="w-4 h-4 text-accent shrink-0"
                       aria-hidden="true"
                     />
-                  </a>
-                ))}
-              </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-foreground block">
+                        Phone
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground block">
+                        {contact.phone}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-muted-foreground shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
             </div>
 
+            {/* Social Profiles */}
+            <div className="flex flex-wrap gap-3 pt-1">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    const platform = item.name.toLowerCase().includes("github")
+                      ? "github"
+                      : "linkedin";
+                    trackSocialClick(platform, `${platform}_profile`);
+                  }}
+                  aria-label={item.ariaLabel}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border bg-background font-mono text-xs text-muted-foreground hover:text-accent hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
+                >
+                  <span>{item.name}</span>
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
 
+          {/* Right Column (7 cols): Frontend-Only Project Enquiry Form */}
+          <div className="lg:col-span-7 border border-border bg-background p-5 sm:p-6 space-y-5">
+            <div className="space-y-1 pb-3 border-b border-border">
+              <h4 className="font-mono text-xs uppercase tracking-wider font-bold text-foreground">
+                Project Enquiry Builder
+              </h4>
+              <p className="text-xs text-muted-foreground">
+                Fill in your project details below to prepare a structured
+                message for WhatsApp or Email.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSendEmail();
+              }}
+              noValidate
+              className="space-y-4"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="enquiry-name"
+                    className="block font-mono text-xs uppercase tracking-wider text-foreground font-semibold"
+                  >
+                    Name <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="enquiry-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errors.name) setErrors({ ...errors, name: undefined });
+                    }}
+                    placeholder="Your name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "enquiry-name-error" : undefined}
+                    className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                  />
+                  {errors.name && (
+                    <p
+                      id="enquiry-name-error"
+                      role="alert"
+                      className="flex items-center gap-1.5 text-xs text-red-500 font-mono"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.name}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="enquiry-email"
+                    className="block font-mono text-xs uppercase tracking-wider text-foreground font-semibold"
+                  >
+                    Email <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email) setErrors({ ...errors, email: undefined });
+                    }}
+                    placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "enquiry-email-error" : undefined}
+                    className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                  />
+                  {errors.email && (
+                    <p
+                      id="enquiry-email-error"
+                      role="alert"
+                      className="flex items-center gap-1.5 text-xs text-red-500 font-mono"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.email}</span>
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="enquiry-type"
+                    className="block font-mono text-xs uppercase tracking-wider text-foreground font-semibold"
+                  >
+                    Business / Project Type
+                  </label>
+                  <select
+                    id="enquiry-type"
+                    value={projectType}
+                    onChange={(e) => setProjectType(e.target.value)}
+                    className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                  >
+                    {PROJECT_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="enquiry-budget"
+                    className="block font-mono text-xs uppercase tracking-wider text-foreground font-semibold"
+                  >
+                    Estimated Budget Range
+                  </label>
+                  <select
+                    id="enquiry-budget"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                    className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                  >
+                    {BUDGET_RANGES.map((range) => (
+                      <option key={range} value={range}>
+                        {range}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="enquiry-description"
+                  className="block font-mono text-xs uppercase tracking-wider text-foreground font-semibold"
+                >
+                  Project Description <span className="text-accent">*</span>
+                </label>
+                <textarea
+                  id="enquiry-description"
+                  rows={3}
+                  required
+                  value={description}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    if (errors.description)
+                      setErrors({ ...errors, description: undefined });
+                  }}
+                  placeholder="Briefly describe your business, required pages or features, and target timeline."
+                  aria-invalid={Boolean(errors.description)}
+                  aria-describedby={
+                    errors.description ? "enquiry-description-error" : undefined
+                  }
+                  className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none resize-y"
+                />
+                {errors.description && (
+                  <p
+                    id="enquiry-description-error"
+                    role="alert"
+                    className="flex items-center gap-1.5 text-xs text-red-500 font-mono"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.description}</span>
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                {whatsappUrl && (
+                  <button
+                    type="button"
+                    onClick={handleSendWhatsApp}
+                    className="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent text-accent-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-opacity w-full sm:w-auto"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Send via WhatsApp</span>
+                  </button>
+                )}
+
+                <button
+                  type="submit"
+                  className="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors w-full sm:w-auto"
+                >
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <span>Send via Email</span>
+                </button>
+              </div>
+
+              <p className="font-mono text-[11px] text-muted-foreground leading-relaxed">
+                Note: This form does not store data on a server. Clicking either
+                button validates your details and opens WhatsApp or your email
+                app with a pre-filled enquiry message.
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </div>

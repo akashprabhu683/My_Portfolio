@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { portfolioData, Achievement } from "@/data/portfolio";
+import { portfolioData, Achievement, SECTION_NUMBERS } from "@/data/portfolio";
+import { SectionHeader } from "@/components/SectionHeader";
 import {
   Trophy,
   FileText,
@@ -100,22 +101,11 @@ export function Achievements() {
   return (
     <div className="w-full relative">
       {/* ── Section Header ────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-12 sm:mb-16 border-b border-border pb-6">
-        <div className="flex items-center gap-3">
-          <span
-            className="font-mono text-xs text-accent uppercase tracking-widest font-semibold"
-            aria-hidden="true"
-          >
-            05 —
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
-            Certifications &amp; Achievements
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-          Hackathon Honors · Technical Credentials · Paper Presentations
-        </p>
-      </div>
+      <SectionHeader
+        number={SECTION_NUMBERS.achievements}
+        title="Certifications & Achievements"
+        subtitle="Hackathon Honors · Technical Credentials · Paper Presentations"
+      />
 
       {/* ── Editorial Grid of Credentials ──────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">

@@ -1,6 +1,6 @@
 "use client";
 
-import { portfolioData } from "@/data/portfolio";
+import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackResumeDownload, trackCVView } from "@/lib/analytics";
 import {
   Download,
@@ -20,14 +20,14 @@ export function Resume() {
   return (
     <div className="w-full">
       {/* ── Section Header ────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 mb-12 sm:mb-16 border-b border-border pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10 border-b border-border pb-4">
         <div>
-          <div className="flex items-center gap-3 mb-2">
+          <div className="flex items-center gap-3 mb-1.5">
             <span
               className="font-mono text-xs text-accent uppercase tracking-widest font-semibold"
               aria-hidden="true"
             >
-              06 —
+              {SECTION_NUMBERS.resume} —
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
               Resume &amp; Experience
@@ -39,7 +39,7 @@ export function Resume() {
         </div>
 
         {/* ── Prominent Download Actions ───────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0 pt-2 sm:pt-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
             href={resumeUrl}
             download="Akash_Prabhu_Resume.pdf"

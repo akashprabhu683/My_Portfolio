@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -14,6 +13,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "About", href: "#about", id: "about" },
+  { label: "Services", href: "#services", id: "services" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Featured", href: "#featured-project", id: "featured-project" },
   { label: "Projects", href: "#other-projects", id: "other-projects" },
@@ -87,7 +87,7 @@ export function Navbar() {
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           {/* Brand / Logo */}
-          <Link
+          <a
             href="#hero"
             onClick={closeMenu}
             className="text-sm sm:text-base font-semibold tracking-tight uppercase hover:text-accent transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
@@ -95,14 +95,14 @@ export function Navbar() {
           >
             <span className="font-mono text-accent mr-1" aria-hidden="true">/</span>
             {portfolioData.name}
-          </Link>
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <Link
+                <a
                   key={item.id}
                   href={item.href}
                   className={`transition-colors py-1 text-xs tracking-wider uppercase focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
@@ -113,7 +113,7 @@ export function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                 >
                   {item.label}
-                </Link>
+                </a>
               );
             })}
 
@@ -144,7 +144,7 @@ export function Navbar() {
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <Link
+                  <a
                     key={item.id}
                     href={item.href}
                     onClick={closeMenu}
@@ -156,7 +156,7 @@ export function Navbar() {
                     aria-current={isActive ? "page" : undefined}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 );
               })}
             </nav>

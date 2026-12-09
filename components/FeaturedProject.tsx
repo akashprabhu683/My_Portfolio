@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { portfolioData, Project } from "@/data/portfolio";
+import { portfolioData, Project, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackProjectDemoClick, trackProjectGithubClick } from "@/lib/analytics";
+import { SectionHeader } from "@/components/SectionHeader";
 import {
   ExternalLink,
   Code2,
@@ -41,7 +42,7 @@ export function FeaturedProject() {
   > = {
     storefront: {
       title: "Customer Storefront",
-      image: "/projects/ems.png",
+      image: "/projects/ems-storefront.png",
       url: project.storefrontUrl || "https://ecommerce-storefront-client.vercel.app/",
       displayUrl: "ecommerce-storefront-client.vercel.app",
       description: "Live botanical remedies inventory, cart management & click-and-collect ordering.",
@@ -86,30 +87,19 @@ export function FeaturedProject() {
   return (
     <div className="w-full">
       {/* ── Section Header ────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-12 sm:mb-16 border-b border-border pb-6">
-        <div className="flex items-center gap-3">
-          <span
-            className="font-mono text-xs text-accent uppercase tracking-widest font-semibold"
-            aria-hidden="true"
-          >
-            03 —
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
-            Featured Project
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-          Case Study · Full Stack Collaborative System
-        </p>
-      </div>
+      <SectionHeader
+        number={SECTION_NUMBERS.featuredProject}
+        title="Featured Project"
+        subtitle="Case Study · Full Stack Collaborative System"
+      />
 
       {/* ── Main Project Container ─────────────────────────────────── */}
       <div className="border border-border bg-surface transition-colors">
         
         {/* Project Meta & Header Bar */}
         <div className="p-6 sm:p-8 lg:p-10 border-b border-border">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
+          <div className="flex flex-col gap-6">
+            <div className="w-full space-y-3">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-accent">
                 <span className="px-2.5 py-1 bg-accent/10 border border-accent/25 uppercase tracking-wider font-semibold">
                   {project.category}
@@ -127,8 +117,8 @@ export function FeaturedProject() {
               </p>
             </div>
 
-            {/* Direct Action Links (Stacked on mobile, responsive row on desktop) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
+            {/* Direct Action Links (below description) */}
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full">
               {project.storefrontUrl && (
                 <a
                   href={project.storefrontUrl}
@@ -272,6 +262,7 @@ export function FeaturedProject() {
                 src={currentView.image}
                 alt={`${currentView.title} interface screenshot for EMS`}
                 fill
+                quality={95}
                 priority={activeTab === "storefront"}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1152px"
                 className="object-cover object-top"

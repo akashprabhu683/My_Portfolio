@@ -1,4 +1,5 @@
-import { portfolioData } from "@/data/portfolio";
+import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
+import { SectionHeader } from "@/components/SectionHeader";
 import { TechIcon } from "@/components/TechIcon";
 
 export function Skills() {
@@ -38,19 +39,11 @@ export function Skills() {
   return (
     <div className="w-full">
       {/* ── Section Header ────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-12 sm:mb-16 border-b border-border pb-6">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs text-accent uppercase tracking-widest font-semibold" aria-hidden="true">
-            02 —
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
-            Skills &amp; Technical Scope
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-          Capabilities · Tooling · Practical Focus
-        </p>
-      </div>
+      <SectionHeader
+        number={SECTION_NUMBERS.skills}
+        title="Skills & Technical Scope"
+        subtitle="Capabilities · Tooling · Practical Focus"
+      />
 
       {/* ── Editorial 4-Column Grid ──────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch">

@@ -1,9 +1,13 @@
 export interface Project {
   title: string;
   category: string;
+  projectGroup?: "business-demo" | "web-app";
+  isDemo?: boolean;
+  technologies?: string[];
   event?: string;
   role?: string;
   status?: string;
+  statusPreview?: string;
   description?: string;
   contribution?: string[];
   liveUrl?: string;
@@ -67,8 +71,35 @@ export interface EducationItem {
   details?: string;
 }
 
+export interface ServiceItem {
+  title: string;
+  price: string;
+  description: string;
+  idealFor: string;
+  features: string[];
+  popular?: boolean;
+}
+
+export interface ServiceCategory {
+  title: string;
+  description: string;
+  items: ServiceItem[];
+}
+
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://akashprabhu-portfolio.vercel.app";
+
+export const SECTION_NUMBERS = {
+  about: "01",
+  services: "02",
+  skills: "03",
+  featuredProject: "04",
+  projects: "05",
+  achievements: "06",
+  process: "07",
+  resume: "08",
+  contact: "09",
+} as const;
 
 export interface PortfolioData {
   name: string;
@@ -84,6 +115,8 @@ export interface PortfolioData {
     photo?: string;
   };
   skillGroups: SkillCategory[];
+  serviceCategories: ServiceCategory[];
+  serviceDisclaimer: string;
   experience: ExperienceItem[];
   education: EducationItem[];
   projects: Project[];
@@ -95,7 +128,7 @@ export const portfolioData: PortfolioData = {
   name: "Akash Prabhu P",
   professionalTitle: "Frontend-Focused Full Stack Developer",
   heroIntro:
-    "I am a Computer Science and Engineering student focused on web development with modern frontend technologies like React and Next.js, while actively expanding my backend, API, and database skills through practical software projects.",
+    "Building modern, responsive websites for small businesses and professionals. Based in Chennai, Tamil Nadu and available for freelance projects.",
   siteUrl: siteUrl,
   photo: "/images/akash-prabhu.jpg",
   resumeUrl: "/documents/Akash_Prabhu_Resume.pdf",
@@ -103,10 +136,8 @@ export const portfolioData: PortfolioData = {
   about: {
     photo: "/images/akash-prabhu.jpg",
     paragraphs: [
-      "I am a Computer Science and Engineering student at Jaya Engineering College, affiliated with Anna University (2024–2028). My primary focus is frontend development using React, Next.js, and TypeScript, while building practical experience with backend services, REST APIs, Firebase, and databases through collaborative software projects.",
-      "My primary focus is on frontend development, building clean, responsive interfaces with HTML, CSS, JavaScript, React, TypeScript, Tailwind CSS, and Next.js. I have gained practical experience collaborating on team projects and hackathons, where I value clean structure, version control with Git and GitHub, and turning ideas into usable software.",
-      "To complement my frontend background, I am actively expanding into backend development, REST APIs, and database integration through hands-on project work. I also incorporate AI-assisted development tools into my daily workflow to boost productivity—focusing on carefully understanding, reviewing, modifying, and debugging code.",
-      "Looking forward, I enjoy exploring emerging AI-related technologies and continue strengthening both sides of the stack by building real-world applications.",
+      "I'm a Chennai-based Computer Science and Engineering student and frontend-focused full-stack developer. I build clean, responsive websites for small businesses, independent professionals, and founders.",
+      "I work primarily with React, Next.js, TypeScript, and Tailwind CSS, with experience in Node.js, REST APIs, and databases. I focus on practical solutions, maintainable code, and user-friendly experiences.",
     ],
     details: [
       {
@@ -227,55 +258,120 @@ export const portfolioData: PortfolioData = {
       featured: true,
       image: "/projects/ems.png",
     },
-    // ─── OTHER PROJECTS ──────────────────────────────────────────────────────────
+    // ─── BUSINESS WEBSITES & DIGITAL EXPERIENCES (CONCEPT / DEMO) ────────────────
     {
-      title: "Privacy Leak Detector",
-      category: "AI-Assisted Privacy / Web Application",
-      event: "VYNORAE 2026 — 24-Hour Hackathon",
-      description:
-        "A privacy-focused application designed to identify sensitive information in messages before users share them.",
-      contribution: [
-        "Worked on integrating AI functionality into the application.",
-        "Worked with deterministic privacy detection models and regex-based detection.",
-        "Tested detection models using a test dataset.",
-        "Helped integrate the frontend, backend and detection functionality.",
-        "Took responsibility for bringing the different application components together.",
-      ],
-      liveUrl: "https://privacy-leak-detector.vercel.app/",
-      githubUrl: "https://github.com/akashprabhu683/Privacy-Leak-Detector",
-      featured: false,
-      image: "/projects/privacy-leak-detector.png",
-    },
-    {
-      title: "College Attendance Management Module",
-      category: "College ERP / Attendance Management",
-      role: "Backend & Database Development",
-      status: "In Development",
-      description:
-        "An attendance management module under development for Jaya Engineering College. Designed to support faculty attendance entry, timetable-based period tracking, role-based access for faculty and department administrators, and attendance reporting. The project focuses on a single-college implementation rather than a multi-institution SaaS platform.",
-      featured: false,
-    },
-    {
-      title: "Premium Tuition",
-      category: "Frontend Project",
+      title: "Gurukula Tuition",
+      category: "Education · Concept / Demo",
+      projectGroup: "business-demo",
+      isDemo: true,
       role: "Frontend Development",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       description:
-        "Responsive website interface built for a local educational tutoring institute using HTML, CSS, and modern responsive design principles.",
-      liveUrl: "https://premium-tuition.vercel.app/",
-      githubUrl: "https://github.com/akashprabhu683/lee-rep",
+        "Concept website for a local tutoring institute featuring structured course information, responsive layouts, and clear parent/student enquiry paths.",
+      liveUrl: "https://gurukula-tuition.vercel.app/",
       featured: false,
-      image: "/projects/premium-tuition.png",
+      image: "/projects/gurukula-tuition.png",
     },
     {
       title: "Fitness Freaks",
-      category: "Frontend Project",
+      category: "Fitness · Concept / Demo",
+      projectGroup: "business-demo",
+      isDemo: true,
       role: "Frontend Development",
+      technologies: ["Next.js", "React", "Tailwind CSS"],
       description:
-        "Modern gym and fitness landing page interface with responsive layouts, workout plan showcases, and clean visual styling.",
+        "Concept gym and fitness landing page interface with responsive layouts, workout plan showcases, and clean visual styling.",
       liveUrl: "https://fitness-freaks-swart.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/gym",
       featured: false,
       image: "/projects/fitness-freaks.png",
+    },
+    {
+      title: "TimberCraft",
+      category: "Carpentry & Craft · Concept / Demo",
+      projectGroup: "business-demo",
+      isDemo: true,
+      role: "Frontend Development",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      description:
+        "Concept landing page for a carpentry and woodworking business, focused on service presentation, visual hierarchy, and mobile responsiveness.",
+      liveUrl: "https://dynamic-carpentery-landing-page-2.vercel.app/",
+      featured: false,
+      image: "/projects/timbercraft-hero.png",
+    },
+    {
+      title: "Luna Stars Preschool",
+      category: "Early Education · Concept / Demo",
+      projectGroup: "business-demo",
+      isDemo: true,
+      role: "Frontend Development",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      description:
+        "Concept website for a preschool presenting programs, admissions overview, and responsive dark-themed UI.",
+      liveUrl: "https://preschool-dark-v1.vercel.app/",
+      featured: false,
+      image: "/projects/luna-stars-preschool.png",
+    },
+    // ─── WEB APPLICATIONS & SOFTWARE PRODUCTS ────────────────────────────────────
+    {
+      title: "Jaya Group ERP — Attendance Management System",
+      category: "College ERP · Collaborative",
+      projectGroup: "web-app",
+      role: "Core Architecture & Business Logic",
+      technologies: ["Next.js", "TypeScript", "Database", "RBAC"],
+      description:
+        "Collaborative ERP attendance management system for Jaya Engineering College. Contributed substantially to core system architecture and business logic, including entity relationships, RBAC, period-wise attendance, substitutions, holidays, student TC, class changes, and academic administration workflows.",
+      liveUrl: "https://jayaerp.vercel.app/",
+      featured: false,
+      image: "/projects/jaya-group-erp.png",
+    },
+    {
+      title: "Medislot — Smart Clinic Appointment & Management Platform",
+      category: "Healthcare · Full Stack",
+      projectGroup: "web-app",
+      role: "Full Stack Development",
+      technologies: ["Next.js", "TypeScript", "Database", "Authentication"],
+      description:
+        "Smart clinic appointment and management platform supporting frontend interfaces, backend workflows, database integration, authentication, role-based access, and appointment-management capabilities.",
+      liveUrl: "https://medislot-lake.vercel.app/",
+      featured: false,
+      image: "/projects/medislot.png",
+    },
+    {
+      title: "Thangam Stores — E-commerce Storefront",
+      category: "Retail E-commerce · Collaborative",
+      projectGroup: "web-app",
+      role: "Backend & Firebase Integration",
+      technologies: ["Next.js", "Firebase", "Firestore", "Tailwind CSS"],
+      description:
+        "Retail e-commerce storefront supporting live inventory, customer ordering, and order-status tracking. Uses in-person and click-and-collect arrangements without online payment processing.",
+      liveUrl: "https://ecommerce-storefront-client.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/EMS",
+      featured: false,
+      image: "/projects/ems-storefront.png",
+    },
+    {
+      title: "LinguaNest — Language Learning Platform",
+      category: "EdTech · Web Application",
+      projectGroup: "web-app",
+      status: "In Progress",
+      statusPreview: "In active development",
+      role: "Frontend & Platform Development",
+      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      description:
+        "Language-learning platform designed around structured lessons, multi-language support, and interactive learning workflows. Currently under development and not yet published as a production deployment.",
+      featured: false,
+    },
+    {
+      title: "TalkEase — Collaborative Product Development",
+      category: "Collaborative Product · Frontend",
+      projectGroup: "web-app",
+      statusPreview: "Project contribution completed",
+      role: "Frontend Contributor (~35%, Jan–May 2026)",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      description:
+        "Collaborative software product where I worked as a frontend contributor, delivering approximately 35% of the frontend implementation and UI workflows between January and May 2026.",
+      featured: false,
     },
   ],
   achievements: [
@@ -337,6 +433,18 @@ export const portfolioData: PortfolioData = {
       featured: false,
     },
     {
+      title: "SmartBridge · Google Cloud",
+      detail: "Google Cloud Generative AI Foundations Workshop",
+      issuer: "SmartBridge Educational Services Pvt Ltd",
+      year: "2026",
+      fileSize: "1.3 MB",
+      certificateId: "WS-GCGF-2026-10000",
+      category: "Cloud & AI Workshop",
+      featured: false,
+      pdfUrl: "/certificates/smartbridge-genai-workshop.pdf",
+      certificateImage: "/certificates/smartbridge-genai-workshop.png",
+    },
+    {
       title: "MongoDB",
       detail: "MongoDB Basics for Students",
       issuer: "MongoDB",
@@ -357,4 +465,95 @@ export const portfolioData: PortfolioData = {
     github: "https://github.com/akashprabhu683",
     linkedin: "https://www.linkedin.com/in/akash-daniel-prabhu",
   },
+  serviceCategories: [
+    {
+      title: "Business Websites",
+      description:
+        "Structured, responsive websites designed to help small businesses establish credibility and generate enquiries.",
+      items: [
+        {
+          title: "Starter Website",
+          price: "₹4,999",
+          description:
+            "A clean, dependable web presence for individuals or small businesses getting online for the first time.",
+          idealFor: "Freelancers, consultants, and early-stage businesses",
+          features: [
+            "Structured sections for services, about & contact",
+            "Mobile-first design & accessibility basics",
+            "Social links & direct email/phone enquiry path",
+          ],
+        },
+        {
+          title: "Business Website",
+          price: "₹7,999",
+          popular: true,
+          description:
+            "A multi-page website (up to 4 pages) built to showcase your offerings, build trust, and convert visitors.",
+          idealFor: "Growing small businesses and local brands",
+          features: [
+            "Up to 4 custom-structured pages",
+            "Responsive UI with dark/light or brand styling",
+            "SEO metadata, sitemap & performance optimization",
+          ],
+        },
+        {
+          title: "Business Plus",
+          price: "₹11,999",
+          description:
+            "An expanded multi-page website (up to 6 pages) for businesses needing deeper service breakdowns or project showcases.",
+          idealFor: "Established small businesses and service teams",
+          features: [
+            "Up to 6 custom-structured pages",
+            "Interactive components & structured content",
+            "Enhanced SEO setup & analytics-ready structure",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Personal Websites & Improvements",
+      description:
+        "Focused single-page sites, personal portfolios, and visual upgrades for existing websites.",
+      items: [
+        {
+          title: "Landing Page",
+          price: "₹3,999",
+          description:
+            "A focused, single-page website designed to present your product, service, or campaign clearly and drive enquiries.",
+          idealFor: "Launches, local services, and focused campaigns",
+          features: [
+            "Responsive mobile & desktop layout",
+            "Clear call-to-action & contact enquiry link",
+            "Basic on-page SEO & fast load performance",
+          ],
+        },
+        {
+          title: "Personal Portfolio",
+          price: "₹3,999",
+          description:
+            "A tailored portfolio website to highlight your work, credentials, and background for clients or recruiters.",
+          idealFor: "Developers, designers, students, and creators",
+          features: [
+            "Project showcase & resume/CV download support",
+            "Clean editorial typography & responsive grid",
+            "Direct contact & social profile integration",
+          ],
+        },
+        {
+          title: "Website Redesign",
+          price: "₹4,999",
+          description:
+            "Modernize an outdated site with cleaner layout, mobile responsiveness, and improved visual hierarchy.",
+          idealFor: "Existing sites needing a fresh, responsive UI",
+          features: [
+            "Updated responsive layout & modern styling",
+            "Improved readability & navigation flow",
+            "Cleaner structure & faster frontend delivery",
+          ],
+        },
+      ],
+    },
+  ],
+  serviceDisclaimer:
+    "All prices listed above are starting estimates. Complex functionality, third-party integrations, content creation, domain registration, hosting, and ongoing maintenance may be quoted separately based on project scope.",
 };
