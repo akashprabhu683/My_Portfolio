@@ -215,14 +215,13 @@ export function CurtainReveal() {
           style={{
             fontSize: "clamp(1.75rem, 8.2vw, 7.5rem)",
             opacity: phase === "repeat-fading" ? 0 : 1,
-            transition: prefersReducedMotion ? "none" : "opacity 320ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transition: prefersReducedMotion
+              ? "none"
+              : "opacity 320ms ease-out, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
             transformOrigin: "top left",
             transform: isMorphing
               ? `translate3d(${morphStyle.dx}px, ${morphStyle.dy}px, 0) scale(${morphStyle.scale})`
               : "translate3d(0, 0, 0) scale(1)",
-            transition: prefersReducedMotion
-              ? "none"
-              : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
           <span className={!isSplittingOrLater ? "text-white" : "text-foreground"}>
