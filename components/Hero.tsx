@@ -36,12 +36,12 @@ export function Hero() {
           {/* Top Block: Enlarged Single-Line Name + Smaller Tagline */}
           <div>
             <h1
-              className={`font-black uppercase tracking-tighter text-foreground leading-none whitespace-nowrap mb-3 select-none ${
+              className={`font-black uppercase tracking-tighter text-foreground leading-none whitespace-normal sm:whitespace-nowrap mb-3 select-none ${
                 heroNameVisible ? "opacity-100" : "opacity-0"
               }`}
               style={{ fontSize: "clamp(1.85rem, 4.35vw, 4.55rem)" }}
             >
-              <span id="hero-name-target" className="inline-block whitespace-nowrap">
+              <span id="hero-name-target" className="block whitespace-normal sm:whitespace-nowrap">
                 AKASH PRABHU P
               </span>
             </h1>
