@@ -171,7 +171,7 @@ export function CurtainReveal() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[9999] overflow-hidden select-none ${
+      className={`curtain-loader fixed inset-0 z-[9999] overflow-hidden select-none ${
         isSplittingOrLater ? "pointer-events-none" : ""
       }`}
     >
@@ -193,7 +193,7 @@ export function CurtainReveal() {
           }}
         />
         <div
-          className="absolute inset-0 bg-[#09090b]"
+          className="absolute inset-0 bg-background"
           style={{
             clipPath: "polygon(0 0, 57% 0, 43% 100%, 0 100%)",
           }}
@@ -218,7 +218,7 @@ export function CurtainReveal() {
           }}
         />
         <div
-          className="absolute inset-0 bg-[#09090b]"
+          className="absolute inset-0 bg-background"
           style={{
             clipPath: "polygon(57% 0, 100% 0, 100% 100%, 43% 100%)",
           }}
