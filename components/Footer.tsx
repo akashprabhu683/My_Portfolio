@@ -26,12 +26,11 @@ export function Footer() {
     <footer
       id="footer"
       aria-label="Site Footer"
-      className="w-full border-t border-border bg-background pt-14 pb-12 transition-colors duration-200"
+      className="footer-glass relative isolate w-full border-t border-border pt-14 pb-12 transition-colors duration-200"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         {/* ── Main Footer Grid ───────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
-          
           {/* Identity & Mission (6 cols) */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
@@ -131,7 +130,6 @@ export function Footer() {
               </button>
             </div>
           </div>
-
         </div>
 
         {/* ── Bottom Colophon & Copyright ───────────────────────────── */}
