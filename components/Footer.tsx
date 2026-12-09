@@ -26,7 +26,7 @@ export function Footer() {
     <footer
       id="footer"
       aria-label="Site Footer"
-      className="footer-glass relative isolate w-full border-t border-border pt-14 pb-12 transition-colors duration-200"
+      className="footer-glass relative isolate w-full border-t border-border -mt-16 pt-28 pb-12 transition-colors duration-200"
     >
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         {/* ── Main Footer Grid ───────────────────────────────────────── */}
