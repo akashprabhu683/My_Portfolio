@@ -35,12 +35,6 @@ export function Navbar() {
   const frameRef = useRef<number | null>(null);
   const keyboardNavigation = useRef(false);
 
-  // Keep menu state available to the scroll listener without rebinding it.
-  useEffect(() => {
-    isOpenRef.current = isOpen;
-    if (isOpen) setIsHidden(false);
-  }, [isOpen]);
-
   // Use one animation frame per scroll burst and always read the latest position.
   useEffect(() => {
     lastScrollY.current = Math.max(0, window.scrollY);
