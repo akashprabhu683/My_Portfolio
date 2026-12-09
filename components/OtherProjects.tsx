@@ -125,7 +125,7 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-foreground text-background font-mono text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
           >
             <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Live Site</span>
+            <span>Live Preview</span>
             <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
         )}
