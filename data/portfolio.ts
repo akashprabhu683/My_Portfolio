@@ -297,7 +297,7 @@ export const portfolioData: PortfolioData = {
         "Concept landing page for a carpentry and woodworking business, focused on service presentation, visual hierarchy, and mobile responsiveness.",
       liveUrl: "https://dynamic-carpentery-landing-page-2.vercel.app/",
       featured: false,
-      image: "/projects/timbercraft.png",
+      image: "/projects/timbercraft-hero.png",
     },
     {
       title: "Luna Stars Preschool",
