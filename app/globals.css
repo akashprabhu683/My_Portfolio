@@ -533,6 +533,7 @@ body {
 }
 
 [data-theme="light"] .hero-id-card__photo::before {
+  display: block;
   background: radial-gradient(ellipse, rgba(14,116,144,0.16) 0%, rgba(59,130,246,0.10) 42%, transparent 74%);
 }
 
