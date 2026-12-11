@@ -55,8 +55,8 @@ export function Hero() {
           <div className="md:hidden flex flex-col items-center my-4">
             <div className="hero-id-card">
               <div className="hero-id-card__header">
-                <span>PERSONAL PROFILE</span>
-                <span>PORTFOLIO · 2026</span>
+                <span className="hero-id-card__label"><span aria-hidden="true" /> PROFILE / DEVELOPER</span>
+                <span>AP · 01</span>
               </div>
               <div className="hero-id-card__photo">
                 <Image
@@ -68,10 +68,9 @@ export function Hero() {
                   className="object-contain object-bottom select-none pointer-events-none"
                 />
               </div>
-              <div className="hero-id-card__details">
-                <span className="hero-id-card__eyebrow">FRONTEND-FOCUSED FULL STACK DEVELOPER</span>
-                <strong>AKASH PRABHU P</strong>
-                <span>CHENNAI, TAMIL NADU · INDIA</span>
+              <div className="hero-id-card__status">
+                <span><i aria-hidden="true" /> AVAILABLE FOR FREELANCE</span>
+                <span>CHENNAI · IST</span>
               </div>
             </div>
           </div>
@@ -162,9 +161,9 @@ export function Hero() {
           {/* Big commanding portrait occupying the right column, shifted slightly top & right */}
           <div className="hero-id-card">
             <div className="hero-id-card__header">
-              <span>PERSONAL PROFILE</span>
-              <span>PORTFOLIO · 2026</span>
-            </div>
+                <span className="hero-id-card__label"><span aria-hidden="true" /> PROFILE / DEVELOPER</span>
+                <span>AP · 01</span>
+              </div>
             <div className="hero-id-card__photo">
               <Image
                 src="/images/akash-prabhu.png"
@@ -176,11 +175,10 @@ export function Hero() {
                 className="object-contain object-bottom select-none pointer-events-none"
               />
             </div>
-            <div className="hero-id-card__details">
-              <span className="hero-id-card__eyebrow">FRONTEND-FOCUSED FULL STACK DEVELOPER</span>
-              <strong>AKASH PRABHU P</strong>
-              <span>CHENNAI, TAMIL NADU · INDIA</span>
-            </div>
+            <div className="hero-id-card__status">
+                <span><i aria-hidden="true" /> AVAILABLE FOR FREELANCE</span>
+                <span>CHENNAI · IST</span>
+              </div>
           </div>
 
         </div>
