@@ -373,12 +373,11 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 490px;
-  /* Reserve the same header/status space as the light card so theme changes
-     cannot alter the portrait column or hero grid height. */
+  height: 100%;
+  max-width: none;
   box-sizing: border-box;
   padding: 36px 0 42px;
-  overflow: visible;
+  overflow: hidden;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -434,8 +433,10 @@ body {
 
 .hero-id-card__photo {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
-  height: clamp(250px, 35vw, 390px);
+  height: auto;
   overflow: hidden;
   background: transparent;
   isolation: isolate;
@@ -456,10 +457,9 @@ body {
 
 .hero-id-card__photo img {
   z-index: 1;
-  /* Oversize and push the portrait beyond the right crop boundary,
-     like the off-canvas rounded-rectangle reference. */
-  transform: scale(1.2) translateX(3%);
-  transform-origin: 52% 100%;
+  /* Fill the viewport-height portrait panel and let its right edge crop off-screen. */
+  transform: scale(1.24) translateX(4%);
+  transform-origin: 54% 100%;
 }
 
  .hero-id-card__status {
@@ -499,33 +499,37 @@ body {
 }
 
 [data-theme="light"] .hero-id-card {
-  padding: 0;
+  padding: 36px 0 42px;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-left-color: rgba(100,116,139,0.24);
+  border-radius: 28px 0 0 28px;
   overflow: hidden;
   background:
     linear-gradient(145deg, rgba(255,255,255,0.56), rgba(255,255,255,0.28)) padding-box,
     linear-gradient(135deg, rgba(255,255,255,0.95), rgba(148,163,184,0.28) 48%, rgba(14,116,144,0.22)) border-box;
-  box-shadow: 0 18px 48px rgba(30,64,90,0.10), 0 0 32px rgba(14,116,144,0.07);
-  transition: transform 240ms ease, box-shadow 240ms ease;
+  box-shadow: -18px 0 48px rgba(30,64,90,0.06);
 }
 
 [data-theme="light"] .hero-id-card__header {
-  position: relative;
-  inset: auto;
-  min-height: 36px;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid rgba(100,116,139,0.16);
-  background: rgba(255,255,255,0.22);
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  min-height: 0;
+  padding: 0 0.9rem;
+  border: 0;
+  background: transparent;
 }
 
 [data-theme="light"] .hero-id-card__status {
-  position: relative;
-  inset: auto;
-  min-height: 42px;
-  padding: 0.65rem 0.9rem;
-  border-top: 1px solid rgba(100,116,139,0.16);
-  background: rgba(255,255,255,0.22);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 0;
+  padding: 0 0.9rem 0.75rem;
+  border: 0;
+  background: transparent;
 }
 
 [data-theme="light"] .hero-id-card__header > span,
@@ -542,11 +546,7 @@ body {
   color: var(--foreground);
 }
 
-[data-theme="light"] .hero-id-card__header,
-[data-theme="light"] .hero-id-card__status {
-  border-color: rgba(100,116,139,0.16);
-  background: rgba(255,255,255,0.22);
-}
+
 
 [data-theme="light"] .hero-id-card__photo::before {
   display: block;
@@ -560,8 +560,8 @@ body {
 }
 
 @media (max-width: 767px) {
-  .hero-id-card { max-width: 300px; }
-  .hero-id-card__photo { height: 290px; }
+  .hero-id-card { width: 100%; height: auto; max-width: 300px; padding: 36px 0 42px; }
+  .hero-id-card__photo { flex: none; height: 290px; }
   .hero-id-card__status { font-size: 0.52rem; }
 }
 
