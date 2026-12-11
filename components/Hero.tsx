@@ -32,7 +32,7 @@ export function Hero() {
       <div className="hero-layout-grid grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
         
         {/* ── Left Column: Enlarged Name Top + Role/Typewriter/CTAs Bottom ── */}
-        <div className="md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
+        <div className="relative z-10 md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
           {/* Top Block: Enlarged Single-Line Name + Smaller Tagline */}
           <div>
             <h1
@@ -156,7 +156,7 @@ export function Hero() {
         </div>
 
         {/* ── Right Column: Photo slightly higher & towards right (md+) ── */}
-        <div className="hidden md:flex md:col-span-5 flex-col items-end justify-start md:-mt-6 lg:-mt-8 xl:-mt-10 md:pr-0 lg:pr-1 xl:pr-3 order-1 md:order-2">
+        <div className="hidden md:flex absolute z-0 top-[-4rem] bottom-[-4rem] right-[-2vw] w-[52vw] order-1 md:order-2">
           
           {/* Big commanding portrait occupying the right column, shifted slightly top & right */}
           <div className="hero-id-card">
