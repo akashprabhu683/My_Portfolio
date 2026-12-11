@@ -51,12 +51,9 @@
     radial-gradient(ellipse 72% 54% at 48% 82%, rgba(14, 116, 144, 0.035) 0%, transparent 76%);
 }
 
-[data-theme="light"] .portrait-edge-blend {
-  box-shadow:
-    inset 0 32px 28px -8px var(--background),
-    inset 32px 0 28px -8px var(--background),
-    inset -32px 0 28px -8px var(--background);
-}
+/* Portrait edges are feathered by the image masks in Hero.tsx.
+   Avoid solid-background inset shadows here: they reveal a rectangle
+   against the light theme's ambient gradient. */
 
 @theme {
   --color-background: var(--background);
