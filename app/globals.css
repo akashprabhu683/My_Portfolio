@@ -456,8 +456,10 @@ body {
 
 .hero-id-card__photo img {
   z-index: 1;
-  transform: scale(1.14) translateX(-1.5%);
-  transform-origin: 48% 100%;
+  /* Oversize and push the portrait beyond the right crop boundary,
+     like the off-canvas rounded-rectangle reference. */
+  transform: scale(1.2) translateX(3%);
+  transform-origin: 52% 100%;
 }
 
  .hero-id-card__status {
