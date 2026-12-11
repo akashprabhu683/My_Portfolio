@@ -356,3 +356,109 @@ body {
 .curtain-loader [class~="bg-white/15"] {
   background-color: color-mix(in srgb, var(--foreground) 15%, transparent);
 }
+
+
+/* Structured, non-glass profile card for the hero portrait */
+.hero-id-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 490px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #080a0d;
+  color: #f4f4f5;
+  box-shadow: 10px 10px 0 color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.hero-id-card__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 36px;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  background: #080a0d;
+  color: #a1a1aa;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.hero-id-card__photo {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 35vw, 390px);
+  overflow: hidden;
+  background: #080a0d;
+}
+
+.hero-id-card__details {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.14);
+  background: #080a0d;
+}
+
+.hero-id-card__eyebrow {
+  color: #22d3ee;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero-id-card__details strong {
+  color: #f4f4f5;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.hero-id-card__details > span:last-child {
+  color: #a1a1aa;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+[data-theme="light"] .hero-id-card {
+  background: #fff;
+  color: #111827;
+  box-shadow: 10px 10px 0 rgba(14, 116, 144, 0.12);
+}
+
+[data-theme="light"] .hero-id-card__header,
+[data-theme="light"] .hero-id-card__photo,
+[data-theme="light"] .hero-id-card__details {
+  background: #fff;
+  border-color: #dce3eb;
+}
+
+[data-theme="light"] .hero-id-card__header,
+[data-theme="light"] .hero-id-card__details > span:last-child {
+  color: #525b6b;
+}
+
+[data-theme="light"] .hero-id-card__details strong {
+  color: #111827;
+}
+
+@media (max-width: 767px) {
+  .hero-id-card {
+    max-width: 300px;
+  }
+
+  .hero-id-card__photo {
+    height: 290px;
+  }
+}
