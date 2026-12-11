@@ -29,10 +29,10 @@ export function Hero() {
     <div className="relative flex flex-col justify-center min-h-[calc(100vh-4rem)] pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
       
       {/* ── Main Two-Column Hero Grid ────────────────────────────── */}
-      <div className="hero-layout-grid grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
         
         {/* ── Left Column: Enlarged Name Top + Role/Typewriter/CTAs Bottom ── */}
-        <div className="relative z-10 md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
+        <div className="md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
           {/* Top Block: Enlarged Single-Line Name + Smaller Tagline */}
           <div>
             <h1
@@ -53,25 +53,40 @@ export function Hero() {
 
           {/* Mobile Portrait Display (< md / 768px) */}
           <div className="md:hidden flex flex-col items-center my-4">
-            <div className="hero-id-card">
-              <div className="hero-id-card__header">
-                <span className="hero-id-card__label"><span aria-hidden="true" /> PROFILE / DEVELOPER</span>
-                <span>AP · 01</span>
+            <div className="relative w-[260px] h-[325px] sm:w-[300px] sm:h-[375px]">
+              {/* Nested masks: 100% invisible edges and corners in both themes */}
+              <div
+                className="w-full h-full"
+                style={{
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 4%, black 9%, black 91%, rgba(0,0,0,0.5) 96%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 4%, black 9%, black 91%, rgba(0,0,0,0.5) 96%, transparent 100%)",
+                }}
+              >
+                <div
+                  className="relative w-full h-full"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.7) 74%, rgba(0,0,0,0.25) 86%, transparent 95%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.7) 74%, rgba(0,0,0,0.25) 86%, transparent 95%)",
+                  }}
+                >
+                  <Image
+                    src="/images/akash-prabhu.png"
+                    alt={`${portfolioData.name} – ${portfolioData.professionalTitle}`}
+                    fill
+                    quality={95}
+                    sizes="(min-width: 640px) 300px, 260px"
+                    className="object-contain object-top select-none pointer-events-none"
+                  />
+                </div>
               </div>
-              <div className="hero-id-card__photo">
-                <Image
-                  src="/images/akash-prabhu.png"
-                  alt={`${portfolioData.name} – ${portfolioData.professionalTitle}`}
-                  fill
-                  quality={95}
-                  sizes="(min-width: 640px) 300px, 260px"
-                  className="object-contain object-bottom select-none pointer-events-none"
-                />
-              </div>
-              <div className="hero-id-card__status">
-                <span><i aria-hidden="true" /> AVAILABLE FOR FREELANCE</span>
-                <span>CHENNAI · IST</span>
-              </div>
+              <div
+                className="absolute inset-0 pointer-events-none portrait-edge-blend"
+                aria-hidden="true"
+              />
             </div>
           </div>
 
@@ -156,29 +171,44 @@ export function Hero() {
         </div>
 
         {/* ── Right Column: Photo slightly higher & towards right (md+) ── */}
-        <div className="hidden md:flex absolute z-0 top-[-4rem] bottom-[-4rem] right-[-2vw] w-[52vw] order-1 md:order-2">
+        <div className="hidden md:flex md:col-span-5 flex-col items-end justify-start md:-mt-6 lg:-mt-8 xl:-mt-10 md:pr-0 lg:pr-1 xl:pr-3 order-1 md:order-2">
           
           {/* Big commanding portrait occupying the right column, shifted slightly top & right */}
-          <div className="hero-id-card">
-            <div className="hero-id-card__header">
-                <span className="hero-id-card__label"><span aria-hidden="true" /> PROFILE / DEVELOPER</span>
-                <span>AP · 01</span>
+          <div className="relative w-full max-w-[340px] md:max-w-[360px] lg:max-w-[440px] xl:max-w-[490px] aspect-[4/5] ml-auto mr-0">
+            {/* Nested horizontal + vertical masks: completely invisible edges and corners in both themes */}
+            <div
+              className="w-full h-full"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 4%, black 9%, black 91%, rgba(0,0,0,0.5) 96%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 4%, black 9%, black 91%, rgba(0,0,0,0.5) 96%, transparent 100%)",
+              }}
+            >
+              <div
+                className="relative w-full h-full"
+                style={{
+                  maskImage:
+                    "linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.7) 74%, rgba(0,0,0,0.25) 86%, transparent 95%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, black 0%, black 58%, rgba(0,0,0,0.7) 74%, rgba(0,0,0,0.25) 86%, transparent 95%)",
+                }}
+              >
+                <Image
+                  src="/images/akash-prabhu.png"
+                  alt={`${portfolioData.name} – ${portfolioData.professionalTitle}`}
+                  fill
+                  priority
+                  quality={95}
+                  sizes="(min-width: 1280px) 490px, (min-width: 1024px) 440px, (min-width: 768px) 360px, 300px"
+                  className="object-contain object-top select-none pointer-events-none"
+                />
               </div>
-            <div className="hero-id-card__photo">
-              <Image
-                src="/images/akash-prabhu.png"
-                alt={`${portfolioData.name} – ${portfolioData.professionalTitle}`}
-                fill
-                priority
-                quality={95}
-                sizes="(min-width: 1280px) 490px, (min-width: 1024px) 440px, (min-width: 768px) 360px"
-                className="object-contain object-bottom select-none pointer-events-none"
-              />
             </div>
-            <div className="hero-id-card__status">
-                <span><i aria-hidden="true" /> AVAILABLE FOR FREELANCE</span>
-                <span>CHENNAI · IST</span>
-              </div>
+            <div
+              className="absolute inset-0 pointer-events-none portrait-edge-blend"
+              aria-hidden="true"
+            />
           </div>
 
         </div>
