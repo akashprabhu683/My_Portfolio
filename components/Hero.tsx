@@ -29,7 +29,7 @@ export function Hero() {
     <div className="relative flex flex-col justify-center min-h-[calc(100vh-4rem)] pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pt-10 lg:pb-14 overflow-hidden">
       
       {/* ── Main Two-Column Hero Grid ────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
+      <div className="hero-layout-grid grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-10 xl:gap-14 items-stretch">
         
         {/* ── Left Column: Enlarged Name Top + Role/Typewriter/CTAs Bottom ── */}
         <div className="md:col-span-7 flex flex-col justify-between gap-10 md:gap-14 pt-2 sm:pt-4 order-2 md:order-1">
