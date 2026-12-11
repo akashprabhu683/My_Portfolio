@@ -367,6 +367,10 @@ body {
   flex-direction: column;
   width: 100%;
   max-width: 490px;
+  /* Reserve the same header/status space as the light card so theme changes
+     cannot alter the portrait column or hero grid height. */
+  box-sizing: border-box;
+  padding: 36px 0 42px;
   overflow: visible;
   border: 0;
   border-radius: 0;
@@ -484,6 +488,7 @@ body {
 }
 
 [data-theme="light"] .hero-id-card {
+  padding: 0;
   border: 1px solid transparent;
   border-radius: 3px;
   overflow: hidden;
