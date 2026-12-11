@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
 const STORAGE_KEY = "portfolio-theme";
@@ -28,10 +28,20 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const isDark = theme === "dark";
 
+  // Keep browser chrome color aligned with the active page theme.
+  useEffect(() => {
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.content = theme === "dark" ? "#09090b" : "#fafafa";
+    }
+  }, [theme]);
+
   function toggle() {
     const next: Theme = isDark ? "light" : "dark";
     localStorage.setItem(STORAGE_KEY, next);
     document.documentElement.setAttribute("data-theme", next);
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = next === "dark" ? "#09090b" : "#fafafa";
     // Dispatch a storage event so useSyncExternalStore immediately updates
     window.dispatchEvent(new Event("storage"));
   }
