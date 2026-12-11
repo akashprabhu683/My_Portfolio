@@ -358,6 +358,13 @@ body {
 }
 
 
+/* Keep the desktop hero row and left-column alignment identical across themes. */
+@media (min-width: 768px) {
+  .hero-layout-grid {
+    min-height: calc(clamp(250px, 35vw, 390px) + 78px);
+  }
+}
+
 /* Dark theme: isolated portrait with small floating metadata badges.
    Light theme keeps the original glass ID-card treatment below. */
 .hero-id-card {
@@ -449,6 +456,8 @@ body {
 
 .hero-id-card__photo img {
   z-index: 1;
+  transform: scale(1.14) translateX(-1.5%);
+  transform-origin: 48% 100%;
 }
 
  .hero-id-card__status {
@@ -543,11 +552,6 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-theme="light"] .hero-id-card:hover {
-    transform: perspective(1000px) rotateY(-1.2deg) rotateX(0.5deg) translateY(-2px);
-    box-shadow: 0 22px 60px rgba(0,0,0,0.22), 0 0 42px rgba(34,211,238,0.09);
-  }
-
   [data-theme="light"] .hero-id-card:hover {
     box-shadow: 0 22px 56px rgba(30,64,90,0.14), 0 0 38px rgba(14,116,144,0.10);
   }
