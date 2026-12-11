@@ -95,7 +95,16 @@ export function Services() {
                     <div className="pt-6 mt-6 border-t border-border">
                       <a
                         href="#contact"
-                        onClick={() => trackServiceEnquiry(service.title, service.price)}
+                        onClick={() => {
+                          trackServiceEnquiry(service.title, service.price);
+                          if (typeof window !== "undefined") {
+                            window.dispatchEvent(
+                              new CustomEvent("ap-select-service", {
+                                detail: service.title,
+                              })
+                            );
+                          }
+                        }}
                         aria-label={`Enquire about ${service.title} starting at ${service.price}`}
                         className={`inline-flex items-center justify-between w-full px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200 ${
                           isPopular

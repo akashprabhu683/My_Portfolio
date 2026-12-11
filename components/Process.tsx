@@ -1,6 +1,5 @@
 import { SectionHeader } from "@/components/SectionHeader";
 import { SECTION_NUMBERS } from "@/data/portfolio";
-import { ShieldCheck } from "lucide-react";
 
 const processSteps = [
   {
@@ -23,13 +22,6 @@ const processSteps = [
     title: "Deliver",
     description: "Final review, handover, and deployment according to the agreed scope.",
   },
-];
-
-const confidenceNotes = [
-  "Project scope and pricing are agreed before work begins.",
-  "Progress updates are provided during development.",
-  "Revisions are handled according to the agreed scope.",
-  "Final handover follows the agreed payment terms.",
 ];
 
 export function Process() {
@@ -56,24 +48,6 @@ export function Process() {
             </p>
           </div>
         ))}
-      </div>
-
-      {/* Compact Client Confidence Note */}
-      <div className="mt-6 border border-border bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start gap-3">
-        <ShieldCheck
-          className="w-4 h-4 text-accent shrink-0 mt-0.5"
-          aria-hidden="true"
-        />
-        <div className="space-y-1.5">
-          <span className="font-mono text-xs uppercase tracking-wider font-semibold text-foreground block">
-            Working Terms &amp; Client Confidence
-          </span>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 font-mono text-xs text-muted-foreground">
-            {confidenceNotes.map((note) => (
-              <li key={note}>• {note}</li>
-            ))}
-          </ul>
-        </div>
       </div>
     </div>
   );

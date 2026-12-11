@@ -1,4 +1,5 @@
 import { SectionHeader } from "@/components/SectionHeader";
+import { SECTION_NUMBERS } from "@/data/portfolio";
 
 const PAYMENT_STEPS = [
   {
@@ -31,7 +32,7 @@ export function ClientTrust() {
   return (
     <div className="w-full">
       <SectionHeader
-        number="09"
+        number={SECTION_NUMBERS.clientTrust}
         title="Clear Process. Clear Payments."
         subtitle="Know what to expect before your project begins"
       />
