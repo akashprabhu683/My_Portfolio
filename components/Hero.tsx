@@ -53,10 +53,10 @@ export function Hero() {
 
           {/* Mobile Portrait Display (< md / 768px) */}
           <div className="md:hidden flex flex-col items-center my-4">
-            <div className="relative w-[260px] h-[325px] sm:w-[300px] sm:h-[375px]">
+            <div className="hero-portrait-stage relative isolate w-[260px] h-[325px] sm:w-[300px] sm:h-[375px]">
               {/* Nested masks: 100% invisible edges and corners in both themes */}
               <div
-                className="w-full h-full"
+                className="relative z-10 w-full h-full"
                 style={{
                   maskImage:
                     "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 4%, black 9%, black 91%, rgba(0,0,0,0.5) 96%, transparent 100%)",
@@ -174,7 +174,7 @@ export function Hero() {
         <div className="hidden md:flex md:col-span-5 flex-col items-end justify-start md:-mt-6 lg:-mt-8 xl:-mt-10 md:pr-0 lg:pr-1 xl:pr-3 order-1 md:order-2">
           
           {/* Big commanding portrait occupying the right column, shifted slightly top & right */}
-          <div className="relative w-full max-w-[340px] md:max-w-[360px] lg:max-w-[440px] xl:max-w-[490px] aspect-[4/5] ml-auto mr-0">
+          <div className="hero-portrait-stage relative isolate w-full max-w-[340px] md:max-w-[360px] lg:max-w-[440px] xl:max-w-[490px] aspect-[4/5] ml-auto mr-0">
             {/* Nested horizontal + vertical masks: completely invisible edges and corners in both themes */}
             <div
               className="w-full h-full"
