@@ -14,37 +14,41 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+const SERVICE_ITEMS = portfolioData.serviceCategories.flatMap(
+  (category) => category.items
+);
+
 const PROJECT_TYPES = [
-  "Landing Page (₹3,999+)",
-  "Starter Website (₹4,999+)",
-  "Business Website — up to 4 pages (₹7,999+)",
-  "Business Plus — up to 6 pages (₹11,999+)",
-  "Personal Portfolio (₹3,999+)",
-  "Website Redesign (₹4,999+)",
+  ...SERVICE_ITEMS.map((item) => `${item.title} (${item.price}+)`),
   "Web Application / Custom Scope",
 ];
 
 const BUDGET_RANGES = [
-  "₹3,999 – ₹4,999",
-  "₹5,000 – ₹7,999",
-  "₹8,000 – ₹11,999",
-  "₹12,000+",
+  "₹4,999 – ₹6,999",
+  "₹7,000 – ₹9,999",
+  "₹10,000 – ₹14,999",
+  "₹15,000+",
   "Not sure yet / Need estimate",
 ];
 
-const PROJECT_TYPE_BUDGET_MAP: Record<string, string> = {
-  "Landing Page (₹3,999+)": "₹3,999 – ₹4,999",
-  "Starter Website (₹4,999+)": "₹3,999 – ₹4,999",
-  "Business Website — up to 4 pages (₹7,999+)": "₹5,000 – ₹7,999",
-  "Business Plus — up to 6 pages (₹11,999+)": "₹8,000 – ₹11,999",
-  "Personal Portfolio (₹3,999+)": "₹3,999 – ₹4,999",
-  "Website Redesign (₹4,999+)": "₹3,999 – ₹4,999",
-  "Web Application / Custom Scope": "Not sure yet / Need estimate",
-};
-
 function getDefaultBudgetForProjectType(projectType: string): string {
-  return PROJECT_TYPE_BUDGET_MAP[projectType] ?? "Not sure yet / Need estimate";
+  const selectedService = SERVICE_ITEMS.find((item) =>
+    projectType.startsWith(item.title)
+  );
+
+  if (!selectedService) return "Not sure yet / Need estimate";
+
+  const startingPrice = Number(selectedService.price.replace(/[^\\d]/g, ""));
+
+  if (startingPrice <= 6999) return "₹4,999 – ₹6,999";
+  if (startingPrice <= 9999) return "₹7,000 – ₹9,999";
+  if (startingPrice <= 14999) return "₹10,000 – ₹14,999";
+  return "₹15,000+";
 }
+
+const DEFAULT_PROJECT_TYPE =
+  PROJECT_TYPES.find((type) => type.startsWith("Business Website")) ??
+  PROJECT_TYPES[0];
 
 interface FormErrors {
   name?: string;
@@ -59,8 +63,10 @@ export function Contact() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [projectType, setProjectType] = useState(PROJECT_TYPES[2]);
-  const [budget, setBudget] = useState(BUDGET_RANGES[1]);
+  const [projectType, setProjectType] = useState(DEFAULT_PROJECT_TYPE);
+  const [budget, setBudget] = useState(() =>
+    getDefaultBudgetForProjectType(DEFAULT_PROJECT_TYPE)
+  );
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
 
