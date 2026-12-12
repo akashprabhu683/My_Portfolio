@@ -138,7 +138,7 @@ export const portfolioData: PortfolioData = {
   name: "Akash Prabhu P",
   professionalTitle: "Frontend-Focused Full Stack Developer",
   heroIntro:
-    "Building modern, responsive websites for small businesses and professionals. Based in Chennai, Tamil Nadu and available for freelance projects.",
+    "I build modern, responsive websites and practical web solutions for small businesses and professionals across Tiruvallur, Chennai, and nearby areas. I help businesses establish a clear digital presence and make it easier for potential customers to learn about and contact them.",
   siteUrl: siteUrl,
   photo: "/images/akash-prabhu.jpg",
   resumeUrl: "/documents/Akash_Prabhu_Resume.pdf",
@@ -146,8 +146,8 @@ export const portfolioData: PortfolioData = {
   about: {
     photo: "/images/akash-prabhu.jpg",
     paragraphs: [
-      "I'm an independent freelance web developer based in Chennai, Tamil Nadu, helping small businesses, independent professionals, and founders launch clean, responsive websites—from focused landing pages and personal portfolios to multi-page business websites and redesigns.",
-      "Alongside my freelance work, I'm a B.E. Computer Science and Engineering student at Jaya Engineering College (Anna University, 2024–2028). I work primarily with React, Next.js, TypeScript, and Tailwind CSS, with practical experience in Node.js, REST APIs, and databases—focusing on maintainable code and straightforward, user-friendly experiences.",
+      "I'm an independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. I help small businesses and professionals establish a clear digital presence through responsive landing pages, business websites, personal portfolios, and website redesigns. Where appropriate, I also build smaller web applications based on the client's requirements.",
+      "My primary focus is frontend development using React, Next.js, TypeScript, and Tailwind CSS, supported by practical experience with Node.js, REST APIs, and databases. I aim to deliver maintainable, user-friendly websites that work across mobile, tablet, and desktop devices. I also provide technical guidance when a client needs help understanding or managing the delivered website; the scope is agreed for each project. Alongside my freelance work, I'm pursuing a B.E. in Computer Science and Engineering at Jaya Engineering College (Anna University, 2024–2028).",
     ],
     details: [
       {
@@ -253,9 +253,9 @@ export const portfolioData: PortfolioData = {
     {
       title: "EMS — Ecommerce Management System (Thangam Stores)",
       category: "E-commerce / Full Stack Application",
-      role: "Sole Developer & Contributor",
+      role: "Sole Developer",
       description:
-        "An independently developed click-and-collect ecommerce system featuring a customer storefront, an administrative order-management panel, and Android WebView applications. It supports live inventory, customer ordering, order-status tracking, and pickup verification using Firebase services. Customers place orders online and complete payment in person; online payment processing is not supported.",
+        "A click-and-collect ecommerce system independently developed for Thangam Stores, featuring a customer storefront, an administrative order-management panel, and Android WebView applications. It supports live inventory, customer ordering, order-status tracking, and pickup verification using Firebase services. Customers place orders online and complete payment in person; online payment processing is not supported.",
       contribution: [
         "Sole developer responsible for end-to-end architecture, frontend, backend, and deployment.",
         "Built the customer storefront, administrative order-management panel, and Android WebView integration.",
@@ -347,7 +347,7 @@ export const portfolioData: PortfolioData = {
         ],
         technicalStack: "Next.js, TypeScript, database modelling, and RBAC.",
         statusOutcome:
-          "Developed as an institutional ERP intended for implementation at the college.",
+          "Developed as a team-built institutional ERP initiative. This portfolio entry describes the project work and does not claim institutional deployment or adoption.",
       },
       liveUrl: "https://jayaerp.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
@@ -410,19 +410,19 @@ export const portfolioData: PortfolioData = {
       title: "Stellar72 (formerly known as TalkEase Zyra)",
       category: "UI Development · Interactive Web Application",
       projectGroup: "web-app",
-      role: "Sole UI Developer · AI-Assisted Development",
+      role: "Frontend Contributor · Approximately 35% of frontend work",
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
-        "An interactive chatbot-style business assistant interface built with predefined questions and mapped responses. Developed to demonstrate AI-assisted UI development, frontend implementation, and interactive user experience design.",
+        "A conversational-style web interface for Stellar72 (formerly TalkEase Zyra), a project founded and owned by my friend. I contributed approximately 35% of the frontend work as a team member. The interface uses predefined questions and mapped responses; it is not a live AI-powered assistant.",
       caseStudy: {
         overview:
-          "A conversational-style web interface featuring a predefined question-and-answer system for presenting business information and services.",
+          "A team-developed web interface for presenting business information through predefined questions and mapped responses. Stellar72 (formerly TalkEase Zyra) was founded and is owned by my friend; my role was as a frontend contributor, not founder or owner.",
         purpose:
           "Demonstrate frontend development and UI implementation skills through an interactive, chatbot-style experience.",
         roleAndContributions: [
-          "Independently developed the user interface and responsive layouts.",
-          "Implemented the chatbot-style interaction flow.",
-          "Created predefined questions and mapped them to corresponding written responses.",
+          "Contributed to the frontend implementation and responsive interface as part of the development team (approximately 35% of the frontend work).",
+          "Contributed to the predefined question-and-answer interaction flow.",
+          "Worked on the interface that presents predefined questions and their mapped responses; it does not generate AI responses.",
           "Used AI-assisted development tools to accelerate UI implementation.",
         ],
         technicalStack: "React, TypeScript, and Tailwind CSS.",
@@ -521,7 +521,7 @@ export const portfolioData: PortfolioData = {
   contact: {
     email: "akashprabhu0302@gmail.com",
     phone: "+91 95662 31852",
-    location: "Chennai, Tamil Nadu, India",
+    location: "Serving Tiruvallur, Chennai & nearby areas, Tamil Nadu, India",
     github: "https://github.com/akashprabhu683",
     linkedin: "https://www.linkedin.com/in/akash-daniel-prabhu",
   },
@@ -529,7 +529,7 @@ export const portfolioData: PortfolioData = {
     {
       title: "Business Websites",
       description:
-        "Structured, responsive websites designed to help small businesses establish credibility and generate enquiries.",
+        "Structured, responsive websites that help small businesses establish a professional digital presence, explain their products and services, and provide clear ways for potential customers to make enquiries.",
       items: [
         {
           title: "Starter Website",
@@ -548,7 +548,7 @@ export const portfolioData: PortfolioData = {
           price: "₹7,999",
           popular: true,
           description:
-            "A multi-page website (up to 4 pages) built to showcase your offerings, build trust, and convert visitors.",
+            "A multi-page website (up to 4 pages) built to present your business, explain your offerings, build trust, and give visitors clear ways to contact you.",
           idealFor: "Growing small businesses and local brands",
           features: [
             "Up to 4 custom-structured pages",
@@ -579,7 +579,7 @@ export const portfolioData: PortfolioData = {
           title: "Landing Page",
           price: "₹3,999",
           description:
-            "A focused, single-page website designed to present your product, service, or campaign clearly and drive enquiries.",
+            "A focused, single-page website designed to present your product, service, or campaign clearly and make it easy for interested visitors to contact you.",
           idealFor: "Launches, local services, and focused campaigns",
           features: [
             "Responsive mobile & desktop layout",
@@ -615,5 +615,5 @@ export const portfolioData: PortfolioData = {
     },
   ],
   serviceDisclaimer:
-    "All prices listed above are starting estimates. Complex functionality, third-party integrations, content creation, domain registration, hosting, and ongoing maintenance may be quoted separately based on project scope.",
+    "All prices listed above are starting estimates. Complex functionality, third-party integrations, content creation, domain registration, hosting, and ongoing maintenance may be quoted separately based on project scope. Websites can establish a digital presence and support visibility and enquiries, but customer acquisition, enquiry volume, sales, revenue, and business growth are not guaranteed. Technical guidance is available when a business needs it and is agreed as part of the project; ongoing maintenance is a separate service.",
 };
