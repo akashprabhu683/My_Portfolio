@@ -31,13 +31,13 @@ export default function AchievementsPage() {
               Credentials &amp; Honors
             </span>
             <h1 id="page-title-target" className="text-3xl sm:text-5xl font-black tracking-tight text-foreground uppercase">
-              Achievements &amp; Certifications
+              Achievements
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
               Hackathon awards, technical credentials, and academic paper presentations with certificate documents and issuer records.
             </p>
           </div>
-          <Achievements />
+          <Achievements hideHeader />
         </section>
       </main>
 

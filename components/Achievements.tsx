@@ -32,7 +32,7 @@ function getMountedServerSnapshot() {
   return false;
 }
 
-export function Achievements() {
+export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const { achievements } = portfolioData;
   const [selectedCert, setSelectedCert] = useState<Achievement | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -100,12 +100,13 @@ export function Achievements() {
 
   return (
     <div className="w-full relative">
-      {/* ── Section Header ────────────────────────────────────────── */}
-      <SectionHeader
-        number={SECTION_NUMBERS.achievements}
-        title="Certifications & Achievements"
-        subtitle="Hackathon Honors · Technical Credentials · Paper Presentations"
-      />
+      {!hideHeader && (
+        <SectionHeader
+          number={SECTION_NUMBERS.achievements}
+          title="Certifications & Achievements"
+          subtitle="Hackathon Honors · Technical Credentials · Paper Presentations"
+        />
+      )}
 
       {/* ── Editorial Grid of Credentials ──────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">

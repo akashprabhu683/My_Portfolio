@@ -53,13 +53,6 @@ export function About({ variant = "home" }: AboutProps) {
 
   return (
     <div className="w-full">
-      {/* ── Section Header ────────────────────────────────────────── */}
-      <SectionHeader
-        number={SECTION_NUMBERS.about}
-        title="About Me"
-        subtitle="Client Value · Practical Capabilities · Engineering Foundation"
-      />
-
       {/* ── Editorial Asymmetric Composition ──────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Left Column: Structured Profile Dossier */}

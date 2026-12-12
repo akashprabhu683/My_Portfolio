@@ -186,7 +186,7 @@ export function Navbar() {
               {/* Desktop Homepage Navigation */}
               <nav className="hidden lg:flex items-center gap-6 text-sm" aria-label="Main Navigation">
                 <Link
-                  href="/"
+                  href="/#hero"
                   className={`transition-colors py-1 text-xs tracking-wider uppercase whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
                     activeSection === "" || activeSection === "home"
                       ? "text-foreground font-medium border-b border-accent"
@@ -343,7 +343,7 @@ export function Navbar() {
           <div id="mobile-nav" className="lg:hidden bg-background border-b border-border px-5 py-6">
             <nav className="flex flex-col space-y-2.5" aria-label="Mobile Navigation">
               <Link
-                href="/"
+                href="/#hero"
                 onClick={closeAllMenus}
                 className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
                   activeSection === "" || activeSection === "home"

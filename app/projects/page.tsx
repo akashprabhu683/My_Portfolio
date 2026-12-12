@@ -31,7 +31,7 @@ export default function ProjectsPage() {
               Portfolio Archive &amp; Case Studies
             </span>
             <h1 id="page-title-target" className="text-3xl sm:text-5xl font-black tracking-tight text-foreground uppercase">
-              All Projects
+              Projects
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
               Additional concept/demo websites, institutional software initiatives, in-progress builds, and interactive UI demonstrations.

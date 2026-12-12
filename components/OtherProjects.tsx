@@ -292,12 +292,13 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
 
   return (
     <div className="w-full">
-      {/* ── Section Header ────────────────────────────────────────── */}
-      <SectionHeader
-        number={SECTION_NUMBERS.projects}
-        title="Projects & Case Studies"
-        subtitle="Business Website Demos · Web Applications · Collaborative Products"
-      />
+      {variant !== "remaining" && (
+        <SectionHeader
+          number={SECTION_NUMBERS.projects}
+          title="Projects & Case Studies"
+          subtitle="Business Website Demos · Web Applications · Collaborative Products"
+        />
+      )}
 
       <div className="space-y-12 sm:space-y-14">
         {/* ── Category 1: Business Websites & Digital Experiences ───── */}

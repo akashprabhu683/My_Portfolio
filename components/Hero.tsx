@@ -104,21 +104,18 @@ export function Hero() {
           {/* Bottom Block: Role + Typewriter + CTAs + Profiles */}
           <div className="space-y-5 sm:space-y-6">
             <div className="space-y-2.5">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
-                    <span>Freelance Web Developer</span>
-                  </span>
-                  <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
-                  <span className="text-muted-foreground font-mono text-[11px] sm:text-xs">
-                    Tiruvallur &amp; Chennai · Available for Freelance
-                  </span>
-                </div>
-                <p className="pl-4 text-[11px] sm:text-xs text-muted-foreground uppercase tracking-wider font-medium">
+              <ul className="flex flex-col items-start gap-1 text-left" aria-label="Role and availability">
+                <li className="inline-flex items-center gap-2 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-accent inline-block shrink-0" aria-hidden="true" />
+                  <span>Freelance Web Developer</span>
+                </li>
+                <li className="text-muted-foreground font-mono text-[11px] sm:text-xs">
+                  Tiruvallur &amp; Chennai · Available for Freelance
+                </li>
+                <li className="text-[11px] sm:text-xs text-muted-foreground uppercase tracking-wider font-medium">
                   {portfolioData.professionalTitle}
-                </p>
-              </div>
+                </li>
+              </ul>
 
               <div className="w-full max-w-xl">
                 <AnimatedCodePanel />

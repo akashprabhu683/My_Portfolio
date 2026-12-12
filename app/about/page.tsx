@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { About } from "@/components/About";
-import { Resume } from "@/components/Resume";
 import { Footer } from "@/components/Footer";
 import { ArrowUpRight } from "lucide-react";
 
@@ -41,10 +40,6 @@ export default function AboutPage() {
             </p>
           </div>
           <About variant="full" />
-        </section>
-
-        <section className="py-12 sm:py-16 border-b border-border">
-          <Resume />
         </section>
 
         <section className="py-12 sm:py-16">
