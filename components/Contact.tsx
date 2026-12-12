@@ -32,6 +32,20 @@ const BUDGET_RANGES = [
   "Not sure yet / Need estimate",
 ];
 
+const PROJECT_TYPE_BUDGET_MAP: Record<string, string> = {
+  "Landing Page (₹3,999+)": "₹3,999 – ₹4,999",
+  "Starter Website (₹4,999+)": "₹3,999 – ₹4,999",
+  "Business Website — up to 4 pages (₹7,999+)": "₹5,000 – ₹7,999",
+  "Business Plus — up to 6 pages (₹11,999+)": "₹8,000 – ₹11,999",
+  "Personal Portfolio (₹3,999+)": "₹3,999 – ₹4,999",
+  "Website Redesign (₹4,999+)": "₹3,999 – ₹4,999",
+  "Web Application / Custom Scope": "Not sure yet / Need estimate",
+};
+
+function getDefaultBudgetForProjectType(projectType: string): string {
+  return PROJECT_TYPE_BUDGET_MAP[projectType] ?? "Not sure yet / Need estimate";
+}
+
 interface FormErrors {
   name?: string;
   email?: string;
@@ -61,6 +75,7 @@ export function Contact() {
       );
       if (matched) {
         setProjectType(matched);
+        setBudget(getDefaultBudgetForProjectType(matched));
       }
     };
     window.addEventListener("ap-select-service", handleSelectService);
@@ -390,7 +405,11 @@ export function Contact() {
                   <select
                     id="enquiry-type"
                     value={projectType}
-                    onChange={(e) => setProjectType(e.target.value)}
+                    onChange={(e) => {
+                      const nextType = e.target.value;
+                      setProjectType(nextType);
+                      setBudget(getDefaultBudgetForProjectType(nextType));
+                    }}
                     className="w-full px-3.5 py-2.5 border border-border bg-surface text-foreground text-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
                     {PROJECT_TYPES.map((type) => (
