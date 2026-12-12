@@ -20,11 +20,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${portfolioData.name} | Freelance Web Developer — Chennai, India`,
+    default: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
     template: `%s | ${portfolioData.name}`,
   },
   description:
-    "Hire Akash Prabhu P, an independent freelance web developer in Chennai, Tamil Nadu. Building responsive landing pages, business websites, personal portfolios, redesigns, and custom web applications with React, Next.js, and TypeScript.",
+    "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Responsive landing pages, business websites, personal portfolios, redesigns, and selected web applications using React, Next.js, and TypeScript.",
   applicationName: `${portfolioData.name} — Freelance Web Developer`,
   authors: [{ name: portfolioData.name, url: portfolioData.contact.github }],
   generator: "Next.js",
@@ -34,7 +34,10 @@ export const metadata: Metadata = {
     "Akash Prabhu P",
     "Akash Prabhu",
     "Freelance Web Developer",
+    "Freelance Web Developer Tiruvallur",
     "Freelance Web Developer Chennai",
+    "Business Website Developer Tiruvallur",
+    "Business Website Developer Chennai",
     "Frontend-Focused Full Stack Developer",
     "Business Website Development",
     "Landing Page Developer",
@@ -46,6 +49,7 @@ export const metadata: Metadata = {
     "Node.js",
     "Tailwind CSS",
     "Web Development",
+    "Tiruvallur",
     "Chennai",
     "Tamil Nadu",
   ],
@@ -67,9 +71,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: `${portfolioData.name} | Freelance Web Developer — Chennai, India`,
+    title: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
     description:
-      "Hire Akash Prabhu P, an independent freelance web developer in Chennai, Tamil Nadu. Building responsive landing pages, business websites, personal portfolios, redesigns, and custom web applications with React, Next.js, and TypeScript.",
+      "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Responsive landing pages, business websites, personal portfolios, redesigns, and selected web applications using React, Next.js, and TypeScript.",
     url: "/",
     siteName: `${portfolioData.name} — Freelance Web Developer`,
     locale: "en_US",
@@ -85,7 +89,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolioData.name} | Freelance Web Developer — Chennai, India`,
+    title: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
     description:
       "Hire Akash Prabhu P, an independent freelance web developer in Chennai, Tamil Nadu. Building responsive landing pages, business websites, personal portfolios, redesigns, and custom web applications.",
     images: ["/og/og-image.png"],
@@ -126,7 +130,7 @@ const jsonLd = {
       url: siteUrl,
       name: `${portfolioData.name} — Freelance Web Developer`,
       description:
-        "Independent freelance web developer in Chennai, Tamil Nadu building responsive websites, landing pages, portfolios, redesigns, and custom web applications.",
+        "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas, building responsive websites, landing pages, portfolios, redesigns, and selected web applications.",
       mainEntity: {
         "@id": `${siteUrl}/#person`,
       },
@@ -138,7 +142,7 @@ const jsonLd = {
       url: siteUrl,
       jobTitle: "Independent Freelance Web Developer",
       description:
-        "Independent freelance web developer based in Chennai, Tamil Nadu and B.E. Computer Science and Engineering student at Jaya Engineering College (Anna University), building responsive websites and full-stack web applications.",
+        "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Also pursuing a B.E. in Computer Science and Engineering at Jaya Engineering College (Anna University). Builds responsive websites and selected web applications.",
       image: `${siteUrl}/images/akash-prabhu.png`,
       sameAs: [portfolioData.contact.github, portfolioData.contact.linkedin],
       affiliation: {
@@ -176,7 +180,11 @@ const jsonLd = {
       url: siteUrl,
       name: `${portfolioData.name} — Freelance Web Developer`,
       description:
-        "Independent freelance web development services by Akash Prabhu P in Chennai, Tamil Nadu.",
+        "Independent freelance web development services by Akash Prabhu P, serving Tiruvallur, Chennai, and nearby areas.",
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Tiruvallur, Tamil Nadu, India" },
+        { "@type": "City", name: "Chennai, Tamil Nadu, India" },
+      ],
       inLanguage: "en",
       publisher: {
         "@id": `${siteUrl}/#person`,
