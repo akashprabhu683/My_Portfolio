@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
     description:
-      "Hire Akash Prabhu P, an independent freelance web developer in Chennai, Tamil Nadu. Building responsive landing pages, business websites, personal portfolios, redesigns, and custom web applications.",
+      "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Building responsive landing pages, business websites, personal portfolios, redesigns, and selected web applications.",
     images: ["/og/og-image.png"],
     creator: "@AkashPrabhu66",
     site: "@AkashPrabhu66",
