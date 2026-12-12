@@ -30,17 +30,20 @@ export function Navbar() {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [activeSection, setActiveSection] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setIsOpen(false);
     setDropdownOpen(false);
     setMobileMoreOpen(false);
+    setNavVisible(true);
   }
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastScrollYRef = useRef(0);
 
   const clearHoverCloseTimer = () => {
     if (hoverCloseTimerRef.current) {
@@ -53,14 +56,30 @@ export function Navbar() {
     return () => clearHoverCloseTimer();
   }, []);
 
-  // Active-section scroll spy on homepage
+  // Active-section scroll spy & scroll-based navbar visibility
   useEffect(() => {
     let ticking = false;
+    lastScrollYRef.current = Math.max(0, window.scrollY);
 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 20);
+          const currentY = Math.max(0, window.scrollY);
+          const delta = currentY - lastScrollYRef.current;
+
+          setScrolled(currentY > 20);
+
+          if (currentY <= 32) {
+            setNavVisible(true);
+            lastScrollYRef.current = currentY;
+          } else if (Math.abs(delta) >= 8) {
+            if (delta > 0 && currentY > 64) {
+              setNavVisible(false);
+            } else if (delta < 0) {
+              setNavVisible(true);
+            }
+            lastScrollYRef.current = currentY;
+          }
 
           if (pathname !== "/") {
             setActiveSection("");
@@ -68,7 +87,7 @@ export function Navbar() {
             return;
           }
 
-          const scrollPosition = window.scrollY + 140;
+          const scrollPosition = currentY + 140;
           let current = "";
           const sectionIds = ["services", "contact"];
 
@@ -80,7 +99,7 @@ export function Navbar() {
             }
           }
 
-          if (window.scrollY < 200) {
+          if (currentY < 200) {
             current = "home";
           }
 
@@ -159,14 +178,20 @@ export function Navbar() {
   };
 
   const isDropdownActive = dropdownItems.some((item) => pathname === item.href);
+  const isHeaderVisible = navVisible || dropdownOpen || isOpen;
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-all duration-300 ${
+        onFocus={() => setNavVisible(true)}
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-[transform,background-color,backdrop-filter] duration-300 ease-out motion-reduce:transition-none ${
           scrolled
             ? "bg-background/85 backdrop-blur-sm"
             : "bg-background/95 backdrop-blur-none"
+        } ${
+          isHeaderVisible
+            ? "translate-y-0 pointer-events-auto"
+            : "-translate-y-full pointer-events-none"
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
