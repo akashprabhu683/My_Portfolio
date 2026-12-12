@@ -218,7 +218,7 @@ export const portfolioData: PortfolioData = {
       location: "Chennai, India",
       highlights: [
         "Participated in client meetings, requirements gathering and product planning.",
-        "Contributed approximately 35% of the frontend development work across three client projects.",
+        "Contributed approximately 35% of the frontend development work during the collaboration.",
         "Conducted functional testing and collaborated with the founder on project delivery.",
       ],
     },
