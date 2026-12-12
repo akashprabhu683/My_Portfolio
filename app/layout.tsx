@@ -181,10 +181,6 @@ const jsonLd = {
       name: `${portfolioData.name} — Freelance Web Developer`,
       description:
         "Independent freelance web development services by Akash Prabhu P, serving Tiruvallur, Chennai, and nearby areas.",
-      areaServed: [
-        { "@type": "AdministrativeArea", name: "Tiruvallur, Tamil Nadu, India" },
-        { "@type": "City", name: "Chennai, Tamil Nadu, India" },
-      ],
       inLanguage: "en",
       publisher: {
         "@id": `${siteUrl}/#person`,
