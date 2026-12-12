@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackContactClick, trackEnquiryStart, trackSocialClick } from "@/lib/analytics";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -49,6 +49,24 @@ export function Contact() {
   const [budget, setBudget] = useState(BUDGET_RANGES[1]);
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleSelectService = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const title = customEvent.detail;
+      if (!title) return;
+      const matched = PROJECT_TYPES.find((type) =>
+        type.toLowerCase().startsWith(title.toLowerCase())
+      );
+      if (matched) {
+        setProjectType(matched);
+      }
+    };
+    window.addEventListener("ap-select-service", handleSelectService);
+    return () =>
+      window.removeEventListener("ap-select-service", handleSelectService);
+  }, []);
 
   const socialLinks = [
     {

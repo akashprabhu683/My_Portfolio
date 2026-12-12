@@ -1,3 +1,11 @@
+export interface ProjectCaseStudy {
+  overview: string;
+  purpose: string;
+  roleAndContributions: string[];
+  technicalStack: string;
+  statusOutcome: string;
+}
+
 export interface Project {
   title: string;
   category: string;
@@ -10,6 +18,7 @@ export interface Project {
   statusPreview?: string;
   description?: string;
   contribution?: string[];
+  caseStudy?: ProjectCaseStudy;
   liveUrl?: string;
   storefrontUrl?: string;
   adminUrl?: string;
@@ -98,6 +107,7 @@ export const SECTION_NUMBERS = {
   achievements: "06",
   process: "07",
   resume: "08",
+  clientTrust: "09",
   contact: "10",
 } as const;
 
@@ -241,16 +251,16 @@ export const portfolioData: PortfolioData = {
   projects: [
     // ─── FEATURED PROJECT ───────────────────────────────────────────────────────
     {
-      title: "EMS — Ecommerce Management System",
+      title: "EMS — Ecommerce Management System (Thangam Stores)",
       category: "E-commerce / Full Stack Application",
-      role: "Backend & Firebase Integration",
+      role: "Sole Developer & Contributor",
       description:
-        "A collaborative click-and-collect ecommerce system featuring a customer storefront, an administrative order-management panel, and Android WebView applications. It supports live inventory, customer ordering, order-status tracking, and pickup verification using Firebase services. Customers place orders online and complete payment in person; online payment processing is not supported.",
+        "An independently developed click-and-collect ecommerce system featuring a customer storefront, an administrative order-management panel, and Android WebView applications. It supports live inventory, customer ordering, order-status tracking, and pickup verification using Firebase services. Customers place orders online and complete payment in person; online payment processing is not supported.",
       contribution: [
-        "Contributed to the technical development of the project as part of the development team.",
-        "Worked on backend-related functionality, Firebase integration and deployment-related tasks.",
-        "Supported Cloud Firestore data modelling for inventory and order management.",
-        "Assisted with Firebase Cloud Functions and Firebase Authentication integration.",
+        "Sole developer responsible for end-to-end architecture, frontend, backend, and deployment.",
+        "Built the customer storefront, administrative order-management panel, and Android WebView integration.",
+        "Designed Cloud Firestore data modelling for live inventory and order-status tracking.",
+        "Implemented Firebase Cloud Functions and Firebase Authentication for admin access.",
       ],
       storefrontUrl: "https://ecommerce-storefront-client.vercel.app/",
       adminUrl: "https://ems-admin-panel-provider.vercel.app/",
@@ -318,17 +328,27 @@ export const portfolioData: PortfolioData = {
     // ─── WEB APPLICATIONS & SOFTWARE PRODUCTS ────────────────────────────────────
     {
       title: "Jaya Group ERP — Attendance Management System",
-      category: "College ERP · Collaborative",
+      category: "College ERP · Institutional Initiative",
       projectGroup: "web-app",
-      role: "Core Architecture & Business Logic",
+      role: "Team Contributor — Core Architecture & Business Logic",
       technologies: ["Next.js", "TypeScript", "Database", "RBAC"],
       description:
-        "Collaborative ERP attendance management system for Jaya Engineering College. Contributed substantially to core system architecture and business logic, including entity relationships, RBAC, period-wise attendance, substitutions, holidays, student TC, class changes, and academic administration workflows.",
-      contribution: [
-        "Designed and refined core entities, relationships, role-based access controls, and permission boundaries.",
-        "Implemented academic workflows for period-wise attendance, faculty substitutions, holidays and working days.",
-        "Worked on student transfer-certificate and class-change workflows, including related administrative controls.",
-      ],
+        "Institutional college ERP initiative originating through the college incubation program, where the Dean organized the development team to build an attendance and academic administration system.",
+      caseStudy: {
+        overview:
+          "An institutional ERP initiative for Jaya Engineering College, developed by a student team organized under the Dean through the college incubation program.",
+        purpose:
+          "Support structured period-wise attendance management, faculty substitutions, and academic administration workflows.",
+        roleAndContributions: [
+          "Core entities and database relationships",
+          "Role-based access control (RBAC), access roles, and permissions",
+          "Period-wise attendance and faculty substitution workflows",
+          "Holiday and working-day management, Student Transfer Certificate (TC) workflows, and class changes",
+        ],
+        technicalStack: "Next.js, TypeScript, database modelling, and RBAC.",
+        statusOutcome:
+          "Developed as an institutional ERP intended for implementation at the college.",
+      },
       liveUrl: "https://jayaerp.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
       featured: false,
@@ -336,70 +356,78 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Medislot — Smart Clinic Appointment & Management Platform",
-      category: "Healthcare · Full Stack",
+      category: "Healthcare · Academic Project",
       projectGroup: "web-app",
       role: "Full Stack Development",
-      technologies: ["Next.js", "TypeScript", "Database", "Authentication"],
+      technologies: ["React", "Vite", "Express", "Node.js", "Supabase"],
       description:
-        "Smart clinic appointment and management platform supporting frontend interfaces, backend workflows, database integration, authentication, role-based access, and appointment-management capabilities.",
-      contribution: [
-        "Built and refined patient, doctor and administrator profile workflows with role-aware access.",
-        "Worked on appointment-management flows, clinic/service configuration and patient profile history.",
-        "Fixed API response-handling issues and added backend test coverage for profile-related behavior.",
-      ],
+        "Smart clinic appointment and management platform supporting patient, doctor, and admin workflows with role-based access and in-person appointment scheduling.",
+      caseStudy: {
+        overview:
+          "A smart clinic appointment and management platform built as an academic project with dedicated patient, doctor, and admin workflows.",
+        purpose:
+          "Streamline clinic and service management alongside in-person appointment booking without online payment processing.",
+        roleAndContributions: [
+          "Implemented patient, doctor, and admin role-based workflows",
+          "Built clinic and service management interfaces and appointment scheduling",
+          "Integrated Express/Node.js backend APIs with Supabase",
+        ],
+        technicalStack: "React, Vite, Express, Node.js, and Supabase.",
+        statusOutcome: "Academic project / functional demo.",
+      },
       liveUrl: "https://medislot-lake.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/medislot",
       featured: false,
       image: "/projects/medislot.png",
     },
     {
-      title: "Thangam Stores — E-commerce Storefront",
-      category: "Retail E-commerce · Collaborative",
-      projectGroup: "web-app",
-      role: "Backend & Firebase Integration",
-      technologies: ["Next.js", "Firebase", "Firestore", "Tailwind CSS"],
-      description:
-        "Retail e-commerce storefront supporting live inventory, customer ordering, and order-status tracking. Uses in-person and click-and-collect arrangements without online payment processing.",
-      contribution: [
-        "Contributed to backend functionality and Firebase integration across the storefront and management experience.",
-        "Supported Firestore data modelling for inventory and order-management workflows.",
-      ],
-      liveUrl: "https://ecommerce-storefront-client.vercel.app/",
-      githubUrl: "https://github.com/akashprabhu683/EMS",
-      featured: false,
-      image: "/projects/ems-storefront.png",
-    },
-    {
       title: "LinguaNest — Language Learning Platform",
-      category: "EdTech · Web Application",
+      category: "EdTech · Full Stack Application",
       projectGroup: "web-app",
       status: "In Progress",
       statusPreview: "In active development",
-      role: "Frontend & Platform Development",
-      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      role: "Full Stack Development",
+      technologies: ["React", "Vite", "TypeScript", "Tailwind CSS", "Express", "Supabase"],
       description:
-        "Language-learning platform designed around structured lessons, multi-language support, and interactive learning workflows. Currently under development and not yet published as a production deployment.",
-      contribution: [
-        "Developing the learning experience, curriculum navigation and interactive lesson workflows.",
-        "Building multilingual learning content and progress-oriented learner experiences.",
-        "Working across frontend and platform features while the product remains in active development.",
-      ],
+        "Full-stack language-learning web application supporting 9 languages and 6 learning categories with interactive exercises, progress analytics, gamification, and admin lesson publishing.",
+      caseStudy: {
+        overview:
+          "A full-stack language-learning web application supporting 9 languages across 6 learning categories.",
+        purpose:
+          "Provide structured learning pathways, interactive practice, and administrative lesson publishing in one platform.",
+        roleAndContributions: [
+          "Implemented learning pathways, matching, and sentence-order exercises",
+          "Built progress analytics, gamification, and vocabulary features",
+          "Added administrative lesson publishing functionality",
+        ],
+        technicalStack: "React, Vite, TypeScript, Tailwind CSS, Express, Node.js, and Supabase.",
+        statusOutcome: "In progress.",
+      },
       githubUrl: "https://github.com/akashprabhu683/linguanest",
       featured: false,
     },
     {
-      title: "TalkEase — Collaborative Product Development",
-      category: "Collaborative Product · Frontend",
+      title: "Stellar72 (formerly known as TalkEase Zyra)",
+      category: "UI Development · Interactive Web Application",
       projectGroup: "web-app",
-      statusPreview: "Project contribution completed",
-      role: "Frontend Contributor (~35%, Jan–May 2026)",
+      role: "Sole UI Developer · AI-Assisted Development",
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
-        "Collaborative software product where I worked as a frontend contributor, delivering approximately 35% of the frontend implementation and UI workflows between January and May 2026.",
-      contribution: [
-        "Contributed approximately 35% of the frontend implementation as a team member, not as the product founder.",
-        "Worked on interface components and user-facing workflows from January to May 2026.",
-      ],
+        "An interactive chatbot-style business assistant interface built with predefined questions and mapped responses. Developed to demonstrate AI-assisted UI development, frontend implementation, and interactive user experience design.",
+      caseStudy: {
+        overview:
+          "A conversational-style web interface featuring a predefined question-and-answer system for presenting business information and services.",
+        purpose:
+          "Demonstrate frontend development and UI implementation skills through an interactive, chatbot-style experience.",
+        roleAndContributions: [
+          "Independently developed the user interface and responsive layouts.",
+          "Implemented the chatbot-style interaction flow.",
+          "Created predefined questions and mapped them to corresponding written responses.",
+          "Used AI-assisted development tools to accelerate UI implementation.",
+        ],
+        technicalStack: "React, TypeScript, and Tailwind CSS.",
+        statusOutcome: "Interactive UI demonstration.",
+      },
       liveUrl: "https://talkease20.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/TalkeaseRepo",
       featured: false,

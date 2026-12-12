@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { portfolioData, Project, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackProjectDemoClick, trackProjectGithubClick } from "@/lib/analytics";
@@ -11,10 +12,13 @@ import {
   ArrowUpRight,
   Layers,
   Globe,
+  ChevronDown,
 } from "lucide-react";
 
 function ProjectCard({ project, idx }: { project: Project; idx: number }) {
+  const [expanded, setExpanded] = useState(false);
   const isDev = project.status === "In Development" || project.status === "In Progress";
+  const caseStudyId = `case-study-${project.projectGroup || "other"}-${idx}`;
 
   return (
     <article
@@ -119,6 +123,72 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
                   {tech}
                 </span>
               ))}
+            </div>
+          )}
+
+          {/* Progressive Disclosure Case Study */}
+          {project.caseStudy && (
+            <div className="pt-2">
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={caseStudyId}
+                onClick={() => setExpanded((prev) => !prev)}
+                className="cursor-pointer inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none font-semibold"
+              >
+                <span>{expanded ? "Hide Case Study" : "Read Case Study"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    expanded ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div
+                id={caseStudyId}
+                hidden={!expanded}
+                className="mt-3 p-4 border border-border bg-background/70 space-y-3 text-xs leading-relaxed"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block font-semibold">
+                    Overview &amp; Purpose
+                  </span>
+                  <p className="text-foreground/85 mt-0.5">
+                    {project.caseStudy.overview} {project.caseStudy.purpose}
+                  </p>
+                </div>
+
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block font-semibold">
+                    My Role &amp; Contributions
+                  </span>
+                  <ul className="mt-1 space-y-1 text-foreground/85 list-disc list-inside">
+                    {project.caseStudy.roleAndContributions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-border/70">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block font-semibold">
+                      Technical Stack
+                    </span>
+                    <p className="text-foreground/85 mt-0.5">
+                      {project.caseStudy.technicalStack}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block font-semibold">
+                      Status
+                    </span>
+                    <p className="text-accent font-medium mt-0.5">
+                      {project.caseStudy.statusOutcome}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>
