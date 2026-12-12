@@ -520,7 +520,7 @@ export const portfolioData: PortfolioData = {
       items: [
         {
           title: "Starter Website",
-          price: "₹4,999",
+          price: "₹6,999",
           description:
             "A clean, dependable web presence for individuals or small businesses getting online for the first time.",
           idealFor: "Freelancers, consultants, and early-stage businesses",
@@ -532,7 +532,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           title: "Business Website",
-          price: "₹7,999",
+          price: "₹9,999",
           popular: true,
           description:
             "A multi-page website (up to 4 pages) built to present your business, explain your offerings, build trust, and give visitors clear ways to contact you.",
@@ -545,7 +545,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           title: "Business Plus",
-          price: "₹11,999",
+          price: "₹14,999",
           description:
             "An expanded multi-page website (up to 6 pages) for businesses needing deeper service breakdowns or project showcases.",
           idealFor: "Established small businesses and service teams",
@@ -564,7 +564,7 @@ export const portfolioData: PortfolioData = {
       items: [
         {
           title: "Landing Page",
-          price: "₹3,999",
+          price: "₹4,999",
           description:
             "A focused, single-page website designed to present your product, service, or campaign clearly and make it easy for interested visitors to contact you.",
           idealFor: "Launches, local services, and focused campaigns",
@@ -576,7 +576,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           title: "Personal Portfolio",
-          price: "₹3,999",
+          price: "₹5,999",
           description:
             "A tailored portfolio website to highlight your work, credentials, and background for clients or recruiters.",
           idealFor: "Developers, designers, students, and creators",
@@ -588,7 +588,7 @@ export const portfolioData: PortfolioData = {
         },
         {
           title: "Website Redesign",
-          price: "₹4,999",
+          price: "₹5,999",
           description:
             "Modernize an outdated site with cleaner layout, mobile responsiveness, and improved visual hierarchy.",
           idealFor: "Existing sites needing a fresh, responsive UI",
