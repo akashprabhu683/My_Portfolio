@@ -49,7 +49,7 @@ export function Footer() {
             </p>
 
             <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-              Independent freelance website development in Chennai, Tamil Nadu—building responsive landing pages, business websites, portfolios, and custom web applications.
+              Independent freelance web development serving Tiruvallur, Chennai, and nearby areas—building responsive landing pages, business websites, portfolios, and selected web applications.
             </p>
           </div>
 
@@ -143,7 +143,7 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-2 text-[11px]">
-            <span>Designed &amp; Developed in Chennai, India</span>
+            <span>Serving Tiruvallur, Chennai &amp; nearby areas</span>
           </div>
         </div>
 

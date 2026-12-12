@@ -22,9 +22,9 @@ const PAYMENT_STEPS = [
   },
   {
     number: "04",
-    title: "Handover & final 50%",
+    title: "Approval & final payment",
     description:
-      "The remaining 50% is due at project handover and completion.",
+      "You review and test the completed work first. After your approval, the remaining 50% is due before final handover and ownership transfer."
   },
 ];
 
@@ -47,9 +47,7 @@ export function ClientTrust() {
               50<span className="text-accent">/</span>50
             </h3>
             <p className="text-sm text-foreground/85 leading-relaxed">
-              Payments are split between project initialization and final handover.
-              Requirements are discussed and the scope is agreed before the advance
-              is collected.
+              Payments are split into a 50% advance and 50% after your approval. You can review and test the completed work before the final payment; final handover and ownership transfer take place after the balance is received.
             </p>
           </div>
 
@@ -62,7 +60,7 @@ export function ClientTrust() {
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                At handover
+                After approval, before handover
               </span>
               <strong className="font-mono text-lg text-accent">50%</strong>
             </div>

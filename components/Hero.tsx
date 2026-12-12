@@ -100,7 +100,7 @@ export function Hero() {
                 </span>
                 <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
                 <span className="text-muted-foreground font-mono text-[11px] sm:text-xs">
-                  Chennai, Tamil Nadu · Available for Freelance
+                  Tiruvallur & Chennai · Available for Freelance
                 </span>
               </div>
 

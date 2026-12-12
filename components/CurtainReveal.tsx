@@ -240,7 +240,7 @@ export function CurtainReveal() {
           }}
         >
           <span className="w-2 h-2 rounded-full bg-white" />
-          <span>Personal Portfolio</span>
+          <span>Freelance Web Developer</span>
         </div>
 
         <div
@@ -291,7 +291,7 @@ export function CurtainReveal() {
       >
         <div className="flex items-center gap-2.5 font-mono text-xs sm:text-sm md:text-base uppercase tracking-[0.35em] font-semibold text-accent mb-3 sm:mb-4">
           <span className="w-2 h-2 rounded-full bg-accent" />
-          <span>Personal Portfolio</span>
+          <span>Freelance Web Developer</span>
         </div>
 
         <div
