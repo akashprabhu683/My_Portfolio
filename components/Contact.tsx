@@ -38,7 +38,7 @@ function getDefaultBudgetForProjectType(projectType: string): string {
 
   if (!selectedService) return "Not sure yet / Need estimate";
 
-  const startingPrice = Number(selectedService.price.replace(/[^\\d]/g, ""));
+  const startingPrice = Number(selectedService.price.replace(/[^\d]/g, ""));
 
   if (startingPrice <= 6999) return "₹4,999 – ₹6,999";
   if (startingPrice <= 9999) return "₹7,000 – ₹9,999";
