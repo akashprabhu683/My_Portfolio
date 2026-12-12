@@ -146,8 +146,8 @@ export const portfolioData: PortfolioData = {
   about: {
     photo: "/images/akash-prabhu.jpg",
     paragraphs: [
-      "I'm a Chennai-based Computer Science and Engineering student and frontend-focused full-stack developer. I build clean, responsive websites for small businesses, independent professionals, and founders.",
-      "I work primarily with React, Next.js, TypeScript, and Tailwind CSS, with experience in Node.js, REST APIs, and databases. I focus on practical solutions, maintainable code, and user-friendly experiences.",
+      "I'm an independent freelance web developer based in Chennai, Tamil Nadu, helping small businesses, independent professionals, and founders launch clean, responsive websites—from focused landing pages and personal portfolios to multi-page business websites and redesigns.",
+      "Alongside my freelance work, I'm a B.E. Computer Science and Engineering student at Jaya Engineering College (Anna University, 2024–2028). I work primarily with React, Next.js, TypeScript, and Tailwind CSS, with practical experience in Node.js, REST APIs, and databases—focusing on maintainable code and straightforward, user-friendly experiences.",
     ],
     details: [
       {

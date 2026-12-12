@@ -37,7 +37,7 @@ export function Footer() {
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-              <span>Personal Portfolio</span>
+              <span>Independent Freelance Web Developer</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-foreground">
@@ -49,7 +49,7 @@ export function Footer() {
             </p>
 
             <p className="text-xs text-muted-foreground max-w-sm leading-relaxed">
-              Engineered with Next.js, React, TypeScript, and Tailwind CSS. Built with responsive design tokens and accessibility standards.
+              Independent freelance website development in Chennai, Tamil Nadu—building responsive landing pages, business websites, portfolios, and custom web applications.
             </p>
           </div>
 
