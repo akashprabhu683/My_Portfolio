@@ -48,7 +48,7 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
             ) : project.liveUrl ? (
               <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-accent font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                <span>Live</span>
+                <span>Hosted Preview</span>
               </span>
             ) : (
               <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
