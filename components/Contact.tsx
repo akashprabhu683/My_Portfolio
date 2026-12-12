@@ -154,7 +154,7 @@ export function Contact() {
       <SectionHeader
         number={SECTION_NUMBERS.contact}
         title="Contact & Project Enquiry"
-        subtitle="Small Businesses · Professionals · Founders"
+        subtitle="Small Businesses · Professionals · Startups"
       />
 
       <div className="border border-border bg-surface p-5 sm:p-8 lg:p-10 transition-colors">
@@ -186,7 +186,7 @@ export function Contact() {
                     className="w-3.5 h-3.5 text-accent shrink-0"
                     aria-hidden="true"
                   />
-                  <span>Based in {contact.location}</span>
+                  <span>Service area: {contact.location}</span>
                 </div>
               )}
             </div>
