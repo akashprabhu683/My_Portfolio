@@ -151,7 +151,7 @@ export function Achievements() {
                     ) : (
                       <span className="flex items-center gap-1.5 px-2.5 py-0.5 bg-accent/10 border border-accent/30 text-accent font-mono text-[10px] font-semibold tracking-wider uppercase">
                         <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-                        {item.externalUrl ? "CREDLY" : "VERIFIED"}
+                        {item.externalUrl ? "Issuer Verified" : "Certificate Document Available"}
                       </span>
                     )}
 
@@ -256,7 +256,7 @@ export function Achievements() {
                   ) : (
                     <>
                       <ShieldCheck className="w-3 h-3 text-accent" aria-hidden="true" />
-                      <span>{item.externalUrl ? "CREDLY RECORD" : "VERIFIED"}</span>
+                      <span>{item.externalUrl ? "Issuer Verified" : "Certificate Document Available"}</span>
                     </>
                   )}
                 </div>
@@ -278,7 +278,11 @@ export function Achievements() {
               <div className="flex items-center justify-between gap-3 pt-4 border-t border-border font-mono text-xs mt-3">
                 <span className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
                   <CheckCircle2 className={`w-3.5 h-3.5 ${isFeatured ? "text-amber-500" : "text-accent"}`} aria-hidden="true" />
-                  <span>Verified Authenticity</span>
+                  <span>
+                    {selectedCert?.externalUrl
+                      ? "Issuer Verified"
+                      : "Certificate Document Available"}
+                  </span>
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -345,7 +349,11 @@ export function Achievements() {
                 <div className="flex items-center gap-3">
                   <div className="px-2 py-1 bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-400 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
                     <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" aria-hidden="true" />
-                    {selectedCert.pdfUrl ? "PDF" : selectedCert.externalUrl ? "CREDLY" : "VERIFIED"}
+                    {selectedCert.pdfUrl
+                      ? "PDF"
+                      : selectedCert.externalUrl
+                      ? "Issuer Verified"
+                      : "Certificate Document Available"}
                   </div>
 
                   <div className="min-w-0">

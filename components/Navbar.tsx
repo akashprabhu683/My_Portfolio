@@ -1,234 +1,431 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { portfolioData } from "@/data/portfolio";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight, ArrowLeft, ChevronDown } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface NavItem {
   label: string;
   href: string;
   id: string;
+  isRoute?: boolean;
 }
 
-const navItems: NavItem[] = [
-  { label: "About", href: "#about", id: "about" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Skills", href: "#skills", id: "skills" },
-  { label: "Featured", href: "#featured-project", id: "featured-project" },
-  { label: "Projects", href: "#other-projects", id: "other-projects" },
-  { label: "Achievements", href: "#achievements", id: "achievements" },
-  { label: "Resume", href: "#resume", id: "resume" },
-  { label: "Contact", href: "#contact", id: "contact" },
+const dropdownItems: NavItem[] = [
+  { label: "About Me", href: "/about", id: "about", isRoute: true },
+  { label: "Projects", href: "/projects", id: "projects", isRoute: true },
+  { label: "Achievements", href: "/achievements", id: "achievements", isRoute: true },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const [isOpen, setIsOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [activeSection, setActiveSection] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
-  const isOpenRef = useRef(false);
-  const lastScrollY = useRef(0);
-  const scrollDirection = useRef<1 | -1 | 0>(0);
-  const scrollDistance = useRef(0);
-  const headerRef = useRef<HTMLElement | null>(null);
-  const frameRef = useRef<number | null>(null);
-  const keyboardNavigation = useRef(false);
 
-  // Use one animation frame per scroll burst and always read the latest position.
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+    setDropdownOpen(false);
+    setMobileMoreOpen(false);
+  }
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownButtonRef = useRef<HTMLButtonElement>(null);
+  const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearHoverCloseTimer = () => {
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    lastScrollY.current = Math.max(0, window.scrollY);
+    return () => clearHoverCloseTimer();
+  }, []);
 
-    const updateFromScroll = () => {
-      frameRef.current = null;
-      const currentY = Math.max(0, window.scrollY);
-      const delta = currentY - lastScrollY.current;
-      const focusIsInHeader =
-        keyboardNavigation.current &&
-        (headerRef.current?.contains(document.activeElement) ?? false);
-
-      let currentSection = "";
-      for (const item of navItems) {
-        const section = document.getElementById(item.id);
-        if (!section) continue;
-        const bounds = section.getBoundingClientRect();
-        if (bounds.top <= 180 && bounds.bottom > 120) {
-          currentSection = item.id;
-        }
-      }
-
-      if (currentY < 200) currentSection = "";
-      setActiveSection(currentSection);
-      setScrolled(currentY > 20);
-
-      if (currentY <= 80 || isOpenRef.current || focusIsInHeader) {
-        setIsHidden(false);
-        scrollDirection.current = 0;
-        scrollDistance.current = 0;
-      } else if (delta !== 0) {
-        const nextDirection: 1 | -1 = delta > 0 ? 1 : -1;
-        if (scrollDirection.current !== nextDirection) {
-          scrollDirection.current = nextDirection;
-          scrollDistance.current = 0;
-        }
-        scrollDistance.current += Math.abs(delta);
-
-        // Accumulate small trackpad/touch deltas so slow scrolling still responds.
-        if (scrollDistance.current >= 12) {
-          setIsHidden(nextDirection === 1);
-          scrollDistance.current = 0;
-        }
-      }
-
-      lastScrollY.current = currentY;
-    };
+  // Active-section scroll spy on homepage
+  useEffect(() => {
+    let ticking = false;
 
     const handleScroll = () => {
-      if (frameRef.current !== null) return;
-      frameRef.current = window.requestAnimationFrame(updateFromScroll);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 20);
+
+          if (pathname !== "/") {
+            setActiveSection("");
+            ticking = false;
+            return;
+          }
+
+          const scrollPosition = window.scrollY + 140;
+          let current = "";
+          const sectionIds = ["services", "contact"];
+
+          for (let i = sectionIds.length - 1; i >= 0; i--) {
+            const section = document.getElementById(sectionIds[i]);
+            if (section && scrollPosition >= section.offsetTop) {
+              current = sectionIds[i];
+              break;
+            }
+          }
+
+          if (window.scrollY < 200) {
+            current = "home";
+          }
+
+          setActiveSection(current);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (frameRef.current !== null) {
-        window.cancelAnimationFrame(frameRef.current);
-      }
-    };
-  }, []);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
 
-  // Keep keyboard-focused navigation visible without pinning it after mouse clicks.
+  // Escape key closes mobile menu and desktop dropdown
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Tab") keyboardNavigation.current = true;
-      if (event.key === "Escape" && isOpenRef.current) {
-        isOpenRef.current = false;
-        setIsOpen(false);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (dropdownOpen) {
+          setDropdownOpen(false);
+          dropdownButtonRef.current?.focus();
+        }
+        if (isOpen) {
+          setIsOpen(false);
+        }
       }
-    };
-    const handlePointerDown = () => {
-      keyboardNavigation.current = false;
     };
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("pointerdown", handlePointerDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, []);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, dropdownOpen]);
 
-  // Close the mobile panel when resizing into the desktop navigation layout.
+  // Click outside closes desktop dropdown
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
-    const handleBreakpointChange = (event: MediaQueryListEvent) => {
-      if (!event.matches) return;
-      isOpenRef.current = false;
-      setIsOpen(false);
-      setIsHidden(false);
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
     };
-    desktopQuery.addEventListener("change", handleBreakpointChange);
-    return () => desktopQuery.removeEventListener("change", handleBreakpointChange);
-  }, []);
+    if (dropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [dropdownOpen]);
 
-  const closeMenu = () => {
-    isOpenRef.current = false;
+  const closeAllMenus = () => {
     setIsOpen(false);
+    setDropdownOpen(false);
+    setMobileMoreOpen(false);
   };
 
-  const toggleMenu = () => {
-    const nextOpen = !isOpenRef.current;
-    isOpenRef.current = nextOpen;
-    setIsOpen(nextOpen);
-    if (nextOpen) setIsHidden(false);
+  const handleDropdownKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!dropdownOpen) return;
+    const links = Array.from(
+      dropdownRef.current?.querySelectorAll<HTMLAnchorElement>('[role="menuitem"]') ?? []
+    );
+    if (links.length === 0) return;
+
+    const currentIndex = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const nextIndex = currentIndex < links.length - 1 ? currentIndex + 1 : 0;
+      links[nextIndex]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prevIndex = currentIndex > 0 ? currentIndex - 1 : links.length - 1;
+      links[prevIndex]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      links[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      links[links.length - 1]?.focus();
+    }
   };
+
+  const isDropdownActive = dropdownItems.some((item) => pathname === item.href);
 
   return (
     <>
       <header
-        ref={headerRef}
-        onFocusCapture={() => setIsHidden(false)}
-        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-[transform,background-color,backdrop-filter] duration-300 ease-in-out ${
-          isHidden && !isOpen ? "-translate-y-full" : "translate-y-0"
-        } ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full border-b border-border transition-all duration-300 ${
           scrolled
             ? "bg-background/85 backdrop-blur-sm"
             : "bg-background/95 backdrop-blur-none"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-          <a
-            href="#hero"
-            onClick={closeMenu}
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand / Logo */}
+          <Link
+            href="/"
+            onClick={closeAllMenus}
             className="text-sm sm:text-base font-semibold tracking-tight uppercase hover:text-accent transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             aria-label={`${portfolioData.name} - Home`}
           >
             <span className="font-mono text-accent mr-1" aria-hidden="true">/</span>
             {portfolioData.name}
-          </a>
+          </Link>
 
-          <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm" aria-label="Main Navigation">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  className={`transition-colors py-1 text-xs tracking-wider uppercase focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
-                    isActive
+          {isHome ? (
+            <>
+              {/* Desktop Homepage Navigation */}
+              <nav className="hidden lg:flex items-center gap-6 text-sm" aria-label="Main Navigation">
+                <Link
+                  href="/"
+                  className={`transition-colors py-1 text-xs tracking-wider uppercase whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                    activeSection === "" || activeSection === "home"
                       ? "text-foreground font-medium border-b border-accent"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={activeSection === "" || activeSection === "home" ? "page" : undefined}
                 >
-                  {item.label}
-                </a>
-              );
-            })}
-            <ThemeToggle />
-          </nav>
+                  Home
+                </Link>
 
-          <div className="md:hidden flex items-center gap-1">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
-              aria-expanded={isOpen}
-              aria-controls="mobile-nav"
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-            </button>
-          </div>
+                <Link
+                  href="/#services"
+                  className={`transition-colors py-1 text-xs tracking-wider uppercase whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                    activeSection === "services"
+                      ? "text-foreground font-medium border-b border-accent"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Services
+                </Link>
+
+                {/* Single Dropdown for About Me, Projects, Achievements */}
+                <div
+                  ref={dropdownRef}
+                  className="relative"
+                  onKeyDown={handleDropdownKeyDown}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    clearHoverCloseTimer();
+                    setDropdownOpen(true);
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    clearHoverCloseTimer();
+                    hoverCloseTimerRef.current = setTimeout(() => {
+                      setDropdownOpen(false);
+                    }, 160);
+                  }}
+                >
+                  <button
+                    ref={dropdownButtonRef}
+                    type="button"
+                    onClick={() => {
+                      clearHoverCloseTimer();
+                      setDropdownOpen((prev) => !prev);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowDown" && !dropdownOpen) {
+                        e.preventDefault();
+                        setDropdownOpen(true);
+                        requestAnimationFrame(() => {
+                          const firstLink = dropdownRef.current?.querySelector<HTMLAnchorElement>('[role="menuitem"]');
+                          firstLink?.focus();
+                        });
+                      }
+                    }}
+                    aria-expanded={dropdownOpen}
+                    aria-haspopup="menu"
+                    aria-controls="nav-more-dropdown"
+                    className={`cursor-pointer inline-flex items-center gap-1 py-1 text-xs tracking-wider uppercase whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                      isDropdownActive || dropdownOpen
+                        ? "text-foreground font-medium border-b border-accent"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <span>Explore</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        dropdownOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {dropdownOpen && (
+                    <div className="absolute right-0 top-full pt-2.5 z-50">
+                      <div
+                        id="nav-more-dropdown"
+                        role="menu"
+                        aria-label="Portfolio pages"
+                        className="w-48 border border-border bg-background shadow-lg py-1.5"
+                      >
+                        {dropdownItems.map((item) => (
+                          <Link
+                            key={item.id}
+                            href={item.href}
+                            role="menuitem"
+                            onClick={closeAllMenus}
+                            className="block px-4 py-2.5 text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-surface focus-visible:bg-surface focus-visible:text-foreground focus-visible:outline-none transition-colors"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <Link
+                  href="/#contact"
+                  className={`transition-colors py-1 text-xs tracking-wider uppercase whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                    activeSection === "contact"
+                      ? "text-foreground font-medium border-b border-accent"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Contact
+                </Link>
+
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent text-accent-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+
+                <ThemeToggle />
+              </nav>
+
+              {/* Mobile Homepage Controls */}
+              <div className="lg:hidden flex items-center gap-1">
+                <ThemeToggle />
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="inline-flex items-center justify-center p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
+                  aria-expanded={isOpen}
+                  aria-controls="mobile-nav"
+                  aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                >
+                  {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+                </button>
+              </div>
+            </>
+          ) : (
+            /* Secondary Pages: Back to Home + ThemeToggle */
+            <nav className="flex items-center gap-3 sm:gap-4" aria-label="Secondary Page Navigation">
+              <Link
+                href="/"
+                onClick={closeAllMenus}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border bg-surface text-xs font-mono uppercase tracking-wider font-medium text-foreground hover:border-accent hover:text-accent transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Back to Home</span>
+              </Link>
+              <ThemeToggle />
+            </nav>
+          )}
         </div>
 
-        {isOpen && (
-          <div id="mobile-nav" className="md:hidden bg-background border-b border-border px-5 py-6">
-            <nav className="flex flex-col space-y-3" aria-label="Mobile Navigation">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
-                      isActive
-                        ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
-                        : "text-muted-foreground hover:text-foreground pl-2"
+        {/* Mobile Homepage Drawer */}
+        {isHome && isOpen && (
+          <div id="mobile-nav" className="lg:hidden bg-background border-b border-border px-5 py-6">
+            <nav className="flex flex-col space-y-2.5" aria-label="Mobile Navigation">
+              <Link
+                href="/"
+                onClick={closeAllMenus}
+                className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                  activeSection === "" || activeSection === "home"
+                    ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
+                    : "text-muted-foreground hover:text-foreground pl-2"
+                }`}
+                aria-current={activeSection === "" || activeSection === "home" ? "page" : undefined}
+              >
+                Home
+              </Link>
+
+              <Link
+                href="/#services"
+                onClick={closeAllMenus}
+                className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                  activeSection === "services"
+                    ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
+                    : "text-muted-foreground hover:text-foreground pl-2"
+                }`}
+              >
+                Services
+              </Link>
+
+              {/* Mobile Explore Dropdown */}
+              <div className="border-y border-border/60 py-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileMoreOpen((prev) => !prev)}
+                  aria-expanded={mobileMoreOpen}
+                  aria-controls="mobile-explore-submenu"
+                  className="w-full flex items-center justify-between text-xs sm:text-sm tracking-wider uppercase py-2.5 pl-2 pr-1 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none cursor-pointer"
+                >
+                  <span>Explore</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      mobileMoreOpen ? "rotate-180" : ""
                     }`}
-                    aria-current={isActive ? "location" : undefined}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {mobileMoreOpen && (
+                  <div id="mobile-explore-submenu" className="flex flex-col pl-4 pb-2 space-y-1">
+                    {dropdownItems.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        onClick={closeAllMenus}
+                        className="text-xs tracking-wider uppercase py-2 pl-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/#contact"
+                onClick={closeAllMenus}
+                className={`text-xs sm:text-sm tracking-wider uppercase py-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+                  activeSection === "contact"
+                    ? "text-accent font-medium pl-3 border-l-2 border-accent bg-accent/5"
+                    : "text-muted-foreground hover:text-foreground pl-2"
+                }`}
+              >
+                Contact
+              </Link>
+
+              <Link
+                href="/#contact"
+                onClick={closeAllMenus}
+                className="mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-3 bg-accent text-accent-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </nav>
           </div>
         )}
       </header>
+      {/* Spacer to preserve natural flow under the fixed navbar */}
       <div className="h-16 shrink-0" aria-hidden="true" />
     </>
   );

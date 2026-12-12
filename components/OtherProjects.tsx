@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { portfolioData, Project, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackProjectDemoClick, trackProjectGithubClick } from "@/lib/analytics";
@@ -242,12 +243,51 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
   );
 }
 
-export function OtherProjects() {
-  const businessDemos = portfolioData.projects.filter(
-    (p) => !p.featured && p.projectGroup === "business-demo"
+export function OtherProjects({ variant = "all" }: { variant?: "selected" | "remaining" | "all" }) {
+  const allNonFeatured = portfolioData.projects.filter((p) => !p.featured);
+  const isSelectedProject = (p: Project) =>
+    p.title.startsWith("TimberCraft") || p.title.startsWith("Medislot");
+
+  if (variant === "selected") {
+    const selectedProjects = allNonFeatured.filter(isSelectedProject);
+
+    return (
+      <div className="w-full">
+        <SectionHeader
+          number={SECTION_NUMBERS.projects}
+          title="Selected Projects"
+          subtitle="Business Website Demo · Full-Stack Web Application"
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {selectedProjects.map((project, idx) => (
+            <ProjectCard key={project.title} project={project} idx={idx} />
+          ))}
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-border bg-surface text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
+          >
+            <span>View All Projects</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const scopedProjects =
+    variant === "remaining"
+      ? allNonFeatured.filter((p) => !isSelectedProject(p))
+      : allNonFeatured;
+
+  const businessDemos = scopedProjects.filter(
+    (p) => p.projectGroup === "business-demo"
   );
-  const webApps = portfolioData.projects.filter(
-    (p) => !p.featured && p.projectGroup === "web-app"
+  const webApps = scopedProjects.filter(
+    (p) => p.projectGroup === "web-app"
   );
 
   return (

@@ -5,11 +5,10 @@ import { Services } from "@/components/Services";
 import { Skills } from "@/components/Skills";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { OtherProjects } from "@/components/OtherProjects";
-import { Achievements } from "@/components/Achievements";
 import { Process } from "@/components/Process";
 import { Resume } from "@/components/Resume";
-import { Contact } from "@/components/Contact";
 import { ClientTrust } from "@/components/ClientTrust";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -41,17 +40,14 @@ export default function Home() {
         <section id="featured-project" aria-label="Featured Project" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
           <FeaturedProject />
         </section>
-        <section id="other-projects" aria-label="Other Projects" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
-          <OtherProjects />
-        </section>
-        <section id="achievements" aria-label="Certifications & Achievements" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
-          <Achievements />
+        <section id="other-projects" aria-label="Selected Projects" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
+          <OtherProjects variant="selected" />
         </section>
         <section id="process" aria-label="Development Process" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
           <Process />
         </section>
         <section id="resume" aria-label="Resume, Experience and Education" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
-          <Resume />
+          <Resume compact />
         </section>
         <section id="client-trust" aria-label="Project process and payment terms" className="py-12 sm:py-16 border-b border-border scroll-mt-16">
           <ClientTrust />

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { portfolioData, siteUrl } from "@/data/portfolio";
 import { Analytics } from "@/components/Analytics";
@@ -198,13 +199,6 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} data-theme="dark" suppressHydrationWarning>
       <head>
         <script
-          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: themeInitScript,
-          }}
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
@@ -215,6 +209,9 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className="antialiased bg-background text-foreground selection:bg-accent selection:text-accent-foreground">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <CurtainReveal />
         {children}
         <Analytics />

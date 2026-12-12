@@ -104,11 +104,11 @@ export const SECTION_NUMBERS = {
   skills: "03",
   featuredProject: "04",
   projects: "05",
-  achievements: "06",
-  process: "07",
-  resume: "08",
-  clientTrust: "09",
-  contact: "10",
+  process: "06",
+  resume: "07",
+  clientTrust: "08",
+  contact: "09",
+  achievements: "01",
 } as const;
 
 export interface PortfolioData {

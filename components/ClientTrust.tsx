@@ -1,30 +1,30 @@
 import { SectionHeader } from "@/components/SectionHeader";
 import { SECTION_NUMBERS } from "@/data/portfolio";
 
-const PAYMENT_STEPS = [
+const PAYMENT_TERMS = [
   {
     number: "01",
-    title: "Discuss requirements",
+    title: "Requirement & Scope Confirmation",
     description:
-      "We first discuss your goals, required features, content and expected outcome so the project scope is clear.",
+      "Requirements, pages, and expected deliverables are confirmed before work begins.",
   },
   {
     number: "02",
-    title: "50% advance",
+    title: "Written Quotation & Payment Stages",
     description:
-      "Once the requirements and project scope are agreed, a 50% advance payment is due at project initialization.",
+      "A written quotation is provided and payment stages are agreed before development starts.",
   },
   {
     number: "03",
-    title: "Development",
+    title: "Out-of-Scope & Hosting Expenses",
     description:
-      "Work proceeds according to the agreed project requirements and scope.",
+      "Out-of-scope requests carry additional charges. Domain registration and hosting expenses are handled separately.",
   },
   {
     number: "04",
-    title: "Approval & final payment",
+    title: "Final Review, Handover & Support",
     description:
-      "You review and test the completed work first. After your approval, the remaining 50% is due before final handover and ownership transfer."
+      "Final review and handover follow the agreed terms, with post-handover bug-fix support.",
   },
 ];
 
@@ -33,66 +33,50 @@ export function ClientTrust() {
     <div className="w-full">
       <SectionHeader
         number={SECTION_NUMBERS.clientTrust}
-        title="Clear Process. Clear Payments."
-        subtitle="Know what to expect before your project begins"
+        title="Process & Payment Terms"
+        subtitle="Clear Scope · Written Quotation · Post-Handover Support"
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 border border-border bg-surface">
-        <div className="lg:col-span-4 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-8">
+        <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-6">
           <div className="space-y-3">
             <span className="font-mono text-[11px] uppercase tracking-widest text-accent font-semibold">
-              Payment structure
+              Post-Handover Support Policy
             </span>
-            <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground">
-              50<span className="text-accent">/</span>50
+            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-foreground uppercase">
+              7 Working Days Bug-Fix Support
             </h3>
             <p className="text-sm text-foreground/85 leading-relaxed">
-              Payments are split into a 50% advance and 50% after your approval. You can review and test the completed work before the final payment; final handover and ownership transfer take place after the balance is received.
+              Genuine developer-caused bugs reported within 7 working days after
+              handover are fixed free until resolved.
             </p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                At initialization
-              </span>
-              <strong className="font-mono text-lg text-accent">50%</strong>
-            </div>
-            <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                After approval, before handover
-              </span>
-              <strong className="font-mono text-lg text-accent">50%</strong>
-            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Sundays, government/public holidays and locally agreed special
+              occasions or event days are excluded from working-day
+              calculations.
+            </p>
           </div>
         </div>
 
-        <div className="lg:col-span-8 p-6 sm:p-8">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-6">
-            How a project moves forward
-          </h3>
-          <ol className="space-y-0">
-            {PAYMENT_STEPS.map((step, index) => (
-              <li
-                key={step.number}
-                className={`grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-4 ${
-                  index < PAYMENT_STEPS.length - 1 ? "border-b border-border" : ""
-                }`}
-              >
-                <span className="font-mono text-sm font-bold text-accent pt-0.5">
-                  {step.number}
-                </span>
-                <div className="space-y-1">
-                  <h4 className="text-sm font-bold uppercase tracking-wide text-foreground">
-                    {step.title}
-                  </h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
+          {PAYMENT_TERMS.map((item, idx) => (
+            <div
+              key={item.number}
+              className={`p-5 sm:p-6 space-y-2 ${
+                idx >= 2 ? "sm:border-t sm:border-border" : ""
+              }`}
+            >
+              <span className="font-mono text-xs text-accent font-bold tracking-widest block">
+                {item.number}
+              </span>
+              <h4 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
+                {item.title}
+              </h4>
+              <p className="text-xs text-foreground/80 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

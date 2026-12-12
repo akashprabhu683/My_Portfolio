@@ -4,23 +4,27 @@ import { SECTION_NUMBERS } from "@/data/portfolio";
 const processSteps = [
   {
     step: "01",
-    title: "Understand",
-    description: "Discuss the business, goals, and requirements.",
+    title: "Enquiry & Discovery",
+    description:
+      "Initial enquiry, requirement discovery, and scope definition based on your business goals.",
   },
   {
     step: "02",
-    title: "Plan",
-    description: "Define scope, pages, features, and timeline.",
+    title: "Quotation & Agreement",
+    description:
+      "Written quotation and written agreement confirming deliverables, scope, and payment stages.",
   },
   {
     step: "03",
-    title: "Build & Test",
-    description: "Implement the website and check responsiveness and functionality.",
+    title: "Design, Build & Test",
+    description:
+      "Interface design, development, and responsive/functional testing across devices.",
   },
   {
     step: "04",
-    title: "Deliver",
-    description: "Final review, handover, and deployment according to the agreed scope.",
+    title: "Review, Handover & Support",
+    description:
+      "Client review, final handover, deployment, and post-handover bug-fix support.",
   },
 ];
 
@@ -30,10 +34,10 @@ export function Process() {
       <SectionHeader
         number={SECTION_NUMBERS.process}
         title="Development Process"
-        subtitle="Clear Workflow · Scope Alignment · Reliable Delivery"
+        subtitle="Enquiry · Scope & Agreement · Build & Handover"
       />
 
-      {/* Compact 4-Step Process Strip */}
+      {/* Compact 4-Stage Workflow Strip covering all 11 steps */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-surface divide-y sm:divide-y-0 sm:divide-x divide-border">
         {processSteps.map((item) => (
           <div key={item.step} className="p-5 space-y-1.5">

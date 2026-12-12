@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { trackSocialClick, trackContactClick } from "@/lib/analytics";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
@@ -8,14 +9,12 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Skills", href: "#skills" },
-    { label: "Featured", href: "#featured-project" },
-    { label: "Projects", href: "#other-projects" },
-    { label: "Achievements", href: "#achievements" },
-    { label: "Resume", href: "#resume" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/#services" },
+    { label: "Projects", href: "/projects" },
+    { label: "About Me", href: "/about" },
+    { label: "Achievements", href: "/achievements" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   const scrollToTop = () => {
@@ -61,12 +60,12 @@ export function Footer() {
             <ul className="space-y-2 font-mono text-xs">
               {navLinks.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-foreground/75 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors inline-block"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

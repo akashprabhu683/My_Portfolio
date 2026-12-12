@@ -182,8 +182,10 @@ export function Contact() {
 
               <p className="text-sm text-foreground/85 leading-relaxed">
                 Small businesses, independent professionals, and founders are
-                welcome to reach out to discuss website projects, redesigns, or
-                web applications.
+                welcome to reach out. WhatsApp is my primary channel for routine
+                communication, Email is available for formal enquiries, and
+                Google Meet can be used when a discussion or demonstration
+                benefits from a call.
               </p>
 
               {contact.location && (

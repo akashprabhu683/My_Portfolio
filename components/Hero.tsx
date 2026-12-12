@@ -12,17 +12,28 @@ export function Hero() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (
-      sessionStorage.getItem("ap_curtain_seen") === "1" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const win = window as Window & { __apCurtainActive?: boolean };
+    const curtainEl = document.querySelector(".curtain-loader");
+    const isCurtainVisible = Boolean(
+      curtainEl && getComputedStyle(curtainEl).display !== "none"
+    );
+
+    if (prefersReduced || (!win.__apCurtainActive && !isCurtainVisible)) {
       const t = setTimeout(() => setHeroNameVisible(true), 0);
       return () => clearTimeout(t);
     }
 
+    const onStart = () => setHeroNameVisible(false);
     const onDone = () => setHeroNameVisible(true);
+    window.addEventListener("ap-curtain-start", onStart);
     window.addEventListener("ap-curtain-done", onDone);
-    return () => window.removeEventListener("ap-curtain-done", onDone);
+    const safetyTimer = setTimeout(() => setHeroNameVisible(true), 2800);
+    return () => {
+      clearTimeout(safetyTimer);
+      window.removeEventListener("ap-curtain-start", onStart);
+      window.removeEventListener("ap-curtain-done", onDone);
+    };
   }, []);
 
   return (
@@ -36,18 +47,18 @@ export function Hero() {
           {/* Top Block: Enlarged Single-Line Name + Smaller Tagline */}
           <div>
             <h1
-              className={`font-black uppercase tracking-tighter text-foreground leading-none whitespace-normal sm:whitespace-nowrap mb-3 select-none ${
+              className={`font-black uppercase tracking-tighter text-foreground leading-none whitespace-nowrap mb-3 select-none motion-reduce:opacity-100 ${
                 heroNameVisible ? "opacity-100" : "opacity-0"
               }`}
-              style={{ fontSize: "clamp(1.85rem, 4.35vw, 4.55rem)" }}
+              style={{ fontSize: "clamp(1.65rem, 5.1vw, 5.15rem)" }}
             >
-              <span id="hero-name-target" className="block whitespace-normal sm:whitespace-nowrap">
+              <span id="hero-name-target" className="inline-block whitespace-nowrap">
                 AKASH PRABHU P
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-muted-foreground font-normal tracking-tight max-w-md">
-              Building modern, responsive websites for small businesses and professionals.
+            <p className="text-xs sm:text-sm text-muted-foreground font-normal tracking-tight max-w-xl">
+              - Independent freelance web developer building useful websites and web applications that turn client requirements into working digital products.
             </p>
           </div>
 
@@ -93,15 +104,20 @@ export function Hero() {
           {/* Bottom Block: Role + Typewriter + CTAs + Profiles */}
           <div className="space-y-5 sm:space-y-6">
             <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold">
-                <span className="inline-flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
-                  <span>{portfolioData.professionalTitle}</span>
-                </span>
-                <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
-                <span className="text-muted-foreground font-mono text-[11px] sm:text-xs">
-                  Tiruvallur & Chennai · Available for Freelance
-                </span>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-accent uppercase tracking-widest font-semibold">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true" />
+                    <span>Freelance Web Developer</span>
+                  </span>
+                  <span className="text-border hidden sm:inline" aria-hidden="true">·</span>
+                  <span className="text-muted-foreground font-mono text-[11px] sm:text-xs">
+                    Tiruvallur &amp; Chennai · Available for Freelance
+                  </span>
+                </div>
+                <p className="pl-4 text-[11px] sm:text-xs text-muted-foreground uppercase tracking-wider font-medium">
+                  {portfolioData.professionalTitle}
+                </p>
               </div>
 
               <div className="w-full max-w-xl">
@@ -112,19 +128,19 @@ export function Hero() {
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <a
-                href="#contact"
+                href="#services"
                 className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-foreground text-background text-xs uppercase tracking-wider font-semibold hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
               >
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <span>Explore My Services</span>
+                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
               <a
-                href="#featured-project"
+                href="#contact"
                 className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 border border-border text-foreground text-xs uppercase tracking-wider font-semibold hover:border-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-all duration-200"
               >
-                <span>View My Work</span>
-                <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                <span>Discuss Your Project</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
 
               <a

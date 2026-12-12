@@ -45,8 +45,8 @@ export function Skills() {
         subtitle="Capabilities · Tooling · Practical Focus"
       />
 
-      {/* ── Editorial 4-Column Grid ──────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch">
+      {/* ── Editorial 2×2 Equal Grid ──────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-5 lg:gap-6 items-stretch">
         {skillGroups.map((group, groupIdx) => {
           const meta = categoryMeta[groupIdx] || {
             status: "Competency",
@@ -57,7 +57,7 @@ export function Skills() {
           return (
             <div
               key={group.title}
-              className="group relative flex flex-col justify-between border border-border bg-surface p-6 sm:p-7 transition-all duration-300 hover:border-accent/40"
+              className="group relative flex h-full flex-col justify-between border border-border bg-surface p-5 sm:p-6 transition-all duration-300 hover:border-accent/40"
             >
               {/* Subtle top accent line on hover */}
               <div
@@ -67,7 +67,7 @@ export function Skills() {
 
               {/* Top: Category Numbering & Title */}
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border/80">
+                <div className="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-border/80">
                   <span className="font-mono text-xs font-bold text-accent tracking-widest" aria-hidden="true">
                     0{groupIdx + 1}
                   </span>
@@ -78,27 +78,27 @@ export function Skills() {
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-foreground tracking-tight mb-2">
+                <h3 className="text-base font-bold text-foreground tracking-tight mb-1.5">
                   {group.title}
                 </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-6 font-normal min-h-[2.5rem]">
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4 font-normal">
                   {meta.description}
                 </p>
 
-                {/* Items List */}
-                <ul className="space-y-2.5" aria-label={`${group.title} items`}>
+                {/* Items Wrap */}
+                <ul className="flex flex-wrap gap-2" aria-label={`${group.title} items`}>
                   {group.items.map((skill) => (
                     <li
                       key={skill.name}
-                      className="flex items-center gap-3 p-2 -mx-2 rounded-none transition-colors duration-200 hover:bg-muted/40"
+                      className="inline-flex items-center gap-2 px-2.5 py-1.5 border border-border/80 bg-background/60 transition-colors duration-200 hover:border-accent/40 hover:bg-muted/40"
                     >
                       <div
-                        className="w-5 h-5 flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 transition-opacity"
+                        className="w-4 h-4 flex items-center justify-center shrink-0 opacity-85 group-hover:opacity-100 transition-opacity"
                         aria-hidden="true"
                       >
-                        <TechIcon name={skill.iconName} className="w-4 h-4" />
+                        <TechIcon name={skill.iconName} className="w-3.5 h-3.5" />
                       </div>
-                      <span className="text-xs sm:text-sm font-medium text-foreground/90 tracking-tight">
+                      <span className="text-xs sm:text-sm font-medium text-foreground/90 tracking-tight whitespace-normal">
                         {skill.name}
                       </span>
                     </li>
@@ -107,7 +107,7 @@ export function Skills() {
               </div>
 
               {/* Bottom: Item Count Context */}
-              <div className="mt-8 pt-4 border-t border-border/60 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+              <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
                 <span>{group.items.length} Technologies</span>
                 <span className="w-1.5 h-1.5 bg-accent/60 inline-block" aria-hidden="true" />
               </div>

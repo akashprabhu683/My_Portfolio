@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { portfolioData, SECTION_NUMBERS } from "@/data/portfolio";
 import { trackResumeDownload, trackCVView } from "@/lib/analytics";
 import {
@@ -14,7 +15,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export function Resume() {
+export function Resume({ compact = false }: { compact?: boolean }) {
   const { experience, education, resumeUrl, cvUrl } = portfolioData;
 
   return (
@@ -63,6 +64,14 @@ export function Resume() {
             <span>Curriculum Vitae</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
+
+          <Link
+            href="/about"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 font-mono text-xs uppercase tracking-wider font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <span>Full Background</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
@@ -163,7 +172,7 @@ export function Resume() {
           </div>
 
           <div className="space-y-6">
-            {education.map((edu, idx) => {
+            {(compact ? education.slice(0, 1) : education).map((edu, idx) => {
               const isEngineering = edu.degree.includes("Bachelor of Engineering");
 
               return (
@@ -210,15 +219,30 @@ export function Resume() {
               );
             })}
 
-            {/* Engineering Dossier Notice */}
-            <div className="p-5 border border-dashed border-border bg-muted/20 space-y-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-accent font-semibold block">
-                Academic Scope &amp; Regulation
-              </span>
-              <p className="text-xs text-foreground/80 leading-relaxed font-normal">
-                Studying under Anna University Regulation 2021 syllabus, combining core computer science principles (data structures, algorithms, databases, computer architecture) with self-directed modern web and full-stack development practice.
-              </p>
-            </div>
+            {/* Engineering Dossier Notice or Compact Link */}
+            {compact ? (
+              <div className="p-5 border border-border bg-surface flex items-center justify-between gap-3">
+                <span className="font-mono text-xs text-muted-foreground">
+                  Full academic history &amp; coursework
+                </span>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-accent font-semibold hover:underline shrink-0"
+                >
+                  <span>About Me</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : (
+              <div className="p-5 border border-dashed border-border bg-muted/20 space-y-2">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent font-semibold block">
+                  Academic Scope &amp; Regulation
+                </span>
+                <p className="text-xs text-foreground/80 leading-relaxed font-normal">
+                  Studying under Anna University Regulation 2021 syllabus, combining core computer science principles (data structures, algorithms, databases, computer architecture) with self-directed modern web and full-stack development practice.
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
