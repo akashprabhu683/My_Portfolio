@@ -90,7 +90,7 @@ export function FeaturedProject() {
       <SectionHeader
         number={SECTION_NUMBERS.featuredProject}
         title="Featured Project"
-        subtitle="Case Study · Full Stack Collaborative System"
+        subtitle="Case Study · Independent Full Stack Build"
       />
 
       {/* ── Main Project Container ─────────────────────────────────── */}
@@ -331,13 +331,13 @@ export function FeaturedProject() {
           <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 space-y-4">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <Database className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-              <span>Collaborative Scope</span>
+              <span>Development Ownership</span>
             </div>
             <p className="text-sm sm:text-base text-foreground/85 leading-relaxed font-normal">
-              EMS was built collaboratively by a multi-developer team spanning web storefronts, administrative tooling, and Android WebView wrappers.
+              I independently developed EMS for Thangam Stores, taking responsibility for the customer storefront, administrative order-management panel, Android WebView integration, backend cloud functions, database design, and deployment.
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">
-              Rather than claiming solo ownership, this case study documents my practical contribution to the team: backend cloud functions, database schema modeling, and production deployment.
+              The project was delivered as an end-to-end individual development effort. The storefront, admin panel, and supporting services form one integrated click-and-collect system.
             </p>
           </div>
 
