@@ -521,7 +521,7 @@ export const portfolioData: PortfolioData = {
   contact: {
     email: "akashprabhu0302@gmail.com",
     phone: "+91 95662 31852",
-    location: "Serving Tiruvallur, Chennai & nearby areas, Tamil Nadu, India",
+    location: "Tiruvallur, Chennai & nearby areas, Tamil Nadu, India",
     github: "https://github.com/akashprabhu683",
     linkedin: "https://www.linkedin.com/in/akash-daniel-prabhu",
   },
