@@ -37,7 +37,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
   const [selectedCert, setSelectedCert] = useState<Achievement | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [rotation, setRotation] = useState<number>(0);
-  const [activeTab, setActiveTab] = useState<"interactive" | "enhanced">("enhanced");
+  const [activeTab, setActiveTab] = useState<"interactive" | "enhanced" | "scorecard">("enhanced");
   const mounted = useSyncExternalStore(subscribeMounted, getMountedSnapshot, getMountedServerSnapshot);
 
   const openCertificate = (item: Achievement) => {
@@ -152,7 +152,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                     ) : (
                       <span className="flex items-center gap-1.5 px-2.5 py-0.5 bg-accent/10 border border-accent/30 text-accent font-mono text-[10px] font-semibold tracking-wider uppercase">
                         <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-                        {item.externalUrl ? "Issuer Verified" : "Certificate Document Available"}
+                        {item.externalUrl ? "Credly Badge" : "Certificate Document"}
                       </span>
                     )}
 
@@ -194,6 +194,12 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                   <p className="text-sm font-semibold text-foreground/90 leading-snug">
                     {item.detail}
                   </p>
+
+                  {item.description && (
+                    <p className="text-xs text-foreground/75 leading-relaxed pt-0.5">
+                      {item.description}
+                    </p>
+                  )}
 
                   <p className="text-xs font-mono text-muted-foreground pt-1 flex items-center gap-1.5">
                     <span className={isFeatured ? "text-amber-500" : "text-accent"}>●</span> {item.issuer}
@@ -353,8 +359,8 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                     {selectedCert.pdfUrl
                       ? "PDF"
                       : selectedCert.externalUrl
-                      ? "Issuer Verified"
-                      : "Certificate Document Available"}
+                      ? "Credly Badge"
+                      : "Certificate Document"}
                   </div>
 
                   <div className="min-w-0">
@@ -381,9 +387,9 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
 
                 {/* Reader Controls Toolbar */}
                 <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
-                  {/* View Switcher (Only if PDF exists) */}
-                  {selectedCert.pdfUrl && (
-                    <div className="hidden sm:flex items-center border border-border bg-background p-0.5 text-xs font-mono">
+                  {/* View Switcher (Certificate / Scorecard / Direct PDF) */}
+                  {(selectedCert.pdfUrl || selectedCert.scorecard) && (
+                    <div className="flex items-center border border-border bg-background p-0.5 text-xs font-mono">
                       <button
                         type="button"
                         onClick={() => setActiveTab("enhanced")}
@@ -393,19 +399,34 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        Enhanced View
+                        Certificate
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("interactive")}
-                        className={`cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
-                          activeTab === "interactive"
-                            ? "bg-foreground text-background font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Direct PDF
-                      </button>
+                      {selectedCert.scorecard && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("scorecard")}
+                          className={`cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
+                            activeTab === "scorecard"
+                              ? "bg-foreground text-background font-semibold"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          Scorecard
+                        </button>
+                      )}
+                      {selectedCert.pdfUrl && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("interactive")}
+                          className={`hidden sm:inline-block cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
+                            activeTab === "interactive"
+                              ? "bg-foreground text-background font-semibold"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          Direct PDF
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -510,11 +531,91 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
 
               {/* Modal Body: Document Display Area */}
               <div className="relative flex-1 w-full bg-muted/30 p-3 sm:p-6 flex items-center justify-center overflow-auto">
-                {selectedCert.certificateImage ? (
+                {activeTab === "scorecard" && selectedCert.scorecard ? (
+                  <div className="max-w-3xl w-full border border-border bg-surface p-5 sm:p-7 space-y-5 shadow-xl my-auto">
+                    <div className="space-y-1 border-b border-border pb-4">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-accent font-semibold block">
+                        Assessment Scorecard · {selectedCert.metadata?.initiative || "Digital Skilling Assessment"}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                        {selectedCert.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground">
+                        {selectedCert.issuer}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+                      {selectedCert.metadata?.candidate && (
+                        <div className="p-3 border border-border bg-background">
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Candidate</span>
+                          <span className="font-semibold text-foreground">{selectedCert.metadata.candidate}</span>
+                        </div>
+                      )}
+                      {selectedCert.metadata?.category && (
+                        <div className="p-3 border border-border bg-background">
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Category</span>
+                          <span className="font-semibold text-amber-500">{selectedCert.metadata.category}</span>
+                        </div>
+                      )}
+                      {selectedCert.metadata?.score && (
+                        <div className="p-3 border border-border bg-background">
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Overall Score</span>
+                          <span className="font-semibold text-accent">{selectedCert.metadata.score}</span>
+                        </div>
+                      )}
+                      {selectedCert.certificateId && (
+                        <div className="p-3 border border-border bg-background">
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground block">Credential ID</span>
+                          <span className="font-semibold text-foreground">{selectedCert.certificateId}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="overflow-x-auto border border-border">
+                      <table className="w-full text-left font-mono text-xs border-collapse">
+                        <thead>
+                          <tr className="border-b border-border bg-background text-muted-foreground uppercase text-[11px]">
+                            <th className="py-2.5 px-3">Module</th>
+                            <th className="py-2.5 px-3 text-right">NSQF Level</th>
+                            <th className="py-2.5 px-3 text-right">Maximum</th>
+                            <th className="py-2.5 px-3 text-right">Obtained</th>
+                            <th className="py-2.5 px-3 text-right">Percentage</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {selectedCert.scorecard.map((row) => (
+                            <tr key={row.module} className="border-b border-border/70">
+                              <td className="py-2.5 px-3 font-semibold text-foreground">{row.module}</td>
+                              <td className="py-2.5 px-3 text-right text-muted-foreground">{row.nsqfLevel}</td>
+                              <td className="py-2.5 px-3 text-right text-muted-foreground">{row.maximum}</td>
+                              <td className="py-2.5 px-3 text-right text-foreground">{row.obtained}</td>
+                              <td className="py-2.5 px-3 text-right text-accent font-semibold">{row.percentage}</td>
+                            </tr>
+                          ))}
+                          <tr className="bg-background font-bold">
+                            <td className="py-2.5 px-3 text-foreground">Total</td>
+                            <td className="py-2.5 px-3 text-right text-muted-foreground">—</td>
+                            <td className="py-2.5 px-3 text-right text-foreground">100</td>
+                            <td className="py-2.5 px-3 text-right text-foreground">98</td>
+                            <td className="py-2.5 px-3 text-right text-accent">98.00%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted-foreground pt-1">
+                      <span>Issue Date: {selectedCert.year} · {selectedCert.metadata?.assessment}</span>
+                      {selectedCert.metadata?.signatories && (
+                        <span>Signatory: {selectedCert.metadata.signatories.join(", ")}</span>
+                      )}
+                    </div>
+                  </div>
+                ) : selectedCert.certificateImage ? (
                   activeTab === "enhanced" ? (
-                    <div className="relative w-full h-full flex items-center justify-center overflow-auto p-2 sm:p-4">
+                    <div className="relative w-full h-full flex flex-col items-center justify-center overflow-auto p-2 sm:p-4 gap-4">
                       <div
-                        className="relative max-w-3xl w-full aspect-[4/3] bg-neutral-900 rounded-none shadow-2xl p-1.5 border border-border transition-transform duration-300 ease-out"
+                        className="relative max-w-3xl w-full aspect-[4/3] bg-neutral-900 rounded-none shadow-2xl p-1.5 border border-border transition-transform duration-300 ease-out shrink-0"
                         style={{
                           transform: `scale(${zoomLevel}) rotate(${rotation}deg)`,
                           transformOrigin: "center center",
@@ -529,6 +630,33 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                           />
                         </div>
                       </div>
+
+                      {selectedCert.metadata && (
+                        <div className="max-w-3xl w-full border border-border bg-surface p-4 text-xs space-y-1.5 shrink-0">
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-foreground/85">
+                            {selectedCert.metadata.achievement && (
+                              <span><strong>Achievement:</strong> {selectedCert.metadata.achievement}</span>
+                            )}
+                            {selectedCert.metadata.team && (
+                              <span><strong>Team:</strong> {selectedCert.metadata.team}</span>
+                            )}
+                            {selectedCert.metadata.recipient && (
+                              <span><strong>Recipient:</strong> {selectedCert.metadata.recipient}</span>
+                            )}
+                            {selectedCert.metadata.candidate && (
+                              <span><strong>Candidate:</strong> {selectedCert.metadata.candidate}</span>
+                            )}
+                            {selectedCert.metadata.score && (
+                              <span><strong>Score:</strong> {selectedCert.metadata.score}</span>
+                            )}
+                          </div>
+                          {selectedCert.metadata.signatories && (
+                            <p className="text-muted-foreground font-mono text-[11px]">
+                              Signatories: {selectedCert.metadata.signatories.join(" · ")}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="w-full h-full min-h-[400px] bg-neutral-900 border border-border flex flex-col">
@@ -601,7 +729,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5 text-accent">
                     <ShieldCheck className="w-4 h-4 text-accent" aria-hidden="true" />
-                    <span>Authenticated Credential</span>
+                    <span>{selectedCert.externalUrl ? "Credly Record" : "Certificate Record"}</span>
                   </span>
                   <span className="text-border">|</span>
                   <span>

@@ -32,14 +32,14 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
           <div className="flex items-center gap-2 min-w-0">
             <Layers className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground font-semibold truncate">
-              {project.category}
+              {project.classification || project.category}
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             {project.isDemo ? (
               <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-accent/10 text-accent border border-accent/25 font-semibold">
-                Concept / Demo
+                {project.classification === "Self-Initiated Concept" ? "Concept" : "Template / Demo"}
               </span>
             ) : isDev ? (
               <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-amber-500 font-medium">
@@ -53,7 +53,7 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
               </span>
             ) : (
               <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                Collaborative
+                Development Record
               </span>
             )}
           </div>
@@ -308,7 +308,7 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
               Business Websites &amp; Digital Experiences
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Concept and demo websites built to demonstrate responsive layouts, clear service presentation, and enquiry flows for small businesses.
+              Collaborative client landing pages, website templates, and self-initiated concept builds.
             </p>
           </div>
 
@@ -326,7 +326,7 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
               Web Applications &amp; Software Products
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Full-stack systems, collaborative software products, and academic platforms.
+              Institutional ERP systems, internship task builds, and practical skills assessment applications.
             </p>
           </div>
 

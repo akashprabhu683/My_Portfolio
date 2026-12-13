@@ -9,6 +9,7 @@ export interface ProjectCaseStudy {
 export interface Project {
   title: string;
   category: string;
+  classification?: string;
   projectGroup?: "business-demo" | "web-app";
   isDemo?: boolean;
   technologies?: string[];
@@ -27,9 +28,30 @@ export interface Project {
   image?: string;
 }
 
+export interface AchievementModuleScore {
+  module: string;
+  nsqfLevel: string;
+  maximum: number;
+  obtained: number;
+  percentage: string;
+}
+
+export interface AchievementMetadata {
+  recipient?: string;
+  candidate?: string;
+  team?: string;
+  achievement?: string;
+  initiative?: string;
+  category?: string;
+  score?: string;
+  assessment?: string;
+  signatories?: string[];
+}
+
 export interface Achievement {
   title: string;
   detail: string;
+  description?: string;
   issuer: string;
   year: string;
   fileSize?: string;
@@ -39,6 +61,8 @@ export interface Achievement {
   certificateId?: string;
   featured?: boolean;
   category?: string;
+  metadata?: AchievementMetadata;
+  scorecard?: AchievementModuleScore[];
 }
 
 export interface ContactInfo {
@@ -255,16 +279,22 @@ export const portfolioData: PortfolioData = {
       featured: true,
       image: "/projects/ems.png",
     },
-    // ─── BUSINESS WEBSITES & DIGITAL EXPERIENCES (CONCEPT / DEMO) ────────────────
+    // ─── BUSINESS WEBSITES & DIGITAL EXPERIENCES ────────────────────────────────
     {
       title: "Gurukula Tuition",
-      category: "Education · Concept / Demo",
+      category: "Collaborative Client Project · Education",
+      classification: "Collaborative Client Project",
       projectGroup: "business-demo",
-      isDemo: true,
-      role: "Frontend Development",
+      isDemo: false,
+      role: "Frontend Implementation, Testing & Deployment",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       description:
-        "Concept website for a local tutoring institute featuring structured course information, responsive layouts, and clear parent/student enquiry paths.",
+        "Developed a responsive tuition institute landing page, independently handling frontend implementation, testing, and deployment as part of a development partnership for a friend's client.",
+      contribution: [
+        "Complete frontend implementation",
+        "Testing",
+        "Deployment",
+      ],
       liveUrl: "https://gurukula-tuition.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/gurukula-tuition",
       featured: false,
@@ -272,13 +302,19 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Fitness Freaks",
-      category: "Fitness · Concept / Demo",
+      category: "Collaborative Client Project · Fitness",
+      classification: "Collaborative Client Project",
       projectGroup: "business-demo",
-      isDemo: true,
-      role: "Frontend Development",
+      isDemo: false,
+      role: "Frontend Implementation, Testing & Deployment",
       technologies: ["Next.js", "React", "Tailwind CSS"],
       description:
-        "Concept gym and fitness landing page interface with responsive layouts, workout plan showcases, and clean visual styling.",
+        "Developed a fitness-focused landing page, independently managing frontend development, testing, and deployment as part of a development partnership for a friend's client.",
+      contribution: [
+        "Complete frontend implementation",
+        "Testing",
+        "Deployment",
+      ],
       liveUrl: "https://fitness-freaks-swart.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/gym",
       featured: false,
@@ -286,13 +322,14 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "TimberCraft",
-      category: "Carpentry & Craft · Concept / Demo",
+      category: "Self-Initiated Concept · Carpentry & Craft",
+      classification: "Self-Initiated Concept",
       projectGroup: "business-demo",
       isDemo: true,
-      role: "Frontend Development",
+      role: "Independent Concept & Frontend Development",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       description:
-        "Concept landing page for a carpentry and woodworking business, focused on service presentation, visual hierarchy, and mobile responsiveness.",
+        "An independently created carpentry business website concept, inspired by a conversation with a friend about his father's woodworking business. It was never commissioned, delivered, or approved by the business.",
       liveUrl: "https://dynamic-carpentery-landing-page-2.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/Carpentery-Landing-Page-2",
       featured: false,
@@ -300,13 +337,14 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Luna Stars Preschool",
-      category: "Early Education · Concept / Demo",
+      category: "Template / Demo · Early Education",
+      classification: "Template / Demo",
       projectGroup: "business-demo",
       isDemo: true,
-      role: "Frontend Development",
+      role: "Frontend Template Development",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       description:
-        "Concept website for a preschool presenting programs, admissions overview, and responsive dark-themed UI.",
+        "A preschool website template built at the request of my friend Lithi, focused on responsive dark-themed UI and program presentation. Not a commissioned client website or implemented for an actual preschool.",
       liveUrl: "https://preschool-dark-v1.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/preschool-dark-v1",
       featured: false,
@@ -315,26 +353,30 @@ export const portfolioData: PortfolioData = {
     // ─── WEB APPLICATIONS & SOFTWARE PRODUCTS ────────────────────────────────────
     {
       title: "Jaya Group ERP — Attendance Management System",
-      category: "College ERP · Institutional Initiative",
+      category: "Institutional ERP Project",
+      classification: "Institutional ERP Project",
       projectGroup: "web-app",
-      role: "Team Contributor — Core Architecture & Business Logic",
+      role: "Team Contributor — Core Entities, RBAC & Academic Workflows",
       technologies: ["Next.js", "TypeScript", "Database", "RBAC"],
       description:
-        "Institutional college ERP initiative originating through the college incubation program, where the Dean organized the development team to build an attendance and academic administration system.",
+        "A centralized ERP system designed for the entire Jaya Group of Institutions across all branches, supporting period-wise attendance, faculty substitutions, and academic administration.",
       caseStudy: {
         overview:
-          "An institutional ERP initiative for Jaya Engineering College, developed by a student team organized under the Dean through the college incubation program.",
+          "A centralized ERP system developed for the entire Jaya Group of Institutions across all branches.",
         purpose:
-          "Support structured period-wise attendance management, faculty substitutions, and academic administration workflows.",
+          "Support structured period-wise attendance, faculty substitutions, holiday and working-day management, student transfer certificates, and class changes.",
         roleAndContributions: [
-          "Core entities and database relationships",
-          "Role-based access control (RBAC), access roles, and permissions",
-          "Period-wise attendance and faculty substitution workflows",
-          "Holiday and working-day management, Student Transfer Certificate (TC) workflows, and class changes",
+          "Core entities and relationships",
+          "Role-based access control (RBAC), access roles, and controls",
+          "Period-wise attendance",
+          "Substitutions",
+          "Holiday and working-day management",
+          "Student transfer certificates",
+          "Class changes and CC",
         ],
         technicalStack: "Next.js, TypeScript, database modelling, and RBAC.",
         statusOutcome:
-          "Developed as a team-built institutional ERP initiative. This portfolio entry describes the project work and does not claim institutional deployment or adoption.",
+          "Development completed; institutional implementation planned for the next semester.",
       },
       liveUrl: "https://jayaerp.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
@@ -343,15 +385,16 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Medislot — Smart Clinic Appointment & Management Platform",
-      category: "Healthcare · Academic Project",
+      category: "Internship Task Project · Healthcare",
+      classification: "Internship Task Project",
       projectGroup: "web-app",
-      role: "Full Stack Development",
+      role: "Full Stack Development (Internship Task)",
       technologies: ["React", "Vite", "Express", "Node.js", "Supabase"],
       description:
-        "Smart clinic appointment and management platform supporting patient, doctor, and admin workflows with role-based access and in-person appointment scheduling.",
+        "Smart Clinic Appointment and Management Platform developed as an internship task, with a completed functional demo supporting patient, doctor, and admin workflows.",
       caseStudy: {
         overview:
-          "A smart clinic appointment and management platform built as an academic project with dedicated patient, doctor, and admin workflows.",
+          "A smart clinic appointment and management platform developed as an internship task with dedicated patient, doctor, and admin workflows.",
         purpose:
           "Streamline clinic and service management alongside in-person appointment booking without online payment processing.",
         roleAndContributions: [
@@ -360,7 +403,7 @@ export const portfolioData: PortfolioData = {
           "Integrated Express/Node.js backend APIs with Supabase",
         ],
         technicalStack: "React, Vite, Express, Node.js, and Supabase.",
-        statusOutcome: "Academic project / functional demo.",
+        statusOutcome: "Completed functional demo (internship task project).",
       },
       liveUrl: "https://medislot-lake.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/medislot",
@@ -369,17 +412,18 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "LinguaNest — Language Learning Platform",
-      category: "EdTech · Full Stack Application",
+      category: "Internship Task Project · EdTech",
+      classification: "Internship Task Project",
       projectGroup: "web-app",
       status: "In Progress",
-      statusPreview: "In active development",
-      role: "Full Stack Development",
+      statusPreview: "In development until final completion and verification",
+      role: "Full Stack Development (Internship Task)",
       technologies: ["React", "Vite", "TypeScript", "Tailwind CSS", "Express", "Supabase"],
       description:
-        "Full-stack language-learning web application supporting 9 languages and 6 learning categories with interactive exercises, progress analytics, gamification, and admin lesson publishing.",
+        "A language-learning platform developed as an internship task, supporting 9 languages and 6 learning categories with interactive exercises, progress analytics, gamification, and admin lesson publishing.",
       caseStudy: {
         overview:
-          "A full-stack language-learning web application supporting 9 languages across 6 learning categories.",
+          "A full-stack language-learning web application developed as an internship task, supporting 9 languages across 6 learning categories.",
         purpose:
           "Provide structured learning pathways, interactive practice, and administrative lesson publishing in one platform.",
         roleAndContributions: [
@@ -388,32 +432,32 @@ export const portfolioData: PortfolioData = {
           "Added administrative lesson publishing functionality",
         ],
         technicalStack: "React, Vite, TypeScript, Tailwind CSS, Express, Node.js, and Supabase.",
-        statusOutcome: "In progress.",
+        statusOutcome: "In development until final completion and verification.",
       },
       githubUrl: "https://github.com/akashprabhu683/linguanest",
       featured: false,
     },
     {
       title: "Stellar72 (formerly known as TalkEase Zyra)",
-      category: "UI Development · Interactive Web Application",
+      category: "Skills Assessment Project · UI Development",
+      classification: "Skills Assessment Project",
       projectGroup: "web-app",
-      role: "Frontend Contributor · Approximately 35% of frontend work",
+      role: "Frontend Contributor · Approx. 35% Frontend (Jan–May 2026)",
       technologies: ["React", "TypeScript", "Tailwind CSS"],
       description:
-        "A conversational-style web interface for Stellar72 (formerly TalkEase Zyra), a project founded and owned by my friend. I contributed approximately 35% of the frontend work as a team member. The interface uses predefined questions and mapped responses; it is not a live AI-powered assistant.",
+        "Contributed to the Stellar72 platform as part of a practical assessment of frontend development and AI-assisted implementation abilities, evaluated by a friend during January–May 2026 (approximately 35% frontend contribution). The interface uses predefined questions and mapped responses; it is not an AI-powered assistant.",
       caseStudy: {
         overview:
-          "A team-developed web interface for presenting business information through predefined questions and mapped responses. Stellar72 (formerly TalkEase Zyra) was founded and is owned by my friend; my role was as a frontend contributor, not founder or owner.",
+          "Developed in the context of a practical assessment evaluated by a friend (January–May 2026) to evaluate frontend development and AI-assisted UI implementation abilities. Not employment, an internship, a paid client project, or a founder role.",
         purpose:
-          "Demonstrate frontend development and UI implementation skills through an interactive, chatbot-style experience.",
+          "Demonstrate frontend development and AI-assisted UI implementation skills through a conversational-style interface with predefined questions and mapped responses.",
         roleAndContributions: [
-          "Contributed to the frontend implementation and responsive interface as part of the development team (approximately 35% of the frontend work).",
-          "Contributed to the predefined question-and-answer interaction flow.",
-          "Worked on the interface that presents predefined questions and their mapped responses; it does not generate AI responses.",
-          "Used AI-assisted development tools to accelerate UI implementation.",
+          "Contributed approximately 35% of frontend development during January–May 2026.",
+          "Implemented responsive UI components and predefined question-and-answer interaction flows.",
+          "Used AI-assisted development tools alongside manual review and UI implementation.",
         ],
         technicalStack: "React, TypeScript, and Tailwind CSS.",
-        statusOutcome: "Interactive UI demonstration.",
+        statusOutcome: "Practical skills assessment / interactive UI demonstration.",
       },
       liveUrl: "https://talkease20.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/TalkeaseRepo",
@@ -423,15 +467,56 @@ export const portfolioData: PortfolioData = {
   ],
   achievements: [
     {
-      title: "DEFY'26",
-      detail: "First Place — DeFi Track",
-      issuer: "VIT Chennai",
+      title: "First Place — DeFi Track, DeFy '26",
+      detail: "First Place in the DeFi Track · Team NEURVINCH17",
+      description:
+        "Secured First Place in the DeFi Track at DeFy '26 as part of Team NEURVINCH17, showcasing innovative solutions in decentralized finance.",
+      issuer: "VIT Chennai, in association with BIC and the Office of Student Welfare",
       year: "2026",
       fileSize: "592 KB",
       category: "Hackathon Award",
       featured: true,
       pdfUrl: "/certificates/defy-26.pdf",
       certificateImage: "/certificates/defy-26.jpg",
+      metadata: {
+        recipient: "Akash Prabhu",
+        team: "NEURVINCH17",
+        achievement: "First Place in the DeFi Track",
+        signatories: [
+          "Dr. Sakthivel V — Faculty Coordinator, DeFy 26",
+          "Dr. Nisha R — Faculty Coordinator, DeFy 26",
+        ],
+      },
+    },
+    {
+      title: "Gold Certificate — Assessment on SB-ServiceNow",
+      detail: "Gold Category — 98/100 (98.00%) · NSQF Level 5",
+      description:
+        "Earned Gold certification in the SB-ServiceNow assessment with a score of 98/100, demonstrating competency across five NSQF Level 5 assessment modules.",
+      issuer:
+        "FutureSkills Prime · IT-ITeS Sector Skills Council Nasscom · Ministry of Electronics & Information Technology, Government of India",
+      year: "October 8, 2026",
+      fileSize: "559 KB",
+      certificateId: "FSP/2026/10/10474473",
+      category: "Digital Skilling Certification",
+      featured: false,
+      pdfUrl: "/certificates/servicenow-gold.pdf",
+      certificateImage: "/certificates/servicenow-gold.jpg",
+      metadata: {
+        candidate: "Akash Prabhu P",
+        initiative: "A MeitY–Nasscom Digital Skilling Initiative",
+        category: "Gold",
+        score: "98/100 (98.00%)",
+        assessment: "NSQF Level 5 competency standards",
+        signatories: ["Dr. Abhilasha Gaur — CEO, IT-ITeS SSC Nasscom"],
+      },
+      scorecard: [
+        { module: "M001", nsqfLevel: "5", maximum: 20, obtained: 20, percentage: "100.00%" },
+        { module: "M002", nsqfLevel: "5", maximum: 22, obtained: 20, percentage: "90.91%" },
+        { module: "M003", nsqfLevel: "5", maximum: 20, obtained: 20, percentage: "100.00%" },
+        { module: "M004", nsqfLevel: "5", maximum: 18, obtained: 18, percentage: "100.00%" },
+        { module: "M005", nsqfLevel: "5", maximum: 20, obtained: 20, percentage: "100.00%" },
+      ],
     },
     {
       title: "VYNORAE 2026",
@@ -454,18 +539,6 @@ export const portfolioData: PortfolioData = {
       featured: false,
       pdfUrl: "/certificates/innovatia-4.pdf",
       certificateImage: "/certificates/innovatia-4.jpg",
-    },
-    {
-      title: "ServiceNow",
-      detail: "Gold Category — 98%",
-      issuer: "NASSCOM IT-ITeS Sector Skills Council",
-      year: "2026",
-      fileSize: "559 KB",
-      certificateId: "FSP/2026/10/10474473",
-      category: "Professional Certification",
-      featured: false,
-      pdfUrl: "/certificates/servicenow-gold.pdf",
-      certificateImage: "/certificates/servicenow-gold.jpg",
     },
     {
       title: "Google Cloud",
