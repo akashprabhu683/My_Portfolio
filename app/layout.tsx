@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
+    default: `${portfolioData.name} | Freelance Web Developer - Tiruvallur & Chennai`,
     template: `%s | ${portfolioData.name}`,
   },
   description:
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
+    title: `${portfolioData.name} | Freelance Web Developer - Tiruvallur & Chennai`,
     description:
       "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Responsive landing pages, business websites, personal portfolios, redesigns, and selected web applications using React, Next.js, and TypeScript.",
     url: "/",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: `${portfolioData.name} — Independent Freelance Web Developer`,
@@ -90,10 +90,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolioData.name} | Freelance Web Developer — Tiruvallur & Chennai`,
+    title: `${portfolioData.name} | Freelance Web Developer - Tiruvallur & Chennai`,
     description:
       "Independent freelance web developer serving Tiruvallur, Chennai, and nearby areas. Building responsive landing pages, business websites, personal portfolios, redesigns, and selected web applications.",
-    images: ["/og/og-image.png"],
+    images: ["/opengraph-image"],
     creator: "@AkashPrabhu66",
     site: "@AkashPrabhu66",
   },
