@@ -448,7 +448,6 @@ export const portfolioData: PortfolioData = {
       },
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
       featured: false,
-      image: "/projects/jaya-group-erp.png",
     },
     {
       title: "Medislot — Smart Clinic Appointment & Management Platform",
