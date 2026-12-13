@@ -16,9 +16,22 @@ import {
 export const metadata: Metadata = {
   title: "About Me",
   description:
-    "Akash Prabhu P — Computer Science and Engineering student and frontend-focused full-stack web developer. Academic background, development journey, technical background, and practical experience.",
+    "Learn about Akash Prabhu P, an independent freelance web developer serving Tiruvallur and Chennai, and a B.E. Computer Science and Engineering student at Jaya Engineering College. Explore his development journey, technical background, and project experience.",
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    type: "website",
+    url: "/about",
+    title: "About Akash Prabhu P | Freelance Web Developer & CSE Student",
+    description: "Learn about Akash Prabhu P, an independent freelance web developer serving Tiruvallur and Chennai, and a B.E. Computer Science and Engineering student at Jaya Engineering College. Explore his development journey, technical background, and project experience.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Akash Prabhu P — Freelance Web Developer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Akash Prabhu P | Freelance Web Developer & CSE Student",
+    description: "Learn about Akash Prabhu P, an independent freelance web developer serving Tiruvallur and Chennai, and a B.E. Computer Science and Engineering student at Jaya Engineering College. Explore his development journey, technical background, and project experience.",
+    images: ["/opengraph-image"],
   },
 };
 
