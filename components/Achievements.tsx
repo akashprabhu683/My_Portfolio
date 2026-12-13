@@ -361,9 +361,9 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header & Toolbar */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-muted/30 shrink-0">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-muted/30 shrink-0">
                 {/* Document Identity */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div className="px-2 py-1 bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-400 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
                     <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" aria-hidden="true" />
                     {selectedCert.pdfUrl
@@ -374,17 +374,17 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                   </div>
 
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
                       <h4 className="text-sm sm:text-base font-bold text-foreground truncate">
                         {selectedCert.title}
                       </h4>
                       {selectedCert.fileSize && (
-                        <span className="hidden md:inline-block text-xs font-mono text-muted-foreground border border-border px-1.5 py-0.5 bg-background">
+                        <span className="hidden md:inline-block shrink-0 text-xs font-mono text-muted-foreground border border-border px-1.5 py-0.5 bg-background">
                           {selectedCert.fileSize}
                         </span>
                       )}
                       {selectedCert.certificateId && (
-                        <span className="hidden md:inline-block text-xs font-mono text-accent border border-accent/40 px-1.5 py-0.5 bg-accent/10">
+                        <span className="hidden md:inline-block shrink-0 text-xs font-mono text-accent border border-accent/40 px-1.5 py-0.5 bg-accent/10">
                           ID: {selectedCert.certificateId}
                         </span>
                       )}
@@ -396,7 +396,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                 </div>
 
                 {/* Reader Controls Toolbar */}
-                <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                <div className="flex items-center flex-wrap gap-1.5 sm:gap-2 shrink-0">
                   {/* View Switcher (Certificate / Scorecard / Direct PDF) */}
                   {(selectedCert.pdfUrl || selectedCert.scorecard) && (
                     <div className="flex items-center border border-border bg-background p-0.5 text-xs font-mono">
