@@ -63,15 +63,15 @@ const technicalCategories = [
   },
   {
     title: "Backend & Integration",
-    items: ["Node.js", "Express", "REST APIs"],
+    items: ["Node.js", "Express", "Fastify", "REST APIs"],
   },
   {
     title: "Databases & Services",
-    items: ["Supabase", "Firebase"],
+    items: ["PostgreSQL", "Prisma", "Supabase", "Firebase"],
   },
   {
-    title: "Development Workflow",
-    items: ["Git", "GitHub", "Vercel", "Netlify", "Render", "AI-assisted development tools"],
+    title: "Development Workflow & Foundations",
+    items: ["Git", "GitHub", "Vite", "Expo", "Vercel", "Render", "C", "C++", "Python", "AI-assisted development tools"],
   },
 ];
 

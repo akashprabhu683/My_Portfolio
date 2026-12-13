@@ -213,9 +213,11 @@ export const portfolioData: PortfolioData = {
       items: [
         { name: "Node.js", iconName: "nodejs" },
         { name: "Express", iconName: "api" },
+        { name: "Fastify", iconName: "api" },
         { name: "Firebase", iconName: "database" },
         { name: "Cloud Firestore", iconName: "database" },
         { name: "PostgreSQL", iconName: "postgresql" },
+        { name: "Prisma", iconName: "database" },
         { name: "Supabase", iconName: "database" },
         { name: "REST API integration", iconName: "api" },
       ],
