@@ -182,13 +182,23 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                     <span className="font-mono text-xs text-muted-foreground font-semibold tabular-nums">
                       0{idx + 1}.
                     </span>
-                    <h3
-                      className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-200 ${
-                        isFeatured ? "text-foreground group-hover:text-amber-500" : "text-foreground group-hover:text-accent"
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
+                    {hideHeader ? (
+                      <h2
+                        className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-200 ${
+                          isFeatured ? "text-foreground group-hover:text-amber-500" : "text-foreground group-hover:text-accent"
+                        }`}
+                      >
+                        {item.title}
+                      </h2>
+                    ) : (
+                      <h3
+                        className={`text-lg sm:text-xl font-bold tracking-tight transition-colors duration-200 ${
+                          isFeatured ? "text-foreground group-hover:text-amber-500" : "text-foreground group-hover:text-accent"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                    )}
                   </div>
 
                   <p className="text-sm font-semibold text-foreground/90 leading-snug">

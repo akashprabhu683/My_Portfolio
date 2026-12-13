@@ -4,7 +4,7 @@ import { Achievements } from "@/components/Achievements";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Achievements & Certifications",
+  title: "Achievements",
   description:
     "Hackathon honors, technical certifications, and paper presentations by Akash Prabhu P, including DEFY'26 1st Place, ServiceNow Gold (NASSCOM), Google Cloud, and MongoDB.",
   alternates: {

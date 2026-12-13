@@ -4,7 +4,7 @@ import { OtherProjects } from "@/components/OtherProjects";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "All Projects",
+  title: "Projects",
   description:
     "Explore freelance website demos, full-stack web applications, and collaborative software projects by Akash Prabhu P, including Gurukula Tuition, Fitness Freaks, Luna Stars Preschool, Jaya Group ERP, LinguaNest, and Stellar72.",
   alternates: {

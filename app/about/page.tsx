@@ -257,13 +257,22 @@ export default function AboutPage() {
 
         {/* ── Section 5: Practical Experience ────────────────────────── */}
         <section className="py-12 sm:py-16 border-b border-border">
-          <div className="mb-6 space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
-              Practical Experience
-            </h2>
-            <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-              Project Contexts · Collaboration · Institutional · Internship · Concepts
-            </p>
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground uppercase">
+                Practical Experience
+              </h2>
+              <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                Project Contexts · Collaboration · Institutional · Internship · Concepts
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-accent font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            >
+              <span>View Projects &amp; Case Studies</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">

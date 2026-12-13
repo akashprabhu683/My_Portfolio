@@ -16,10 +16,19 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-function ProjectCard({ project, idx }: { project: Project; idx: number }) {
+function ProjectCard({
+  project,
+  idx,
+  headingLevel = "h3",
+}: {
+  project: Project;
+  idx: number;
+  headingLevel?: "h3" | "h4";
+}) {
   const [expanded, setExpanded] = useState(false);
   const isDev = project.status === "In Development" || project.status === "In Progress";
   const caseStudyId = `case-study-${project.projectGroup || "other"}-${idx}`;
+  const CardHeading = headingLevel;
 
   return (
     <article
@@ -86,12 +95,12 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
             </span>
           )}
 
-          <h4
+          <CardHeading
             id={`project-title-${project.projectGroup || "other"}-${idx}`}
             className="text-lg sm:text-xl font-bold tracking-tight text-foreground"
           >
             {project.title}
-          </h4>
+          </CardHeading>
 
           {project.description && (
             <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed">
@@ -261,7 +270,7 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {selectedProjects.map((project, idx) => (
-            <ProjectCard key={project.title} project={project} idx={idx} />
+            <ProjectCard key={project.title} project={project} idx={idx} headingLevel="h3" />
           ))}
         </div>
 
@@ -304,9 +313,15 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
         {/* ── Category 1: Business Websites & Digital Experiences ───── */}
         <div className="space-y-5">
           <div className="space-y-1">
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
-              Business Websites &amp; Digital Experiences
-            </h3>
+            {variant === "remaining" ? (
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+                Business Websites &amp; Digital Experiences
+              </h2>
+            ) : (
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+                Business Websites &amp; Digital Experiences
+              </h3>
+            )}
             <p className="text-xs sm:text-sm text-muted-foreground">
               Collaborative client landing pages, website templates, and self-initiated concept builds.
             </p>
@@ -314,7 +329,12 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {businessDemos.map((project, idx) => (
-              <ProjectCard key={project.title} project={project} idx={idx} />
+              <ProjectCard
+                key={project.title}
+                project={project}
+                idx={idx}
+                headingLevel={variant === "remaining" ? "h3" : "h4"}
+              />
             ))}
           </div>
         </div>
@@ -322,9 +342,15 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
         {/* ── Category 2: Web Applications & Software Products ────── */}
         <div className="space-y-5">
           <div className="space-y-1">
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
-              Web Applications &amp; Software Products
-            </h3>
+            {variant === "remaining" ? (
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+                Web Applications &amp; Software Products
+              </h2>
+            ) : (
+              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground uppercase">
+                Web Applications &amp; Software Products
+              </h3>
+            )}
             <p className="text-xs sm:text-sm text-muted-foreground">
               Institutional ERP systems, internship task builds, and practical skills assessment applications.
             </p>
@@ -332,7 +358,12 @@ export function OtherProjects({ variant = "all" }: { variant?: "selected" | "rem
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {webApps.map((project, idx) => (
-              <ProjectCard key={project.title} project={project} idx={idx} />
+              <ProjectCard
+                key={project.title}
+                project={project}
+                idx={idx}
+                headingLevel={variant === "remaining" ? "h3" : "h4"}
+              />
             ))}
           </div>
         </div>
