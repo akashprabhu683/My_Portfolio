@@ -78,19 +78,19 @@ export function Resume({ compact = false }: { compact?: boolean }) {
       {/* ── Editorial Asymmetric 2-Column Layout ───────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
-        {/* Left Column (7 cols): Professional Work & Project Experience */}
-        <section aria-label="Professional and Project Experience" className="lg:col-span-7 space-y-8">
+        {/* Left Column (7 cols): Practical & Project Experience */}
+        <section aria-label="Practical and Project Experience" className="lg:col-span-7 space-y-8">
           <div className="flex items-center justify-between pb-4 border-b border-border">
             <div className="flex items-center gap-2.5">
               <div className="p-1.5 bg-accent/10 border border-accent/25 text-accent">
                 <Briefcase className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                Professional &amp; Project Experience
+                Practical &amp; Project Experience
               </h3>
             </div>
             <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-widest hidden sm:inline">
-              Practical Engagement
+              Freelance &amp; Builds
             </span>
           </div>
 

@@ -33,7 +33,7 @@ export function About({ variant = "home" }: AboutProps) {
               <span>Chennai, India</span>
             </div>
             <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-              I&apos;m Akash Prabhu P, an independent freelance web developer focused on building responsive business websites, landing pages, personal portfolios, and practical full-stack web applications using React, Next.js, TypeScript, and Tailwind CSS.
+              I&apos;m Akash Prabhu P, a Computer Science and Engineering student and independent freelance web developer focused on building responsive business websites, landing pages, personal portfolios, and practical full-stack web applications using React, Next.js, TypeScript, and Tailwind CSS.
             </p>
           </div>
 

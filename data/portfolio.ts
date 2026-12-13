@@ -233,14 +233,34 @@ export const portfolioData: PortfolioData = {
   ],
   experience: [
     {
-      role: "Web Development Contributor",
-      company: "Stellar72",
+      role: "Freelance Web Developer",
+      company: "Independent & Collaborative Web Development",
+      period: "2026 – Present",
+      location: "Tiruvallur & Chennai, India",
+      highlights: [
+        "Building web projects independently and contributing to collaborative client projects, focusing on frontend development and AI-assisted full-stack project development.",
+        "Handled complete frontend implementation, testing, and deployment for Gurukula Tuition and Fitness Freaks in a development partnership.",
+        "Use AI-assisted development tools alongside manual code review, functional testing, and deployment verification.",
+      ],
+    },
+    {
+      role: "Institutional & Internship Task Development",
+      company: "Jaya Group ERP · Medislot · LinguaNest",
+      period: "2026",
+      location: "Chennai, India",
+      highlights: [
+        "Contributed core entities, RBAC, access controls, period-wise attendance, substitutions, holiday/working-day management, student TC, and class changes/CC to the centralized Jaya Group ERP system.",
+        "Developed Medislot (completed functional demo) and worked on LinguaNest (in active development) as internship task projects.",
+      ],
+    },
+    {
+      role: "Frontend Contributor (Skills Assessment)",
+      company: "Stellar72 — Practical Assessment",
       period: "January 2026 – May 2026",
       location: "Chennai, India",
       highlights: [
-        "Participated in client meetings, requirements gathering and product planning.",
-        "Contributed approximately 35% of the frontend development work during the collaboration.",
-        "Conducted functional testing and collaborated with the founder on project delivery.",
+        "Contributed approximately 35% of frontend development as part of a collaborative skills assessment.",
+        "Implemented responsive UI components and predefined Q&A flows using React, TypeScript, and Tailwind CSS.",
       ],
     },
   ],
