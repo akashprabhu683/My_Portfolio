@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { portfolioData, Achievement, SECTION_NUMBERS } from "@/data/portfolio";
@@ -20,6 +20,7 @@ import {
   Award,
   CheckCircle2,
   FileSpreadsheet,
+  ChevronDown,
 } from "lucide-react";
 
 function subscribeMounted() {
@@ -38,6 +39,8 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [rotation, setRotation] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<"interactive" | "enhanced" | "scorecard">("enhanced");
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
+  const actionsMenuRef = useRef<HTMLDivElement>(null);
   const mounted = useSyncExternalStore(subscribeMounted, getMountedSnapshot, getMountedServerSnapshot);
 
   const openCertificate = (item: Achievement) => {
@@ -45,13 +48,33 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
     setZoomLevel(1);
     setRotation(0);
     setActiveTab("enhanced");
+    setActionsMenuOpen(false);
   };
 
   const closeCertificate = useCallback(() => {
     setSelectedCert(null);
     setZoomLevel(1);
     setRotation(0);
+    setActionsMenuOpen(false);
   }, []);
+
+  useEffect(() => {
+    if (!actionsMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (actionsMenuRef.current && !actionsMenuRef.current.contains(e.target as Node)) {
+        setActionsMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActionsMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [actionsMenuOpen]);
 
   // Keyboard navigation & body scroll lock
   useEffect(() => {
@@ -363,84 +386,129 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
               {/* Modal Header & Toolbar */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-border bg-muted/30 shrink-0">
                 {/* Document Identity */}
-                <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
                   <div className="px-2 py-1 bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-400 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
                     <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" aria-hidden="true" />
                     {selectedCert.pdfUrl
                       ? "PDF"
                       : selectedCert.externalUrl
                       ? "Credly Badge"
-                      : "Certificate Document"}
+                      : "Certificate"}
                   </div>
 
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <h4 className="text-sm sm:text-base font-bold text-foreground truncate">
-                        {selectedCert.title}
-                      </h4>
-                      {selectedCert.fileSize && (
-                        <span className="hidden md:inline-block shrink-0 text-xs font-mono text-muted-foreground border border-border px-1.5 py-0.5 bg-background">
-                          {selectedCert.fileSize}
-                        </span>
-                      )}
-                      {selectedCert.certificateId && (
-                        <span className="hidden md:inline-block shrink-0 text-xs font-mono text-accent border border-accent/40 px-1.5 py-0.5 bg-accent/10">
-                          ID: {selectedCert.certificateId}
-                        </span>
-                      )}
-                    </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-sm sm:text-base font-bold text-foreground truncate">
+                      {selectedCert.title}
+                    </h4>
                     <p className="text-xs font-mono text-muted-foreground truncate">
                       {selectedCert.issuer} • {selectedCert.year}
+                      {selectedCert.fileSize ? ` · ${selectedCert.fileSize}` : ""}
+                      {selectedCert.certificateId ? ` · ID: ${selectedCert.certificateId}` : ""}
                     </p>
                   </div>
                 </div>
 
                 {/* Reader Controls Toolbar */}
-                <div className="flex items-center flex-wrap gap-1.5 sm:gap-2 shrink-0">
-                  {/* View Switcher (Certificate / Scorecard / Direct PDF) */}
-                  {(selectedCert.pdfUrl || selectedCert.scorecard) && (
-                    <div className="flex items-center border border-border bg-background p-0.5 text-xs font-mono">
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("enhanced")}
-                        className={`cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
-                          activeTab === "enhanced"
-                            ? "bg-foreground text-background font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                <div className="flex items-center flex-wrap gap-2 shrink-0">
+                  {/* Single Consolidated Dropdown (Certificate / Scorecard / Direct PDF / Download PDF) */}
+                  <div ref={actionsMenuRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setActionsMenuOpen((prev) => !prev)}
+                      aria-expanded={actionsMenuOpen}
+                      aria-haspopup="menu"
+                      className="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 border border-border bg-background text-foreground font-mono text-xs uppercase tracking-wider font-semibold hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors"
+                    >
+                      <span>
+                        {activeTab === "scorecard"
+                          ? "Scorecard"
+                          : activeTab === "interactive"
+                          ? "Direct PDF"
+                          : "Certificate"}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          actionsMenuOpen ? "rotate-180" : ""
                         }`}
-                      >
-                        Certificate
-                      </button>
-                      {selectedCert.scorecard && (
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab("scorecard")}
-                          className={`cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
-                            activeTab === "scorecard"
-                              ? "bg-foreground text-background font-semibold"
-                              : "text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          Scorecard
-                        </button>
-                      )}
-                      {selectedCert.pdfUrl && (
-                        <button
-                          type="button"
-                          onClick={() => setActiveTab("interactive")}
-                          className={`hidden sm:inline-block cursor-pointer px-2.5 py-1 text-[11px] uppercase tracking-wider transition-colors duration-200 ${
-                            activeTab === "interactive"
-                              ? "bg-foreground text-background font-semibold"
-                              : "text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          Direct PDF
-                        </button>
-                      )}
-                    </div>
-                  )}
+                        aria-hidden="true"
+                      />
+                    </button>
 
-                  {/* Zoom & Rotate Controls (Enhanced Mode with Image) */}
+                    {actionsMenuOpen && (
+                      <div
+                        role="menu"
+                        aria-label="Certificate view and download options"
+                        className="absolute right-0 mt-1.5 w-48 border border-border bg-background shadow-xl py-1 z-30 font-mono text-xs"
+                      >
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setActiveTab("enhanced");
+                            setActionsMenuOpen(false);
+                          }}
+                          className={`cursor-pointer w-full text-left px-3.5 py-2 uppercase tracking-wider transition-colors ${
+                            activeTab === "enhanced"
+                              ? "bg-accent text-accent-foreground font-semibold"
+                              : "text-foreground/85 hover:bg-surface hover:text-foreground"
+                          }`}
+                        >
+                          Certificate
+                        </button>
+
+                        {selectedCert.scorecard && (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setActiveTab("scorecard");
+                              setActionsMenuOpen(false);
+                            }}
+                            className={`cursor-pointer w-full text-left px-3.5 py-2 uppercase tracking-wider transition-colors ${
+                              activeTab === "scorecard"
+                                ? "bg-accent text-accent-foreground font-semibold"
+                                : "text-foreground/85 hover:bg-surface hover:text-foreground"
+                            }`}
+                          >
+                            Scorecard
+                          </button>
+                        )}
+
+                        {selectedCert.pdfUrl && (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setActiveTab("interactive");
+                              setActionsMenuOpen(false);
+                            }}
+                            className={`cursor-pointer w-full text-left px-3.5 py-2 uppercase tracking-wider transition-colors ${
+                              activeTab === "interactive"
+                                ? "bg-accent text-accent-foreground font-semibold"
+                                : "text-foreground/85 hover:bg-surface hover:text-foreground"
+                            }`}
+                          >
+                            Direct PDF
+                          </button>
+                        )}
+
+                        {selectedCert.pdfUrl && (
+                          <a
+                            href={selectedCert.pdfUrl}
+                            download
+                            role="menuitem"
+                            onClick={() => setActionsMenuOpen(false)}
+                            className="flex items-center gap-2 w-full px-3.5 py-2 border-t border-border mt-1 pt-2 uppercase tracking-wider text-accent hover:bg-surface font-semibold transition-colors"
+                          >
+                            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Download PDF</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Zoom & Rotate Controls (Certificate Image Mode) */}
                   {selectedCert.certificateImage && activeTab === "enhanced" && (
                     <div className="flex items-center gap-1 border border-border bg-background px-1 py-0.5">
                       <button
@@ -476,7 +544,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                     </div>
                   )}
 
-                  {/* Print & Download Action Buttons for PDF */}
+                  {/* Print & Open in Tab for PDF */}
                   {selectedCert.pdfUrl && (
                     <>
                       <button
@@ -488,17 +556,6 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                       >
                         <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
-
-                      <a
-                        href={selectedCert.pdfUrl}
-                        download
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs text-accent bg-accent/10 border border-accent/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors duration-200"
-                        title="Download Official PDF"
-                        aria-label={`Download official ${selectedCert.title} PDF`}
-                      >
-                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span className="hidden sm:inline">Download PDF</span>
-                      </a>
 
                       <a
                         href={selectedCert.pdfUrl}
@@ -519,7 +576,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                       href={selectedCert.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-xs text-accent bg-accent/10 border border-accent/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors duration-200"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs text-accent bg-accent/10 border border-accent/40 hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors duration-200"
                       title="Verify on Credly (opens in a new tab)"
                     >
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -531,7 +588,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                   <button
                     type="button"
                     onClick={closeCertificate}
-                    className="cursor-pointer p-1.5 text-muted-foreground hover:text-foreground border border-border hover:border-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors duration-200 ml-1"
+                    className="cursor-pointer p-1.5 text-muted-foreground hover:text-foreground border border-border hover:border-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none transition-colors duration-200"
                     aria-label="Close certificate viewer modal"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
@@ -540,7 +597,7 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
               </div>
 
               {/* Modal Body: Document Display Area */}
-              <div className="relative flex-1 w-full bg-muted/30 p-3 sm:p-6 flex items-center justify-center overflow-auto">
+              <div className="relative flex-1 w-full bg-muted/30 p-3 sm:p-6 overflow-auto flex flex-col items-center">
                 {activeTab === "scorecard" && selectedCert.scorecard ? (
                   <div className="max-w-3xl w-full border border-border bg-surface p-5 sm:p-7 space-y-5 shadow-xl my-auto">
                     <div className="space-y-1 border-b border-border pb-4">
@@ -623,9 +680,9 @@ export function Achievements({ hideHeader = false }: { hideHeader?: boolean } = 
                   </div>
                 ) : selectedCert.certificateImage ? (
                   activeTab === "enhanced" ? (
-                    <div className="relative w-full h-full flex flex-col items-center justify-center overflow-auto p-2 sm:p-4 gap-4">
+                    <div className="w-full max-w-3xl my-auto flex flex-col items-center gap-4">
                       <div
-                        className="relative max-w-3xl w-full aspect-[4/3] bg-neutral-900 rounded-none shadow-2xl p-1.5 border border-border transition-transform duration-300 ease-out shrink-0"
+                        className="relative w-full max-w-2xl h-[min(56vh,500px)] bg-neutral-900 rounded-none shadow-2xl p-1.5 border border-border transition-transform duration-300 ease-out shrink-0"
                         style={{
                           transform: `scale(${zoomLevel}) rotate(${rotation}deg)`,
                           transformOrigin: "center center",
