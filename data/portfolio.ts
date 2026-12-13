@@ -391,14 +391,14 @@ export const portfolioData: PortfolioData = {
     },
     // ─── WEB APPLICATIONS & SOFTWARE PRODUCTS ────────────────────────────────────
     {
-      title: "Jaya Group ERP — Attendance Management System",
+      title: "Jaya Group ERP — Institutional ERP",
       category: "Institutional ERP Project",
       classification: "Institutional ERP Project",
       projectGroup: "web-app",
-      role: "Team Contributor — Core Entities, RBAC & Academic Workflows",
-      technologies: ["Next.js", "TypeScript", "Database", "RBAC"],
+      role: "Team Contributor — ERP Architecture, Attendance & Academic Workflows",
+      technologies: ["Next.js", "TypeScript", "React Native", "Fastify", "PostgreSQL", "Prisma", "RBAC"],
       description:
-        "A centralized ERP system designed for the entire Jaya Group of Institutions across all branches, supporting period-wise attendance, faculty substitutions, and academic administration.",
+        "A centralized ERP system designed for the Jaya Group of Institutions across its branches. Faculty attendance management is one of its core academic modules, alongside substitutions and institutional administration.",
       caseStudy: {
         overview:
           "A centralized ERP system developed for the entire Jaya Group of Institutions across all branches.",
@@ -407,47 +407,21 @@ export const portfolioData: PortfolioData = {
         roleAndContributions: [
           "Core entities and relationships",
           "Role-based access control (RBAC), access roles, and controls",
-          "Period-wise attendance",
+          "Period-wise attendance and faculty attendance workflows",
+          "Collaborative design of eight-period scheduling, OD treatment, roster completion, submission and HOD review lifecycle, and CC correction rules",
+          "Contribution to the attendance module's PostgreSQL/Prisma repository foundation and frontend/API integration",
           "Substitutions",
           "Holiday and working-day management",
           "Student transfer certificates",
           "Class changes and CC",
         ],
-        technicalStack: "Next.js, TypeScript, database modelling, and RBAC.",
+        technicalStack: "Next.js, TypeScript, database modelling, RBAC; attendance-module work also involved React Native, Expo, Fastify, PostgreSQL and Prisma.",
         statusOutcome:
-          "Development completed; institutional implementation planned for the next semester.",
+          "The broader ERP development is complete for the current planned scope, with institutional implementation planned for the next semester. The faculty attendance workstream has a separate codebase within the ERP and remains in development and testing, with some frontend workflows still mock-backed or partially integrated.",
       },
       liveUrl: "https://jayaerp.vercel.app/",
       featured: false,
       image: "/projects/jaya-group-erp.png",
-    },
-    {
-      title: "Campus ERP — Faculty Attendance Management Module",
-      category: "Collaborative Institutional ERP Module",
-      classification: "Collaborative Development Project",
-      projectGroup: "web-app",
-      status: "In Development & Testing",
-      statusPreview: "Collaborative module; not a completed production deployment",
-      role: "Core Attendance Rules Design & API/Database Integration Contributor",
-      technologies: ["React Native", "Expo", "TypeScript", "Fastify", "PostgreSQL", "Prisma"],
-      description:
-        "A faculty attendance management module within a wider institutional ERP ecosystem. The repository includes a React Native frontend, Fastify API and PostgreSQL/Prisma data layer. Some frontend workflows remain mock-backed or partially integrated, and the module is still in development and testing.",
-      caseStudy: {
-        overview:
-          "A collaborative faculty attendance module, distinct from the broader Jaya Group ERP project.",
-        purpose:
-          "Support faculty attendance marking, Class Coordinator oversight, HOD review and Principal read-only governance.",
-        roleAndContributions: [
-          "Collaboratively designed core attendance rules, including eight-period scheduling, OD treatment, roster completion and attendance lifecycle.",
-          "Contributed PostgreSQL/Prisma repository foundation, authentication setup and frontend API integration.",
-          "Worked on attendance, CC, HOD and Principal API adapter foundations.",
-        ],
-        technicalStack: "React Native, Expo, TypeScript, Fastify, PostgreSQL and Prisma.",
-        statusOutcome:
-          "In development and testing. The repository contains both API-backed and mock-backed workflows; it is not represented as production-ready.",
-      },
-      githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
-      featured: false,
     },
     {
       title: "Medislot — Smart Clinic Appointment & Management Platform",
