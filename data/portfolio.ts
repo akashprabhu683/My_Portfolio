@@ -294,7 +294,7 @@ export const portfolioData: PortfolioData = {
         "Implemented Firebase Cloud Functions and Firebase Authentication for admin access.",
       ],
       storefrontUrl: "https://ecommerce-storefront-client.vercel.app/",
-      adminUrl: "https://ems-admin-panel-provider.vercel.app/",
+      adminUrl: "https://ems-admin-portal.vercel.app/",
       githubUrl: "https://github.com/akashprabhu683/EMS",
       featured: true,
       image: "/projects/ems.png",
