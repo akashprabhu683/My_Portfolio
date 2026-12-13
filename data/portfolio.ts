@@ -299,6 +299,25 @@ export const portfolioData: PortfolioData = {
       featured: true,
       image: "/projects/ems.png",
     },
+    {
+      title: "Privacy Leak Detector",
+      category: "Privacy & Security Web Application",
+      classification: "Independent / Hackathon Project",
+      projectGroup: "web-app",
+      role: "Developer",
+      technologies: ["JavaScript", "Vite", "Python", "FastAPI"],
+      description:
+        "A privacy-focused web application that detects explicit sensitive information and contextual risks in messages before sharing. It supports English, Tamil and Tanglish, document/image analysis, deterministic detection and optional AI-assisted rewriting.",
+      contribution: [
+        "Implemented explicit sensitive-data detection for credentials and personal information.",
+        "Developed contextual risk analysis for combinations of otherwise ordinary information.",
+        "Integrated the Vite frontend with a FastAPI backend and multilingual analysis workflows.",
+      ],
+      liveUrl: "https://privacy-leak-detector.vercel.app/",
+      githubUrl: "https://github.com/akashprabhu683/Privacy-Leak-Detector",
+      featured: true,
+      image: "/projects/privacy-leak-detector.png",
+    },
     // ─── BUSINESS WEBSITES & DIGITAL EXPERIENCES ────────────────────────────────
     {
       title: "Gurukula Tuition",
@@ -399,6 +418,34 @@ export const portfolioData: PortfolioData = {
           "Development completed; institutional implementation planned for the next semester.",
       },
       liveUrl: "https://jayaerp.vercel.app/",
+      featured: false,
+      image: "/projects/jaya-group-erp.png",
+    },
+    {
+      title: "Campus ERP — Faculty Attendance Management Module",
+      category: "Collaborative Institutional ERP Module",
+      classification: "Collaborative Development Project",
+      projectGroup: "web-app",
+      status: "In Development & Testing",
+      statusPreview: "Collaborative module; not a completed production deployment",
+      role: "Core Attendance Rules Design & API/Database Integration Contributor",
+      technologies: ["React Native", "Expo", "TypeScript", "Fastify", "PostgreSQL", "Prisma"],
+      description:
+        "A faculty attendance management module within a wider institutional ERP ecosystem. The repository includes a React Native frontend, Fastify API and PostgreSQL/Prisma data layer. Some frontend workflows remain mock-backed or partially integrated, and the module is still in development and testing.",
+      caseStudy: {
+        overview:
+          "A collaborative faculty attendance module, distinct from the broader Jaya Group ERP project.",
+        purpose:
+          "Support faculty attendance marking, Class Coordinator oversight, HOD review and Principal read-only governance.",
+        roleAndContributions: [
+          "Collaboratively designed core attendance rules, including eight-period scheduling, OD treatment, roster completion and attendance lifecycle.",
+          "Contributed PostgreSQL/Prisma repository foundation, authentication setup and frontend API integration.",
+          "Worked on attendance, CC, HOD and Principal API adapter foundations.",
+        ],
+        technicalStack: "React Native, Expo, TypeScript, Fastify, PostgreSQL and Prisma.",
+        statusOutcome:
+          "In development and testing. The repository contains both API-backed and mock-backed workflows; it is not represented as production-ready.",
+      },
       githubUrl: "https://github.com/akashprabhu683/ERP-PVT",
       featured: false,
       image: "/projects/jaya-group-erp.png",
