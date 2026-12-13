@@ -6,9 +6,22 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Achievements",
   description:
-    "Hackathon honors, technical certifications, and paper presentations by Akash Prabhu P, including DEFY'26 1st Place, ServiceNow Gold (NASSCOM), Google Cloud, and MongoDB.",
+    "View Akash Prabhu P's technical achievements, hackathon awards, and certifications, including First Place in the DeFi Track at DeFy '26 and the Gold-category SB-ServiceNow assessment.",
   alternates: {
     canonical: "/achievements",
+  },
+  openGraph: {
+    type: "website",
+    url: "/achievements",
+    title: "Achievements & Certifications | Akash Prabhu P",
+    description: "View Akash Prabhu P's technical achievements, hackathon awards, and certifications, including First Place in the DeFi Track at DeFy '26 and the Gold-category SB-ServiceNow assessment.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Akash Prabhu P — Freelance Web Developer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Achievements & Certifications | Akash Prabhu P",
+    description: "View Akash Prabhu P's technical achievements, hackathon awards, and certifications, including First Place in the DeFi Track at DeFy '26 and the Gold-category SB-ServiceNow assessment.",
+    images: ["/opengraph-image"],
   },
 };
 
