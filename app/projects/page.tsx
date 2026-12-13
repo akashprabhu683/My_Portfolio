@@ -6,9 +6,22 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore freelance website demos, full-stack web applications, and collaborative software projects by Akash Prabhu P, including Gurukula Tuition, Fitness Freaks, Luna Stars Preschool, Jaya Group ERP, LinguaNest, and Stellar72.",
+    "Explore web development projects by Akash Prabhu P, including business website concepts, collaborative frontend projects, institutional ERP work, and full-stack internship task applications.",
   alternates: {
     canonical: "/projects",
+  },
+  openGraph: {
+    type: "website",
+    url: "/projects",
+    title: "Web Development Projects | Akash Prabhu P",
+    description: "Explore web development projects by Akash Prabhu P, including business website concepts, collaborative frontend projects, institutional ERP work, and full-stack internship task applications.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Akash Prabhu P — Freelance Web Developer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Web Development Projects | Akash Prabhu P",
+    description: "Explore web development projects by Akash Prabhu P, including business website concepts, collaborative frontend projects, institutional ERP work, and full-stack internship task applications.",
+    images: ["/opengraph-image"],
   },
 };
 
